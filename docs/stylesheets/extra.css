@@ -1,0 +1,6 @@
+/* 図はライト背景のPNGなので、ダークモードでも白地の角丸カードとして表示する */
+.md-typeset img.diagram {
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 8px;
+}
