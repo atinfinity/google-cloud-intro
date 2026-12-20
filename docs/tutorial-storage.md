@@ -147,20 +147,24 @@ gcloud storage restore $BUCKET/hello.txt
 gcloud storage ls $BUCKET          # hello.txt が戻っている
 ```
 
+`restore` は、最後に消した版を戻します。同じ名前で何度も消している場合は、`ls --soft-deleted` に表示される `#` 以降の世代番号を付けて、戻す版を指定できます。
+
 論理削除の間も保管料金はかかります。一時ファイル置き場のように「消したらすぐ消えてほしい」バケットでは、作成時に `--soft-delete-duration=0` を付けて無効にします。
 
 ## ステップ7：片付ける
 
 ```bash
-# 論理削除の設定を外す（消したデータに7日間課金されるのを避ける。任意）
+# 論理削除の設定を外す（任意。このあと消すデータが論理削除で残らなくなる）
 gcloud storage buckets update $BUCKET --clear-soft-delete
 
 # 中のオブジェクトごと、バケットを削除
 gcloud storage rm --recursive $BUCKET
 
-# 削除されたことを確認（何も表示されなければOK）
+# バケットの一覧を表示（echo $BUCKET の名前が出てこなければOK）
 gcloud storage ls
 ```
+
+設定を外しても、それより前に消したデータ（ステップ5で上書きした古い `about.html` など）は、元の保持期間が終わるまで残ります。練習で使った数KBなら、料金はほぼかかりません。
 
 `rm --recursive` にバケットを指定すると、中身をすべて消してからバケットも削除します。取り消せないので、`$BUCKET` の中身を `echo $BUCKET` で確かめてから実行してください。プロジェクトごと消す場合は、[Compute Engineのチュートリアル](tutorial.md)のステップ7と同じです。
 
