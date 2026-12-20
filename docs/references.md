@@ -135,7 +135,8 @@
 
 ## gcloud CLI
 
-- [gcloud CLI のインストール](https://docs.cloud.google.com/sdk/docs/install-sdk)
+- [gcloud CLI のインストール（クイックスタート）](https://docs.cloud.google.com/sdk/docs/install-sdk)
+- [gcloud CLI のインストール（APT・DNF などの詳しい手順）](https://docs.cloud.google.com/sdk/docs/install)
 - [gcloud CLI の概要（リリースレベル、構成、グローバルフラグ）](https://docs.cloud.google.com/sdk/gcloud)
 - [gcloud CLI リファレンス（全コマンド）](https://docs.cloud.google.com/sdk/gcloud/reference)
 - [gcloud CLI チートシート（コマンドの形）](https://docs.cloud.google.com/sdk/docs/cheatsheet)
@@ -151,6 +152,7 @@
 
 - [Terraform on Google Cloud](https://docs.cloud.google.com/docs/terraform)
 - [Terraform のインストール（Cloud Shell・ローカル）](https://docs.cloud.google.com/docs/terraform/install-configure-terraform)
+- [Terraform のインストール（HashiCorp、OS別・Homebrew）](https://developer.hashicorp.com/terraform/install)
 - [Terraform の認証（Cloud Shell では追加の設定が不要）](https://docs.cloud.google.com/docs/terraform/authentication)
 - [Terraform の基本コマンド（init・plan・apply・destroy・fmt・validate）](https://docs.cloud.google.com/docs/terraform/basic-commands)
 - [Terraform の状態を Cloud Storage に保存する](https://docs.cloud.google.com/docs/terraform/resource-management/store-state)

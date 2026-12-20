@@ -99,7 +99,7 @@ Googleは、誰でもクエリできる**一般公開データセット**を用�
 
 ### bqコマンドで試す
 
-`bq` はBigQuery用のコマンドラインツールで、Cloud Shellには最初から入っています（gcloudの使い方は[gcloud CLIの基本](gcloud-basics.md)）。標準SQLを使うため、`--use_legacy_sql=false` を付けます。
+`bq` はBigQuery用のコマンドラインツールで、Cloud Shellには最初から入っています。手元のPCでも、gcloud CLIを入れると一緒に入ります（[手元のPCに入れる](gcloud-basics.md#install)）。標準SQLを使うため、`--use_legacy_sql=false` を付けます。
 
 ```bash
 # 操作対象のプロジェクトを設定（PROJECT_IDは自分のものに置き換える）

@@ -9,23 +9,117 @@
 | 場所 | 準備 | 向いている使い方 |
 | --- | --- | --- |
 | **Cloud Shell** | 不要。コンソール右上のアイコンで開く | 練習、ちょっとした操作。このサイトのチュートリアルはこちらが前提 |
-| 手元のPC | [gcloud CLIをインストール](https://docs.cloud.google.com/sdk/docs/install-sdk)して `gcloud init` を実行 | 普段のエディタやスクリプトと組み合わせたいとき |
+| 手元のPC | [gcloud CLIをインストール](#install)して `gcloud init` を実行 | 普段のエディタやスクリプトと組み合わせたいとき |
 
 Cloud Shellには、gcloudが最初から入っていて、コンソールにログインしたアカウントで認証も済んでいます。新しいセッションで初めてgcloudを実行したときは、そのアカウントでの承認を求められます。
 
-手元のPCで `gcloud init` を実行すると、次の3つをまとめて設定できます。
+## 手元のPCに入れる { #install }
 
-1. ブラウザでGoogleアカウントにログインし、gcloudに操作を許可する
-2. 構成（後述）を作る。初めてなら `default` という名前になる
-3. 使うプロジェクトと、必要ならCompute Engineの既定のリージョン・ゾーンを選ぶ
+Cloud Shellだけを使うなら、この節は読み飛ばしてかまいません。ここでは、手元のPCにgcloud CLIとTerraformを入れて、使える状態にするまでの流れをまとめます。インストール手順はときどき変わるので、細かい点は公式の[gcloud CLIのインストール](https://docs.cloud.google.com/sdk/docs/install)を見てください。
+
+### gcloud CLIを入れる { #install-gcloud }
+
+| OS | 方法 | 手順の概要 |
+| --- | --- | --- |
+| macOS | 公式のアーカイブ | チップに合うファイルを公式ページからダウンロードし、展開して `./google-cloud-sdk/install.sh` を実行する |
+| macOS | Homebrew | `brew install --cask gcloud-cli` |
+| Windows | 公式のインストーラー | `GoogleCloudSDKInstaller.exe` をダウンロードして実行する |
+| Debian・Ubuntu | APT | Googleのパッケージリポジトリを登録して `sudo apt-get install google-cloud-cli` |
+| RHEL・Fedora・CentOS | DNF | Googleのリポジトリを登録して `sudo dnf install google-cloud-cli` |
+| その他のLinux | 公式のアーカイブ | macOSと同じく、展開して `./google-cloud-sdk/install.sh` を実行する |
+
+**macOS（公式のアーカイブ）**：Apple siliconのMacなら `google-cloud-cli-darwin-arm.tar.gz`、IntelのMacなら `google-cloud-cli-darwin-x86_64.tar.gz` を使います。どちらかわからなければ、ターミナルで `uname -m` を実行します（`arm64` ならApple silicon）。gcloudにはPython 3.11〜3.15が必要です。`install.sh` は、必要ならPythonのインストールを提案し、PATHの追加とコマンドの補完の設定も聞いてきます。終わったら、新しいターミナルを開きます。
 
 ```bash
-# インストールされているバージョンを確認
+# ダウンロードしたフォルダで（Apple siliconの場合）
+tar -xf google-cloud-cli-darwin-arm.tar.gz
+./google-cloud-sdk/install.sh
+```
+
+**macOS（Homebrew）**：Homebrewを使っているなら、`brew install --cask gcloud-cli` の1行で入ります（以前は `google-cloud-sdk` という名前でした）。Googleの公式手順ではなく、Homebrewのコミュニティが管理している方法です。`gcloud components install` で追加したコマンド（後述）を使うには、`brew info --cask gcloud-cli` に表示される案内のとおりにPATHを追加します。
+
+**Windows**：公式ページから `GoogleCloudSDKInstaller.exe` をダウンロードして実行し、画面の案内に従います。Pythonは同梱されているので、別に入れる必要はありません。Windows 8.1以降が対象です。
+
+**Debian・Ubuntu**：Googleのリポジトリの鍵と場所を登録してから、APTで入れます。
+
+```bash
+# 必要なツール
+sudo apt-get update
+sudo apt-get install -y ca-certificates gnupg curl
+
+# Googleのパッケージの署名鍵を保存する
+curl https://packages.cloud.google.com/apt/doc/apt-key.gpg | sudo gpg --dearmor -o /usr/share/keyrings/cloud.google.gpg
+
+# リポジトリを登録する（signed-by で、上の鍵で署名を確かめるように指定）
+echo "deb [signed-by=/usr/share/keyrings/cloud.google.gpg] https://packages.cloud.google.com/apt cloud-sdk main" | sudo tee -a /etc/apt/sources.list.d/google-cloud-sdk.list
+
+# インストール
+sudo apt-get update && sudo apt-get install -y google-cloud-cli
+```
+
+**RHEL・Fedora・CentOS**：`/etc/yum.repos.d/google-cloud-sdk.repo` にリポジトリの設定を書いてから、DNFで入れます。設定の中身はOSのバージョンとCPUの種類で変わるので、公式ページからコピーしてください。
+
+```bash
+# リポジトリの設定を書いたあとで（x86_64の場合）
+sudo dnf install libxcrypt-compat.x86_64
+sudo dnf install google-cloud-cli
+```
+
+!!! note "どの方法で入れたかを覚えておく"
+
+    APTやDNFで入れたgcloudは、更新も追加のツールもパッケージマネージャーで扱います。アーカイブやインストーラー、Homebrewで入れたgcloudは、`gcloud components` で扱います。違いは[あとの表](#components)にまとめています。
+
+### 入ったことを確かめて、初期設定する { #install-init }
+
+```bash
+# インストールされているバージョンと、入っているコンポーネントを確認
 gcloud version
 
 # 初期設定（2回目以降は、設定の変更や構成の追加ができる）
 gcloud init
 ```
+
+`gcloud version` で `Google Cloud SDK 番号` と表示されれば、インストールできています。`command not found` と出る場合は、新しいターミナルを開き直すか、PATHの設定を確かめてください。
+
+続けて `gcloud init` を実行すると、次の3つをまとめて設定できます。
+
+1. ブラウザでGoogleアカウントにログインし、gcloudに操作を許可する（ブラウザのない環境では `--console-only` を付ける）
+2. 構成（後述）を作る。初めてなら `default` という名前になる
+3. 使うプロジェクトと、必要ならCompute Engineの既定のリージョン・ゾーンを選ぶ
+
+最後に `gcloud config list` で、アカウントとプロジェクトが正しく設定されたかを確かめます。
+
+手元で[Terraform](tutorial-terraform.md)や自分で書いたプログラムを動かすなら、`gcloud auth application-default login` も実行しておきます。`gcloud init` のログインとは別物です。違いは[認証（gcloud auth）](#auth)で説明しています。
+
+### 一緒に入るツールと、あとから足すツール { #components }
+
+gcloud CLIには、`gcloud` のほかに、`bq`（[BigQuery](bigquery.md)を操作する）と `gsutil`（Cloud Storageを操作する古いコマンド）が最初から入っています。`gsutil` は今は推奨されていないので、代わりに[gcloud storage](#gcloud-storage)を使います。
+
+GKE（Kubernetes）で使う `kubectl` のように、最初は入っていないツールもあります。こうした追加の機能は**コンポーネント**という単位で配られていて、入れ方はgcloudをどう入れたかで変わります。
+
+| gcloudの入れ方 | 一覧・追加・更新 | `kubectl` を入れる例 |
+| --- | --- | --- |
+| アーカイブ、Windowsのインストーラー、Homebrew | `gcloud components list` / `install` / `update` | `gcloud components install kubectl` |
+| APT（Debian・Ubuntu） | `apt-get` で追加のパッケージを入れる。`gcloud components` は使えない | `sudo apt-get install kubectl` |
+| DNF（RHEL・Fedora・CentOS） | `dnf` で追加のパッケージを入れる。`gcloud components` は使えない | `sudo dnf install kubectl` |
+
+APTやDNFの追加パッケージは、`google-cloud-cli-` で始まる名前が中心です（例：`google-cloud-cli-pubsub-emulator`）。`kubectl` だけは、そのまま `kubectl` という名前です。対応表は公式の[コンポーネントの管理](https://docs.cloud.google.com/sdk/docs/components)にあります。
+
+### Terraformを入れる { #install-terraform }
+
+Terraformは、HashiCorpが配っている別のツールです。gcloud CLIには含まれません。macOSでHomebrewを使っているなら、HashiCorpの公式の手順どおり次のように入れます。
+
+```bash
+brew tap hashicorp/tap
+brew install hashicorp/tap/terraform
+
+# 入ったことを確かめる
+terraform version
+```
+
+WindowsやLinuxは、[HashiCorpのインストール手順](https://developer.hashicorp.com/terraform/install)を見てください。Linuxならパッケージマネージャー用のリポジトリが、Windowsなら実行ファイルのZIPが用意されています。どの方法でも、最後に `terraform version` でバージョンが表示されれば完了です。
+
+手元のPCのTerraformは、ADC（[認証の2つの種類](#auth)）を使います。先に `gcloud auth application-default login` を実行しておかないと、`could not find default credentials` というエラーになります。
 
 ## コマンドの形
 
@@ -66,7 +160,7 @@ gcloud components list
 
 !!! tip "コンポーネントの追加"
 
-    gcloudは、追加の機能を**コンポーネント**という単位で配っています。必要になったら `gcloud components install` で入れます。ただし、APTやyumなどのパッケージマネージャーで入れたgcloudでは、この仕組みが使えません。その場合は、パッケージマネージャーで追加のパッケージを入れます。
+    `kubectl` などの追加ツールは、`gcloud components install` かパッケージマネージャーで入れます。入れ方は[一緒に入るツールと、あとから足すツール](#components)を見てください。
 
 ## 既定値を設定する（gcloud config） { #config }
 
@@ -132,7 +226,7 @@ gcloud config configurations activate default
 
     構成を切り替えたことを忘れて、練習のつもりで本番のプロジェクトのリソースを消してしまう事故はよくあります。削除の前には、`gcloud config list` で有効な構成とプロジェクトを確認してください。
 
-## 認証（gcloud auth）
+## 認証（gcloud auth） { #auth }
 
 gcloudの認証には、似た名前のコマンドが2つあります。**どちらの認証情報を誰が使うか**が違います。
 
@@ -241,9 +335,9 @@ gcloud auth list --filter=status:ACTIVE --format="value(account)"
 | アルファ | `gcloud alpha compute ...` | 初期段階。予告なく変わることがある |
 | プレビュー | `gcloud preview ...` | フィードバック収集用。テスト環境向け |
 
-ベータとアルファのコマンドは、別のコンポーネントです。公式のインストーラーで入れた場合は、初めて実行したときにインストールするかを聞かれます（Cloud Shellには最初から入っています。パッケージマネージャーで入れた場合は追加パッケージです）。Web上の記事のコマンドに `beta` が付いていたら、今はGA版に同じものがないか、まず `--help` で確かめてみてください。
+ベータとアルファのコマンドは、別のコンポーネントです。公式のインストーラーやアーカイブ、Homebrewで入れた場合は、初めて実行したときにインストールするかを聞かれます（Cloud Shellと、APTやDNFで入れたgcloudには、最初から入っています）。Web上の記事のコマンドに `beta` が付いていたら、今はGA版に同じものがないか、まず `--help` で確かめてみてください。
 
-## gsutil ではなく gcloud storage
+## gsutil ではなく gcloud storage { #gcloud-storage }
 
 Cloud Storageの操作には、古くから `gsutil` というコマンドが使われてきました。現在は `gsutil` は推奨されておらず、`gcloud storage` を使います。対応表は[Cloud Storageのチュートリアルのコマンド早見表](tutorial-storage.md#cheatsheet)にあります。
 
