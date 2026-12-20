@@ -75,7 +75,7 @@ gcloudでは、共有コアは `--tier=db-f1-micro` のように指定します�
 アプリからCloud SQLにつなぐ方法は、大きく3つあります。
 
 <figure markdown="span">
-  ![直接接続は承認済みネットワーク経由でパブリックIPへ、コネクタ経由はAuth ProxyでパブリックIPへ、同じVPCからはプライベートIPへ](images/cloud-sql-connect.png){ .diagram }
+  ![直接接続は承認済みネットワーク経由でパブリックIPへ、コネクタ経由はAuth ProxyでパブリックIPへ（プライベートIPにも使える）、同じVPCからはプライベートIPへ](images/cloud-sql-connect.png){ .diagram }
   <figcaption>インスタンスにはパブリックIPとプライベートIPを付けられる。どちらか、または両方</figcaption>
 </figure>
 
@@ -137,7 +137,7 @@ HAの構成は「リージョン」、HAなしは「ゾーン」と呼びます�
 料金は主に、**CPUとメモリ**（共有コアならインスタンス単位）、**ストレージ**、**バックアップ**、**ネットワーク**で決まります。[常時無料枠](pricing.md)の対象サービスには入っていません。
 
 <figure markdown="span">
-  ![実行中はCPU・メモリ・ストレージ・IPに課金、停止中はストレージとIPだけ、削除すればインスタンスの料金はなくなる](images/cloud-sql-billing.png){ .diagram }
+  ![実行中はCPU・メモリ・ストレージに課金、停止中はストレージとIPだけ、削除すればインスタンスの料金はなくなる](images/cloud-sql-billing.png){ .diagram }
   <figcaption>停止してもストレージの料金は続く。使い終わったら削除する</figcaption>
 </figure>
 
