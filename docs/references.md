@@ -91,6 +91,19 @@
 - [クエリの費用を見積もる](https://docs.cloud.google.com/bigquery/docs/estimate-costs)
 - [bq コマンドでクエリを実行する（クイックスタート）](https://docs.cloud.google.com/bigquery/docs/quickstarts/query-public-dataset-bq)
 
+## Pub/SubとCloud Run functions
+
+- [gcloud CLI で Pub/Sub のメッセージを送受信する（クイックスタート）](https://docs.cloud.google.com/pubsub/docs/publish-receive-messages-gcloud)
+- [Pub/Sub の料金（無料枠、保管料金）](https://cloud.google.com/pubsub/pricing)
+- [gcloud CLI で Cloud Run functions をデプロイする（クイックスタート）](https://docs.cloud.google.com/run/docs/quickstarts/functions/deploy-functions-gcloud)
+- [Eventarc を使って Pub/Sub から関数を起動する（チュートリアル）](https://docs.cloud.google.com/run/docs/tutorials/pubsub-eventdriven)
+- [Pub/Sub のイベントからトリガーを作る（既存のトピックを使う）](https://docs.cloud.google.com/functions/docs/calling/pubsub)
+- [Cloud Storage のイベントを受け取る（Eventarc、gcloud CLI）](https://docs.cloud.google.com/eventarc/standard/docs/run/create-trigger-storage-gcloud)
+- [Cloud Run functions と Cloud Functions の比較（名前の変更と世代の違い）](https://docs.cloud.google.com/run/docs/functions/comparison)
+- [関数のランタイム（対応するPython・Node.jsのバージョン）](https://docs.cloud.google.com/run/docs/runtimes/function-runtimes)
+- [Eventarc の料金](https://cloud.google.com/eventarc/pricing)
+- [gcloud run services logs read（リファレンス）](https://docs.cloud.google.com/sdk/gcloud/reference/run/services/logs/read)
+
 ## VPCネットワーク
 
 - [ネットワークの料金（Cloud NATを含む）](https://cloud.google.com/vpc/network-pricing)

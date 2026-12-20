@@ -1,12 +1,13 @@
 # 主要サービス早見表
 
-開発者が最初に名前を覚えておくと便利なサービスは、次の16個です。「こういうことがしたい」から引けるように並べています。
+開発者が最初に名前を覚えておくと便利なサービスは、次の17個です。「こういうことがしたい」から引けるように並べています。
 
 | したいこと | サービス | ひとことで |
 | --- | --- | --- |
 | Linuxサーバーを立てたい | **[Compute Engine](compute-engine.md)** | 仮想マシン（VM）。OSから自由に使える |
 | コンテナを動かしたい | **[Cloud Run](cloud-run.md)** | コンテナを置くだけでHTTPSのURLがもらえる |
-| イベントで小さな処理を動かしたい | **Cloud Run functions** | 関数単位のサーバーレス（旧Cloud Functions） |
+| イベントで小さな処理を動かしたい | **[Cloud Run functions](pubsub-functions.md)** | 関数単位のサーバーレス（旧Cloud Functions） |
+| サービス間でメッセージを受け渡したい | **[Pub/Sub](pubsub-functions.md#pubsub)** | 送る側と受け取る側を切り離すメッセージング |
 | 多数のコンテナをまとめて運用したい | **[GKE](gke.md)** | マネージドKubernetes。Autopilotならノードの管理も任せられる |
 | ファイルや画像を置きたい | **[Cloud Storage](cloud-storage.md)** | 容量無制限のオブジェクトストレージ |
 | MySQL / PostgreSQLを使いたい | **[Cloud SQL](cloud-sql.md)** | バックアップやパッチを任せられるRDB |
