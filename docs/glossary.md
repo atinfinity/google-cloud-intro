@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を66個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を70個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -70,3 +70,7 @@
 | ツール | gcloud CLI | Google Cloud CLI | コマンドで操作するための公式ツール |
 | ツール | Cloud Shell | Cloud Shell | ブラウザで使えるターミナル。gcloudが最初から入っている |
 | ツール | gcloud storage | gcloud storage | Cloud Storageを操作するgcloudのコマンド群。旧来のgsutilの後継 |
+| ツール | 構成 | Configuration | gcloudのプロパティ（プロジェクト、アカウント、既定のゾーンなど）をまとめたセット。切り替えて使い分ける |
+| ツール | プロパティ | Property | gcloudの設定値。`gcloud config set` で設定する。例：project、compute/zone |
+| ツール | ADC（アプリケーションのデフォルト認証情報） | Application Default Credentials | クライアントライブラリが自動で探して使う認証情報。手元では `gcloud auth application-default login` で作る |
+| ツール | リリースレベル | Release level | gcloudコマンドの成熟度。GA（一般提供）、beta、alpha など |
