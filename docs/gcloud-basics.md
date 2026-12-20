@@ -83,6 +83,7 @@ gcloud config set compute/zone us-central1-a
 # 1つの値を確認
 gcloud config get project
 gcloud config get compute/zone
+# 古い記事の gcloud config get-value project も同じ意味で、今も動く
 
 # いまの設定をまとめて確認
 gcloud config list
@@ -123,7 +124,7 @@ gcloud config configurations activate default
 
 | やりたいこと | 方法 |
 | --- | --- |
-| ずっと切り替える | `gcloud config configurations activate 名前` |
+| 以後のコマンドすべてで切り替える | `gcloud config configurations activate 名前` |
 | 1回のコマンドだけ別の構成を使う | `--configuration=名前` を付ける |
 | 1回のコマンドだけ別のプロジェクトを使う | `--project=PROJECT_ID` を付ける |
 
@@ -168,7 +169,7 @@ gcloudの一覧は、見やすい表で表示されます。`--format` で表示
 | `--format=json` / `--format=yaml` | すべての項目をJSON／YAMLで | どんな項目があるか調べる。プログラムで読む |
 | `--format="table(name,zone,status)"` | 選んだ列だけの表 | 画面で見やすくする |
 | `--format="value(name)"` | 見出しなし、タブ区切りの値だけ | シェル変数に入れる |
-| `--format="get(name)"` | `value` とほぼ同じ。値を加工せずにそのまま出す | シェル変数に入れる |
+| `--format="get(name)"` | `value` とほぼ同じ。値を加工せずにそのまま出す | `value` で日時などが変換されて困るとき |
 
 ```bash
 # まずJSONで全項目を見て、欲しい項目の場所（キー）を探す
@@ -229,17 +230,18 @@ gcloud auth list --filter=status:ACTIVE --format="value(account)"
 
     `gcloud projects delete` などの削除コマンドは、実行前に確認を求めます。`--quiet` を付けると、この確認なしで実行されます。スクリプトで使うときは、対象を指定し間違えていないかを特に注意してください。
 
-## alpha と beta
+## alpha・beta・preview
 
 一部のコマンドは、`gcloud` の直後に**リリースレベル**を入れて呼びます。
 
 | リリースレベル | 書き方の例 | 状態 |
 | --- | --- | --- |
 | 一般提供（GA） | `gcloud compute ...` | 安定版。本番で使ってよい |
-| ベータ | `gcloud beta compute ...` | 機能はそろっているが、予告なく互換性のない変更が入ることがある |
+| ベータ | `gcloud beta compute ...` | 機能はそろっているが、まだ問題が残っていることがある |
 | アルファ | `gcloud alpha compute ...` | 初期段階。予告なく変わることがある |
+| プレビュー | `gcloud preview ...` | フィードバック収集用。テスト環境向け |
 
-ベータとアルファのコマンドは、別のコンポーネントです。初めて実行したときに、インストールするかを聞かれます。ネットの記事のコマンドに `beta` が付いていたら、今はGA版に同じものがないか、まず `--help` で確かめてみてください。
+ベータとアルファのコマンドは、別のコンポーネントです。公式のインストーラーで入れた場合は、初めて実行したときにインストールするかを聞かれます（Cloud Shellには最初から入っています。パッケージマネージャーで入れた場合は追加パッケージです）。Web上の記事のコマンドに `beta` が付いていたら、今はGA版に同じものがないか、まず `--help` で確かめてみてください。
 
 ## gsutil ではなく gcloud storage
 
