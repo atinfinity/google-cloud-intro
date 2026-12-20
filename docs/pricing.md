@@ -19,6 +19,8 @@
 | Cloud Run | 180,000 vCPU秒、360,000 GiB秒、200万リクエスト（リクエストベースの課金） | [Cloud Runの料金](cloud-run.md#pricing) |
 | Cloud Storage | Standardクラス5GB（us-west1 / us-central1 / us-east1） | [Cloud Storageの料金](cloud-storage.md#pricing) |
 | Secret Manager | 有効なシークレットバージョン6個、アクセス操作1万回 | [セキュリティの基本](security.md#secrets) |
+| BigQuery | クエリ1TiB、保存10GiB。クレジットカードなしで試せるサンドボックスもある | [BigQueryの料金](bigquery.md#pricing) |
+| Cloud Logging | ログの取り込み50GiB（プロジェクトごと）。保持30日まで追加料金なし | [Cloud Loggingの料金](logging-monitoring.md#pricing) |
 | Cloud SQL | **常時無料枠なし**。作った時点から課金される | [Cloud SQLの料金](cloud-sql.md#pricing) |
 
 ## Compute Engineの常時無料枠（チュートリアルで使う） { #compute-engine-free }

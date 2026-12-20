@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="600" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">データセット・テーブル・ジョブの関係</text>
+
+  <!-- project -->
+  <rect x="40" y="86" width="1220" height="420" rx="14" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="64" y="124" font-size="20" font-weight="700" fill="#5a5a5a">プロジェクト</text>
+
+  <!-- dataset -->
+  <rect x="64" y="144" width="640" height="340" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="88" y="184" font-size="23" font-weight="700">データセット</text>
+  <text x="240" y="184" font-size="16" font-family="Menlo" fill="#5a5a5a">my_dataset（場所：US）</text>
+  <text x="88" y="214" font-size="16" fill="#5a5a5a">テーブルを入れるフォルダ。場所（リージョン）と権限をここで決める</text>
+
+  <rect x="88" y="236" width="290" height="110" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="108" y="270" font-size="19" font-weight="700">テーブル</text>
+  <text x="200" y="270" font-size="16" font-family="Menlo" fill="#5a5a5a">sales</text>
+  <text x="108" y="298" font-size="15" fill="#5a5a5a">列（カラム）ごとに保存される</text>
+  <text x="108" y="324" font-size="15" fill="#5a5a5a">データそのものを持つ</text>
+
+  <rect x="394" y="236" width="290" height="110" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="414" y="270" font-size="19" font-weight="700">テーブル</text>
+  <text x="506" y="270" font-size="16" font-family="Menlo" fill="#5a5a5a">users</text>
+  <text x="414" y="298" font-size="15" fill="#5a5a5a">いくつでも作れる</text>
+
+  <rect x="88" y="362" width="596" height="98" rx="10" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="108" y="398" font-size="18" font-weight="700" fill="#b8661a">課金①　保存（ストレージ）</text>
+  <text x="108" y="428" font-size="15" fill="#5a5a5a">テーブルに入っているデータの量 × 期間。毎月10GiBまで無料</text>
+
+  <!-- jobs -->
+  <rect x="790" y="144" width="446" height="340" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="814" y="184" font-size="23" font-weight="700">ジョブ</text>
+  <text x="814" y="214" font-size="16" fill="#5a5a5a">BigQueryに頼んだ1回分の処理</text>
+
+  <rect x="814" y="236" width="398" height="48" rx="8" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="834" y="267" font-size="17" font-weight="700">クエリジョブ</text>
+  <text x="960" y="267" font-size="15" fill="#5a5a5a">SQLを実行する</text>
+  <rect x="814" y="296" width="398" height="48" rx="8" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="834" y="327" font-size="17" font-weight="700">読み込みジョブ</text>
+  <text x="978" y="327" font-size="15" fill="#5a5a5a">ファイルをテーブルに入れる</text>
+  <text x="834" y="370" font-size="15" fill="#5a5a5a">ほかにコピー、エクスポートなど</text>
+
+  <rect x="814" y="388" width="398" height="72" rx="10" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="834" y="418" font-size="18" font-weight="700" fill="#b8661a">課金②　クエリ（スキャン量）</text>
+  <text x="834" y="444" font-size="15" fill="#5a5a5a">読んだデータの量。毎月1TiBまで無料</text>
+
+  <line x1="810" y1="260" x2="708" y2="290" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="716" y="262" font-size="14" fill="#5a5a5a">読む</text>
+
+  <!-- note -->
+  <rect x="40" y="526" width="1220" height="56" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="561" font-size="18">テーブルの呼び方　<tspan font-family="Menlo" font-size="17">プロジェクトID.データセット.テーブル</tspan>　例：<tspan font-family="Menlo" font-size="17">bigquery-public-data.samples.shakespeare</tspan></text>
+</svg>

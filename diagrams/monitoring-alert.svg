@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">メトリクス・ダッシュボード・アップタイムチェック・アラート</text>
+
+  <!-- metrics -->
+  <rect x="40" y="96" width="320" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="134" font-size="21" font-weight="700">メトリクス</text>
+  <text x="62" y="164" font-size="15" fill="#5a5a5a">時間とともに変わる数値</text>
+  <text x="62" y="196" font-size="15">VMのCPU使用率、通信量</text>
+  <text x="62" y="222" font-size="15">Cloud Runのリクエスト数、</text>
+  <text x="62" y="246" font-size="15">レイテンシ</text>
+
+  <!-- uptime -->
+  <rect x="40" y="300" width="320" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="338" font-size="21" font-weight="700">アップタイムチェック</text>
+  <text x="62" y="368" font-size="15" fill="#5a5a5a">世界の複数の場所から</text>
+  <text x="62" y="392" font-size="15" fill="#5a5a5a">URLに定期的にアクセスして</text>
+  <text x="62" y="416" font-size="15" fill="#5a5a5a">応答があるかを確かめる</text>
+  <text x="62" y="448" font-size="15">結果もメトリクスになる</text>
+
+  <line x1="200" y1="296" x2="200" y2="270" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- dashboard -->
+  <rect x="460" y="96" width="340" height="170" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="482" y="134" font-size="21" font-weight="700">ダッシュボード</text>
+  <text x="482" y="164" font-size="15" fill="#5a5a5a">メトリクスをグラフで並べて見る</text>
+  <polyline points="490,240 540,220 580,228 630,196 680,206 730,180 770,190" fill="none" stroke="#2f72d4" stroke-width="3"/>
+  <line x1="364" y1="181" x2="454" y2="181" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="409" y="170" font-size="14" text-anchor="middle" fill="#5a5a5a">見る</text>
+
+  <!-- alert policy -->
+  <rect x="460" y="300" width="340" height="170" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="482" y="338" font-size="21" font-weight="700">アラートポリシー</text>
+  <text x="482" y="368" font-size="15" fill="#5a5a5a">条件を決めて見張る</text>
+  <text x="482" y="400" font-size="15">例：CPU使用率が80%を</text>
+  <text x="482" y="424" font-size="15">5分間超えた</text>
+  <text x="482" y="448" font-size="15">例：アップタイムチェックが失敗</text>
+  <line x1="364" y1="250" x2="454" y2="350" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="364" y1="400" x2="454" y2="400" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- notification -->
+  <rect x="900" y="300" width="360" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="922" y="338" font-size="21" font-weight="700">通知チャネル</text>
+  <text x="922" y="368" font-size="15" fill="#5a5a5a">条件を満たしたら知らせる先</text>
+  <text x="922" y="400" font-size="15">メール、SMS、Slack、</text>
+  <text x="922" y="424" font-size="15">Webhookなど</text>
+  <line x1="804" y1="385" x2="894" y2="385" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="849" y="374" font-size="14" text-anchor="middle" fill="#5a5a5a">通知</text>
+
+  <rect x="900" y="96" width="360" height="170" rx="12" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="922" y="134" font-size="19" font-weight="700">ログからも作れる</text>
+  <text x="922" y="166" font-size="15" fill="#5a5a5a">ログベースの指標：ログの件数を</text>
+  <text x="922" y="190" font-size="15" fill="#5a5a5a">数えてメトリクスにする</text>
+  <text x="922" y="222" font-size="15" fill="#5a5a5a">例：ERRORのログが1分に10件以上</text>
+
+  <rect x="40" y="496" width="1220" height="48" rx="10" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="527" font-size="17">Google Cloudのサービスが出すメトリクスは無料。アップタイムチェックは1プロジェクト月100万回まで無料</text>
+</svg>

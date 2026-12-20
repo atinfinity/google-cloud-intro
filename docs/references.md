@@ -72,6 +72,14 @@
 - [Cloud SQL の削除保護](https://docs.cloud.google.com/sql/docs/mysql/deletion-protection)
 - [gcloud sql instances create リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/create)
 
+## BigQuery
+
+- [BigQuery の料金（オンデマンド料金、保存料金、無料枠）](https://cloud.google.com/bigquery/pricing)
+- [BigQuery サンドボックス](https://docs.cloud.google.com/bigquery/docs/sandbox)
+- [BigQuery の費用管理のベストプラクティス（ドライラン、課金されるバイト数の上限）](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)
+- [クエリの費用を見積もる](https://docs.cloud.google.com/bigquery/docs/estimate-costs)
+- [bq コマンドでクエリを実行する（クイックスタート）](https://docs.cloud.google.com/bigquery/docs/quickstarts/query-public-dataset-bq)
+
 ## VPCネットワーク
 
 - [ネットワークの料金（Cloud NATを含む）](https://cloud.google.com/vpc/network-pricing)
@@ -113,6 +121,17 @@
 - [Cloud Run でシークレットを使う](https://docs.cloud.google.com/run/docs/configuring/services/secrets)
 - [Security Command Center のサービスティア](https://docs.cloud.google.com/security-command-center/docs/service-tiers)
 - [Security Command Center の有効化の概要](https://docs.cloud.google.com/security-command-center/docs/activate-scc-overview)
+
+## Cloud LoggingとMonitoring
+
+- [Google Cloud Observability の料金（Logging・Monitoring の無料枠）](https://cloud.google.com/stackdriver/pricing)
+- [ログのルーティングとストレージの概要（ログルーター、_Required と _Default）](https://docs.cloud.google.com/logging/docs/routing/overview)
+- [Cloud Logging の割り当てと上限（保持期間）](https://docs.cloud.google.com/logging/quotas)
+- [gcloud logging read リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/logging/read)
+- [Cloud Run のログ](https://docs.cloud.google.com/run/docs/logging)
+- [Ops Agent の概要](https://docs.cloud.google.com/logging/docs/agent/ops-agent)
+- [Compute Engine の VM を監視する](https://docs.cloud.google.com/compute/docs/instances/observe-monitor-vms)
+- [アップタイムチェック](https://docs.cloud.google.com/monitoring/uptime-checks)
 
 ## gcloud CLI
 

@@ -6,13 +6,13 @@
 
 1. **[全体像をつかむ](overview.md)**：Google Cloudとは何か、どんな部品でできているか（図解）。[主要サービス早見表](services.md)もあります
 2. **3つの土台を押さえる**（[リソース階層](resource-hierarchy.md)・[リージョンとゾーン](regions-zones.md)・[料金と無料枠](pricing.md)）
-3. **[用語集](glossary.md)で辞書を作る**：記事に出てくる主な用語を137個、用語集にまとめています
+3. **[用語集](glossary.md)で辞書を作る**：記事に出てくる主な用語を153個、用語集にまとめています
 4. **[gcloud CLIの基本](gcloud-basics.md)を知る**：コマンドの形、既定値の設定、認証。チュートリアルの前に一読しておくと迷いません
 5. **[手を動かす](tutorial.md)**：Compute EngineでVMを作り、Webサーバーを公開し、最後に片付ける（仕組みは[Compute Engineの解説](compute-engine.md)）。続けて[起動スクリプト](tutorial-startup-script.md)で自動化する
 6. **[コンテナで動かす](tutorial-cloud-run.md)**：同じページをCloud Runにデプロイし、VMとの違いを体感する（仕組みは[Cloud Runの解説](cloud-run.md)）
 7. **[ファイルを置く](cloud-storage.md)**：Cloud Storageの仕組みを知り、[CLIでバケットを操作する](tutorial-storage.md)。[静的サイトの公開](tutorial-static-site.md)にも挑戦する
 8. **[コードで作る](tutorial-terraform.md)**：Terraformで、最初のチュートリアルと同じVMとファイアウォールルールをコードから作り、まとめて片付ける
-9. **もう一歩深く**：必要に応じて[Cloud SQL](cloud-sql.md)・[VPCネットワーク](vpc.md)・[IAMとサービスアカウント](iam.md)・[セキュリティの基本](security.md)を読む
+9. **もう一歩深く**：必要に応じて[Cloud SQL](cloud-sql.md)・[BigQuery](bigquery.md)・[VPCネットワーク](vpc.md)・[IAMとサービスアカウント](iam.md)・[セキュリティの基本](security.md)・[Cloud LoggingとMonitoring](logging-monitoring.md)を読む
 
 詰まったときは[よくあるつまずきと次のステップ](troubleshooting.md)を、公式ドキュメントをたどりたいときは[参考リンク](references.md)を見てください。
 
