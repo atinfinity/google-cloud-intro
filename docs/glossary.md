@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を51個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を58個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -21,6 +21,8 @@
 | 料金 | 予算アラート | Budget alert | 利用額がしきい値を超えたらメールで知らせる。自動停止はしない |
 | 料金 | 従量課金 | Pay-as-you-go | 使った分だけ支払う方式 |
 | 料金 | 下り通信（エグレス） | Egress | Google Cloudから外へ出ていく通信。多くの場合課金対象 |
+| 料金 | 継続利用割引 | Sustained use discount | 1か月のうち長く動かしたVMに自動で付く割引。E2は対象外 |
+| 料金 | 確約利用割引 | Committed use discount | 1年または3年の利用を約束して受ける割引 |
 | 料金 | クラスA／クラスB操作 | Class A / Class B operations | Cloud StorageのAPI呼び出しの区分。書き込み・一覧がA、読み取りがBで、Aのほうが高い |
 | 権限 | IAM | Identity and Access Management | 誰がどのリソースに何をできるかを定める仕組み |
 | 権限 | プリンシパル | Principal | 権限を与える相手。Googleアカウント、グループ、サービスアカウントなど |
@@ -34,6 +36,11 @@
 | Compute Engine | 永続ディスク | Persistent Disk | VMに接続するネットワークディスク。標準・バランス・SSDなどがある |
 | Compute Engine | スナップショット | Snapshot | ディスクのバックアップ。保管容量に応じて課金 |
 | Compute Engine | 起動スクリプト | Startup script | VMの起動時に自動実行されるシェルスクリプト |
+| Compute Engine | マシンファミリー／シリーズ | Machine family / series | マシンタイプの分類。汎用・メモリ最適化などのファミリーの下に、E2・N4などのシリーズがある |
+| Compute Engine | 共有コア | Shared-core | 物理コアを他のVMと分け合う安価なマシンタイプ。例：e2-micro、e2-small |
+| Compute Engine | Hyperdisk | Hyperdisk | 性能を容量と別に指定できる新しいディスク。新しいマシンシリーズでは永続ディスクの代わりに使う |
+| Compute Engine | 停止／一時停止 | Stop / Suspend | 停止はメモリを捨てて止める。一時停止はメモリの中身を保存して止める。どちらもディスクの料金は続く |
+| Compute Engine | Spot VM | Spot VM | 余った設備を大幅割引で使うVM。Google Cloudの都合でいつでも停止される |
 | ネットワーク | VPC | Virtual Private Cloud | プロジェクト内の仮想ネットワーク。既定で「default」がある |
 | ネットワーク | サブネット | Subnet | VPCをリージョンごとに区切ったIPアドレス範囲 |
 | ネットワーク | ファイアウォールルール | Firewall rule | どの通信を許可／拒否するかのルール。VPC単位で設定 |

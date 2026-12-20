@@ -129,7 +129,7 @@ Cloud Storageには、誤って消したデータを取り戻すための仕組�
 gcloud storage buckets update gs://BUCKET_NAME --lifecycle-file=lifecycle.json
 ```
 
-## Compute Engineのディスクとの違い
+## [Compute Engine](compute-engine.md)のディスクとの違い
 
 | | Cloud Storage | 永続ディスク |
 | --- | --- | --- |

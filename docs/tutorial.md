@@ -1,6 +1,6 @@
 # チュートリアル：Compute EngineでWebサーバーを公開する
 
-無料枠の範囲内でVMを1台作り、nginxで「Hello」ページを公開します。所要時間は30〜45分程度です。各ステップは「GUI」と「CLI」のどちらか一方を実施すればOKです。
+無料枠の範囲内でVMを1台作り、nginxで「Hello」ページを公開します。VMの部品や料金の仕組みは、[Compute Engineの解説](compute-engine.md)にまとめています。所要時間は30〜45分程度です。各ステップは「GUI」と「CLI」のどちらか一方を実施すればOKです。
 
 <figure markdown="span">
   ![ファイアウォールで許可した通信だけがVMに届く](images/tutorial-architecture.png){ .diagram }
