@@ -9,7 +9,7 @@
 
 !!! note "gsutil ではなく gcloud storage を使う"
 
-    古い記事では `gsutil` コマンドがよく使われています。現在、Googleは `gsutil` を推奨しておらず、`gcloud storage` への移行を勧めています。本記事では `gcloud storage` だけを使います。対応表は[コマンド早見表](#cheatsheet)にあります。
+    古い記事では `gsutil` コマンドがよく使われています。現在、Googleは `gsutil` を推奨しておらず、`gcloud storage` への移行を勧めています。このサイトでは `gcloud storage` だけを使います。対応表は[コマンド早見表](#cheatsheet)にあります。
 
 ## 今回作るもの
 
@@ -22,7 +22,7 @@
 
 ## ステップ0：事前準備
 
-[Compute Engineのチュートリアル](tutorial.md)のステップ0と同じです。練習用プロジェクトを作り、予算アラートを設定し、**Cloud Shell**を開きます。以降のコマンドはすべてCloud Shellで実行します。
+[Compute Engineのチュートリアル](tutorial.md)のステップ0と同じです。練習用プロジェクトを作り、予算アラートを設定し、**Cloud Shell**を開きます。前のチュートリアルのプロジェクトを、そのまま使ってかまいません。以降のコマンドはすべてCloud Shellで実行します。
 
 ```bash
 # 操作対象のプロジェクトを設定（PROJECT_IDは自分のものに置き換える）
@@ -166,7 +166,7 @@ gcloud storage ls
 
 設定を外しても、それより前に消したデータ（ステップ5で上書きした古い `about.html` など）は、元の保持期間が終わるまで残ります。練習で使った数KBなら、料金はほぼかかりません。
 
-`rm --recursive` にバケットを指定すると、中身をすべて消してからバケットも削除します。取り消せないので、`$BUCKET` の中身を `echo $BUCKET` で確かめてから実行してください。プロジェクトごと消す場合は、[Compute Engineのチュートリアル](tutorial.md)のステップ7と同じです。
+`rm --recursive` にバケットを指定すると、中身をすべて消してからバケットも削除します。消したデータは、論理削除の期間（既定は7日）を過ぎると戻せません。論理削除を無効にしていれば、すぐに消えます。**取り消せない前提で**、`$BUCKET` の中身を `echo $BUCKET` で確かめてから実行してください。プロジェクトごと消す場合は、[Compute Engineのチュートリアル](tutorial.md)のステップ7と同じです。
 
 ## コマンド早見表 { #cheatsheet }
 
@@ -181,7 +181,7 @@ gcloud storage ls
 | 移動・名前変更 | `gcloud storage mv SRC DST` | `gsutil mv SRC DST` |
 | 中身を表示 | `gcloud storage cat gs://B/O` | `gsutil cat gs://B/O` |
 | メタデータを表示 | `gcloud storage objects describe gs://B/O` | `gsutil stat gs://B/O` |
-| 使用量 | `gcloud storage du -s -r gs://B` | `gsutil du -sh gs://B` |
+| 使用量 | `gcloud storage du --summarize --readable-sizes gs://B` | `gsutil du -sh gs://B` |
 | 削除 | `gcloud storage rm gs://B/O` | `gsutil rm gs://B/O` |
 | 論理削除から復元 | `gcloud storage restore gs://B/O` | — |
 | バケットごと削除 | `gcloud storage rm --recursive gs://B` | `gsutil rm -r gs://B` |

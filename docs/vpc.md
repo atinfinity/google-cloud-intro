@@ -2,7 +2,7 @@
 
 **VPC（Virtual Private Cloud）ネットワーク**は、プロジェクトの中に作る仮想のネットワークです。Compute EngineのVMは、必ずどこかのVPCネットワークにつながります。どの通信を通すかは、VPCに付けた**ファイアウォールルール**で決めます。
 
-VMのIPアドレスや、`default` ネットワークに最初から入っているルールは、[Compute Engineの解説](compute-engine.md#_3)にまとめています。このページでは、その背後にある仕組みを説明します。
+VMのIPアドレスや、`default` ネットワークに最初から入っているルールは、[Compute Engineの解説](compute-engine.md#network)にまとめています。このページでは、その背後にある仕組みを説明します。
 
 ## VPCはグローバル、サブネットはリージョン
 
@@ -48,11 +48,15 @@ VPCネットワークには、サブネットの作り方で2つのモードが�
 
     自動モードのVPCは、あとからカスタムモードに切り替えられます。ただし一方通行で、カスタムモードを自動モードに戻すことはできません。
 
+!!! danger "新しいVPCには許可ルールが1つもない"
+
+    自分で作ったVPCには、`default` のような許可ルールがありません。暗黙の動作で上りはすべて拒否されるので、VM同士の通信もSSHも、必要なものを自分で許可します。
+
 ## ファイアウォールルール
 
 ファイアウォールルールは、VPCごとに作ります。設定はVPC単位ですが、実際のチェックは**VMごと**に行われます。そのため、同じVPC内のVM同士の通信もルールの対象です。
 
-`default` ネットワークに最初から入っている許可ルール（`default-allow-ssh` など）の一覧は、[Compute Engineの解説のファイアウォール](compute-engine.md#_4)にあります。どれも優先度は65534です。
+`default` ネットワークに最初から入っている許可ルール（`default-allow-ssh` など）の一覧は、[Compute Engineの解説のファイアウォール](compute-engine.md#firewall)にあります。どれも優先度は65534です。
 
 ### ルールの部品
 
@@ -67,7 +71,7 @@ VPCネットワークには、サブネットの作り方で2つのモードが�
 
 ルールは**ステートフル**です。許可した通信の戻りパケットは、反対向きのルールがなくても自動で通ります。
 
-### 評価の順番
+### 評価の順番 { #firewall-order }
 
 1つの通信に対して、ルールは次の順で調べられます。
 
@@ -112,7 +116,7 @@ VPCネットワークには、サブネットの作り方で2つのモードが�
 
 SSHのように管理用のポートを開けるときは、`0.0.0.0/0` ではなく、自分のIPアドレスや後述のIAPの範囲に絞るのが基本です。
 
-## 外部IPを持たないVM
+## 外部IPを持たないVM { #private-vm }
 
 VMに外部IPを付けなければ、インターネットから直接届く道がなくなり、安全になります。その代わり、外への通信とSSHの入口を別に用意します。
 
@@ -131,15 +135,18 @@ VMに外部IPを付けなければ、インターネットから直接届く道�
 
     Cloud NATは、ゲートウェイの時間料金と、通過したデータ量に応じた料金がかかります。練習が終わったら削除してください。料金は[ネットワークの料金](https://cloud.google.com/vpc/network-pricing)を確認してください。
 
-### IAPでSSHする
+### IAPでSSHする { #iapssh }
 
-IAPのTCP転送を使うと、外部IPのないVMにもSSHできます。準備は2つです。
+IAPのTCP転送を使うと、外部IPのないVMにもSSHできます。外部IPのあるVMでも使えるので、`default-allow-ssh` を消したあとのSSHの入口にもなります。
+
+`default` ネットワークの `default-allow-ssh` は、インターネットのどこからでもSSHを受け付けます。Googleも、外部IPのあるVMがこのルールでSSHを受け付ける状態は推奨していません。次の順でIAP経由に切り替えます。
 
 1. IAPが使う送信元範囲 **`35.235.240.0/20`** からの `tcp:22` を許可するファイアウォールルールを作る
-2. SSHする人に、IAMロール「IAP-secured Tunnel User」（`roles/iap.tunnelResourceAccessor`）を付ける。自分で作ったプロジェクトのオーナーなら、すでに権限を持っている
+2. SSHする人に、**IAP で保護されたトンネル ユーザー**（`roles/iap.tunnelResourceAccessor`）のロールを付ける。自分で作ったプロジェクトのオーナーなら、すでに権限を持っている
+3. `--tunnel-through-iap` を付けてSSHできることを確かめてから、`default-allow-ssh` を削除する
 
 ```bash
-# IAPからのSSHだけを許可するルール（defaultネットワークの場合）
+# 1. IAPからのSSHだけを許可するルール（defaultネットワークの場合）
 gcloud compute firewall-rules create allow-ssh-from-iap \
   --network=default \
   --direction=INGRESS \
@@ -147,13 +154,16 @@ gcloud compute firewall-rules create allow-ssh-from-iap \
   --rules=tcp:22 \
   --source-ranges=35.235.240.0/20
 
-# IAP経由でSSHする
+# 3. IAP経由でSSHできることを確かめる
 gcloud compute ssh web-server --zone=us-central1-a --tunnel-through-iap
+
+# 3.（続き）確かめられたら、どこからでもSSHできるルールを削除する
+gcloud compute firewall-rules delete default-allow-ssh
 ```
 
-!!! tip "IAPを使うなら default-allow-ssh は不要"
+!!! warning "削除したあとは `--tunnel-through-iap` を付ける"
 
-    `default-allow-ssh` は、IAPに限らずインターネットのどこからでもSSHを受け付けます。IAP経由に切り替えたら、このルールを削除するか無効にすると安全です。
+    `default-allow-ssh` を消すと、外部IPのあるVMに `gcloud compute ssh` をフラグなしで実行しても、つながらなくなります。以後は、チュートリアルのSSHコマンドにも `--tunnel-through-iap` を付けてください。手順1のルールを作る前に削除すると、どちらの方法でもSSHできなくなります。
 
 ## よく使うコマンド
 
@@ -186,7 +196,3 @@ gcloud compute networks subnets create my-subnet \
 gcloud compute networks subnets update my-subnet \
   --region=us-central1 --enable-private-ip-google-access
 ```
-
-!!! danger "新しいVPCには許可ルールが1つもない"
-
-    自分で作ったVPCには、`default` のような許可ルールがありません。暗黙の動作で上りはすべて拒否されるので、VM同士の通信もSSHも、必要なものを自分で許可します。

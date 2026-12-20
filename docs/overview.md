@@ -21,9 +21,9 @@ Google Cloudは、Googleが自社のデータセンターで動かしている�
 
 | モデル | 代表サービス | 自分で管理するもの | 向いている用途 |
 | --- | --- | --- | --- |
-| **IaaS**（仮想マシン） | Compute Engine | OS、ミドルウェア、アプリ | 自由度が必要、既存サーバーの移行 |
+| **IaaS**（仮想マシン） | [Compute Engine](compute-engine.md) | OS、ミドルウェア、アプリ | 自由度が必要、既存サーバーの移行 |
 | **コンテナ管理** | GKE | コンテナ構成、アプリ | 多数のサービスをまとめて運用 |
-| **サーバーレス** | Cloud Run | コンテナイメージ（コード） | Web API、小さく始めたいアプリ |
-| **マネージドDB** | Cloud SQL | テーブル設計とデータ | バックアップやパッチを任せたい |
+| **サーバーレス** | [Cloud Run](cloud-run.md) | コンテナイメージ（コード） | Web API、小さく始めたいアプリ |
+| **マネージドDB** | [Cloud SQL](cloud-sql.md) | テーブル設計とデータ | バックアップやパッチを任せたい |
 
-本記事ではIaaSのCompute Engineを使います。管理範囲は広いものの、「普通のLinuxサーバー」として触れるので、クラウドの仕組みを学ぶのに最適です。
+このサイトのチュートリアルは、IaaSの[Compute Engine](tutorial.md)から始めます。管理範囲は広いものの、「普通のLinuxサーバー」として触れるので、クラウドの仕組みを学ぶのに最適です。続いて、同じページをサーバーレスの[Cloud Run](tutorial-cloud-run.md)で動かし、最後にファイル置き場の[Cloud Storage](tutorial-storage.md)を使います。

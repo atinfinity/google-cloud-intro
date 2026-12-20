@@ -2,7 +2,7 @@
 
 **Cloud SQL**は、MySQL・PostgreSQL・SQL ServerをGoogleが運用してくれるマネージドなデータベースサービスです。サーバーの用意、OSやDBのパッチ当て、バックアップ、障害時の切り替えを任せられます。アプリからは、いつものSQLとクライアントライブラリでそのまま使えます。
 
-ただし、**常時無料枠はありません**。インスタンスを作った時点から、使っていなくても料金がかかります。練習するときは、最後の[料金](#pricing)と[片付け](#cleanup)を先に読んでください。
+ただし、**常時無料枠はありません**。インスタンスを作った時点から、使っていなくても料金がかかります。練習するときは、このページ後半の[料金](#pricing)と[片付け](#cleanup)を先に読んでください。
 
 ## インスタンス・データベース・ユーザー
 
@@ -83,11 +83,11 @@ gcloudでは、共有コアは `--tier=db-f1-micro` のように指定します�
 | --- | --- | --- |
 | ① パブリックIPに直接 | **承認済みネットワーク**に登録したIPアドレスからだけ接続を受け付ける | 固定IPの手元PCから少し触る。SSL/TLSの設定は自分で行う |
 | ② コネクタ経由 | **Cloud SQL Auth Proxy**や言語別のコネクタ（Java、Python、Go、Node.js）が、IAMで認可してTLSで暗号化する | 手元PC、Compute Engine、Cloud Run。IPの登録が要らない |
-| ③ プライベートIP | 同じVPCネットワークの中から、内部IPで接続する | 本番。インターネットに出さない |
+| ③ プライベートIP | 同じ[VPCネットワーク](vpc.md)の中から、内部IPで接続する。事前にVPC側で**プライベートサービスアクセス**（または**Private Service Connect**）の設定が必要 | 本番。インターネットに出さない |
 
 Auth Proxyは、新しい通り道を作るものではありません。パブリックIPかプライベートIPのどちらかに届く場所で動かします。使うアカウントには、**Cloud SQLクライアント**（`roles/cloudsql.client`）のロールが必要です。
 
-### Cloud Runからつなぐ
+### Cloud Runからつなぐ { #cloud-run }
 
 Cloud Runには、Auth Proxyが組み込まれています。デプロイ時にインスタンスの**接続名**（`プロジェクトID:リージョン:インスタンスID`）を渡すと、コンテナの中から `/cloudsql/接続名` のUnixソケットで接続できます。
 
@@ -95,6 +95,7 @@ Cloud Runには、Auth Proxyが組み込まれています。デプロイ時に�
 # Cloud RunのサービスにCloud SQLインスタンスをつなぐ
 gcloud run deploy my-app \
   --image=IMAGE \
+  --region=us-central1 \
   --add-cloudsql-instances=my-project:us-central1:my-db
 ```
 
@@ -172,9 +173,12 @@ gcloud sql instances patch my-db --activation-policy=ALWAYS
 
 無料トライアルインスタンスは、コンソールのCloud SQLの「Get Started」ページから作ります。30日たつと接続できなくなり、そのあと90日の猶予期間を過ぎると削除されます。猶予期間中は料金はかかりません。
 
-有料で練習する場合の例です。
+有料で練習する場合の例です（`--region` などの既定値は[gcloud CLIの基本](gcloud-basics.md#config)で設定できます）。パスワードをコマンドに直接書くと、シェルの履歴に残ります（[コマンドの履歴にも注意](security.md#secrets)）。ここでは `read -s` で、画面に表示せずに変数へ入れてから渡します（Cloud Shellなどbashの書き方です。zshでは `read -rs "ROOT_PW?rootのパスワード: "` のように書きます）。
 
 ```bash
+# パスワードを入力して変数に入れる（入力は表示されない）
+read -rsp "rootのパスワード: " ROOT_PW; echo
+
 # 一番小さい構成でMySQLのインスタンスを作る（数分かかる）
 gcloud sql instances create my-db \
   --database-version=MYSQL_8_0 \
@@ -182,15 +186,19 @@ gcloud sql instances create my-db \
   --tier=db-f1-micro \
   --region=us-central1 \
   --storage-size=10 \
-  --root-password='ここにパスワード'
+  --root-password="$ROOT_PW"
 
 # データベースとユーザーを作る
 gcloud sql databases create app_db --instance=my-db
-gcloud sql users create app_user --instance=my-db --password='ここにパスワード'
+read -rsp "app_userのパスワード: " APP_PW; echo
+gcloud sql users create app_user --instance=my-db --password="$APP_PW"
+unset ROOT_PW APP_PW
 
 # インスタンスの一覧
 gcloud sql instances list
 ```
+
+あとからパスワードを変えるときは、`gcloud sql users set-password app_user --instance=my-db --prompt-for-password` を使うと、入力を画面に出さずに設定できます。
 
 ## 片付け { #cleanup }
 

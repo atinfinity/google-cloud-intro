@@ -60,7 +60,7 @@ Cloud Runは、リクエストの量を見てインスタンスの数を決め�
 | 最小インスタンス数 | 0 | `--min-instances=1` |
 | リクエストのタイムアウト | 5分（最大60分） | `--timeout=600` |
 
-## 料金と常時無料枠
+## 料金と常時無料枠 { #pricing }
 
 既定の**リクエストベースの課金**では、インスタンスが次の状態にある時間だけ、CPUとメモリに料金がかかります。時間は100ミリ秒単位で切り上げます。
 
@@ -87,6 +87,8 @@ Cloud Runは、リクエストの量を見てインスタンスの数を決め�
 
 ## よく使うコマンド
 
+`--region` を毎回書くのが面倒なら、[既定値を設定する](gcloud-basics.md#config)の方法で `run/region` を設定すると省略できます。
+
 ```bash
 # ソースコードからビルドしてデプロイ（Dockerfileがあればそれを使う）
 gcloud run deploy hello --source . --region=us-central1
@@ -108,6 +110,15 @@ gcloud run services update hello --region=us-central1 --max-instances=3
 # サービスを削除
 gcloud run services delete hello --region=us-central1
 ```
+
+## 権限とほかのサービスへの接続 { #connections }
+
+| 項目 | 押さえること | 詳しく |
+| --- | --- | --- |
+| 実行時のID | 指定しないと、Compute Engineの既定のサービスアカウントで動く。本番では `--service-account` でアプリ専用のものを指定する | [既定のサービスアカウントに注意](iam.md#default-sa) |
+| 公開範囲 | `--allow-unauthenticated` を付けると、URLを知っている誰でも呼び出せる。付けなければ、Cloud Run 起動元（`roles/run.invoker`）を持つ呼び出しだけを受け付ける | [権限は最小限に](security.md#permissions) |
+| 秘密情報 | 環境変数に直接書かず、Secret Managerに置いて `--set-secrets` で渡す | [秘密情報はSecret Managerに](security.md#secrets) |
+| データベース | `--add-cloudsql-instances` で、Cloud SQLにUnixソケットでつなぐ | [Cloud Runからつなぐ](cloud-sql.md#cloud-run) |
 
 ## Compute Engineとの使い分け
 

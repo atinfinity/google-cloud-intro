@@ -9,7 +9,7 @@
 | 場所 | 準備 | 向いている使い方 |
 | --- | --- | --- |
 | **Cloud Shell** | 不要。コンソール右上のアイコンで開く | 練習、ちょっとした操作。このサイトのチュートリアルはこちらが前提 |
-| 手元のPC | [gcloud CLIをインストール](https://cloud.google.com/sdk/docs/install)して `gcloud init` を実行 | 普段のエディタやスクリプトと組み合わせたいとき |
+| 手元のPC | [gcloud CLIをインストール](https://docs.cloud.google.com/sdk/docs/install-sdk)して `gcloud init` を実行 | 普段のエディタやスクリプトと組み合わせたいとき |
 
 Cloud Shellには、gcloudが最初から入っていて、コンソールにログインしたアカウントで認証も済んでいます。新しいセッションで初めてgcloudを実行したときは、そのアカウントでの承認を求められます。
 
@@ -68,7 +68,7 @@ gcloud components list
 
     gcloudは、追加の機能を**コンポーネント**という単位で配っています。必要になったら `gcloud components install` で入れます。ただし、APTやyumなどのパッケージマネージャーで入れたgcloudでは、この仕組みが使えません。その場合は、パッケージマネージャーで追加のパッケージを入れます。
 
-## 既定値を設定する（gcloud config）
+## 既定値を設定する（gcloud config） { #config }
 
 毎回 `--project` や `--zone` を書くのは面倒です。よく使う値は**プロパティ**として保存しておくと、省略できます。
 
@@ -141,7 +141,7 @@ gcloudの認証には、似た名前のコマンドが2つあります。**ど�
 | `gcloud auth login` | **gcloud自身** | 自分のアカウントでgcloudコマンドを実行する |
 | `gcloud auth application-default login` | **自分で書いたプログラム**（Googleのクライアントライブラリ） | 手元で開発中のアプリから、自分の権限でGoogle CloudのAPIを呼ぶ |
 
-後者で作られる認証情報を、**ADC（アプリケーションのデフォルト認証情報）**と呼びます。クライアントライブラリは、ADCを決まった場所から自動で探して使います。2つは独立していて、`gcloud auth application-default login` を実行しても、gcloudが使うアカウントは変わりません。
+後者で作られる認証情報を、**ADC（アプリケーションのデフォルト認証情報）**と呼びます。クライアントライブラリは、ADCを決まった場所から自動で探して使います。VMやCloud Runの上では、アタッチした[サービスアカウント](iam.md#service-account)がADCとして使われます。2つは独立していて、`gcloud auth application-default login` を実行しても、gcloudが使うアカウントは変わりません。
 
 ```bash
 # gcloudにログイン（ブラウザが開く。ブラウザのない環境では --no-browser）
@@ -178,7 +178,7 @@ gcloud compute instances describe web-server --zone=us-central1-a --format=json
 # 名前・ゾーン・状態だけの表にする
 gcloud compute instances list --format="table(name,zone,status)"
 
-# 外部IPだけを取り出して変数に入れる（チュートリアルのステップ6と同じ）
+# 外部IPだけを取り出して変数に入れる（Compute Engineのチュートリアルのステップ6と同じ）
 EXTERNAL_IP=$(gcloud compute instances describe web-server \
   --zone=us-central1-a \
   --format='get(networkInterfaces[0].accessConfigs[0].natIP)')
@@ -224,7 +224,7 @@ gcloud auth list --filter=status:ACTIVE --format="value(account)"
 | `--quiet`（`-q`） | 確認の質問をすべて省く。答えが必要なときは既定値を使い、既定値がなければエラーになる |
 | `--verbosity=debug` | ログの量を変える。`debug`、`info`、`warning`（既定）、`error`、`critical`、`none` |
 | `--format`、`--filter` | 出力の形と、表示する行（前の節） |
-| `--impersonate-service-account=メールアドレス` | 自分のアカウントではなく、指定したサービスアカウントとしてAPIを呼ぶ |
+| `--impersonate-service-account=メールアドレス` | 自分のアカウントではなく、指定したサービスアカウントとしてAPIを呼ぶ（[権限借用](iam.md#impersonation)） |
 
 !!! danger "--quiet は削除の確認も飛ばす"
 
@@ -251,15 +251,26 @@ Cloud Storageの操作には、古くから `gsutil` というコマンドが使
 
 | したいこと | コマンド | 使っているページ |
 | --- | --- | --- |
-| プロジェクトを設定 | `gcloud config set project PROJECT_ID` | [チュートリアル：Compute Engine](tutorial.md)、[チュートリアル：Cloud Storage](tutorial-storage.md) |
-| APIを有効化 | `gcloud services enable compute.googleapis.com` | [チュートリアル：Compute Engine](tutorial.md) |
+| プロジェクトを設定 | `gcloud config set project PROJECT_ID` | すべてのチュートリアル |
+| APIを有効化 | `gcloud services enable compute.googleapis.com` | [チュートリアル：Compute Engine](tutorial.md)、[起動スクリプト](tutorial-startup-script.md)、[チュートリアル：Cloud Run](tutorial-cloud-run.md)、[チュートリアル：Cloud Storage](tutorial-storage.md) |
 | VMを作る | `gcloud compute instances create 名前 --zone=ZONE ...` | [チュートリアル：Compute Engine](tutorial.md) |
+| 起動スクリプト付きでVMを作る | `gcloud compute instances create 名前 --metadata-from-file=startup-script=FILE ...` | [起動スクリプト](tutorial-startup-script.md) |
+| 起動スクリプトを差し替える | `gcloud compute instances add-metadata 名前 --metadata-from-file=startup-script=FILE` | [起動スクリプト](tutorial-startup-script.md) |
+| 起動の様子を外から見る | `gcloud compute instances get-serial-port-output 名前 --zone=ZONE` | [起動スクリプト](tutorial-startup-script.md) |
 | VMの一覧 | `gcloud compute instances list` | [Compute Engine](compute-engine.md) |
-| VMにSSH接続 | `gcloud compute ssh 名前 --zone=ZONE` | [チュートリアル：Compute Engine](tutorial.md) |
+| VMにSSH接続 | `gcloud compute ssh 名前 --zone=ZONE`（IAP経由なら `--tunnel-through-iap`） | [チュートリアル：Compute Engine](tutorial.md)、[起動スクリプト](tutorial-startup-script.md)、[VPCネットワーク](vpc.md#iapssh) |
 | VMの停止・起動 | `gcloud compute instances stop` / `start` | [Compute Engine](compute-engine.md) |
-| ファイアウォールルールを作る | `gcloud compute firewall-rules create` | [チュートリアル：Compute Engine](tutorial.md) |
-| VMの外部IPを取り出す | `gcloud compute instances describe 名前 --format='get(...natIP)'` | [チュートリアル：Compute Engine](tutorial.md) |
-| VMを削除 | `gcloud compute instances delete 名前 --zone=ZONE` | [チュートリアル：Compute Engine](tutorial.md) |
-| バケットを作る | `gcloud storage buckets create gs://B --location=L` | [チュートリアル：Cloud Storage](tutorial-storage.md) |
-| ファイルを出し入れ | `gcloud storage cp SRC DST` | [チュートリアル：Cloud Storage](tutorial-storage.md) |
+| ファイアウォールルールを作る | `gcloud compute firewall-rules create` | [チュートリアル：Compute Engine](tutorial.md)、[起動スクリプト](tutorial-startup-script.md) |
+| VMの外部IPを取り出す | `gcloud compute instances describe 名前 --format='get(...natIP)'` | [チュートリアル：Compute Engine](tutorial.md)、[起動スクリプト](tutorial-startup-script.md) |
+| VMを削除 | `gcloud compute instances delete 名前 --zone=ZONE` | [チュートリアル：Compute Engine](tutorial.md)、[起動スクリプト](tutorial-startup-script.md) |
+| ソースからCloud Runにデプロイ | `gcloud run deploy 名前 --source . --region=R --allow-unauthenticated` | [チュートリアル：Cloud Run](tutorial-cloud-run.md) |
+| Cloud RunのURLを取り出す | `gcloud run services describe 名前 --region=R --format='value(status.url)'` | [チュートリアル：Cloud Run](tutorial-cloud-run.md) |
+| Cloud Runのサービスを削除 | `gcloud run services delete 名前 --region=R` | [チュートリアル：Cloud Run](tutorial-cloud-run.md) |
+| イメージのリポジトリを削除 | `gcloud artifacts repositories delete 名前 --location=R` | [チュートリアル：Cloud Run](tutorial-cloud-run.md) |
+| バケットを作る | `gcloud storage buckets create gs://B --location=L` | [チュートリアル：Cloud Storage](tutorial-storage.md)、[静的サイト公開](tutorial-static-site.md) |
+| ファイルを出し入れ | `gcloud storage cp SRC DST` | [チュートリアル：Cloud Storage](tutorial-storage.md)、[静的サイト公開](tutorial-static-site.md) |
+| フォルダを同期 | `gcloud storage rsync SRC DST --recursive` | [チュートリアル：Cloud Storage](tutorial-storage.md) |
+| バケットを公開する | `gcloud storage buckets add-iam-policy-binding gs://B --member=allUsers --role=roles/storage.objectViewer` | [静的サイト公開](tutorial-static-site.md) |
+| メインページを設定 | `gcloud storage buckets update gs://B --web-main-page-suffix=index.html` | [静的サイト公開](tutorial-static-site.md) |
+| バケットを中身ごと削除 | `gcloud storage rm --recursive gs://B` | [チュートリアル：Cloud Storage](tutorial-storage.md)、[静的サイト公開](tutorial-static-site.md) |
 | プロジェクトを削除 | `gcloud projects delete PROJECT_ID` | [チュートリアル：Compute Engine](tutorial.md) |

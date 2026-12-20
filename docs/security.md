@@ -72,13 +72,9 @@ Google Cloudの入口は、自分のGoogleアカウントです。ここを乗�
 
 | 避けること | 代わりに |
 | --- | --- |
-| **既定のサービスアカウント**のまま本番のアプリを動かす | アプリ専用のサービスアカウントを作り、必要なロールだけを付けてアタッチする |
-| **サービスアカウントキー**（JSONファイル）を作る | VMやCloud Runには**アタッチ**、手元で試すときは**権限借用** |
+| **既定のサービスアカウント**のまま本番のアプリを動かす（編集者ロールが付いていることがある。[既定のサービスアカウントに注意](iam.md#default-sa)） | アプリ専用のサービスアカウントを作り、必要なロールだけを付けてアタッチする |
+| **サービスアカウントキー**（JSONファイル）を作る | VMやCloud Runには**アタッチ**、手元では**権限借用**（[サービスアカウントキーは作らない](iam.md#no-keys)） |
 | キーをGitにコミットする、チャットやメールで送る | そもそも作らない。作ってしまったら、不要になった時点で削除する |
-
-!!! warning "既定のサービスアカウントは編集者を持っていることがある"
-
-    何も指定せずに作ったVMやCloud Runのサービスは、Compute Engineの既定のサービスアカウントを使います。これにはプロジェクトの**編集者**ロールが付いていることがあり、アプリが乗っ取られるとプロジェクトのほとんどのリソースを操作されてしまいます。付くかどうかの条件は[既定のサービスアカウントに注意](iam.md#default-sa)を見てください。
 
 ## ネットワーク
 
@@ -91,19 +87,15 @@ VMは、インターネットから届く入口をできるだけ減らします
 | SSHは**IAP**経由にする | IAMで本人を確認してから、VMの内部IPへ中継する。許可する送信元は `35.235.240.0/20` だけで済む |
 | ファイアウォールルールを定期的に見直す | 練習で開けたルールが残りやすい |
 
-`default` ネットワークには、インターネットのどこからでもSSHを受け付ける `default-allow-ssh` が最初から入っています。Googleも、外部IPのあるVMがこのルールでSSHを受け付ける状態は推奨していません。手順は[IAPでSSHする](vpc.md#iapssh)を見てください。
+`default` ネットワークには、インターネットのどこからでもSSHを受け付ける `default-allow-ssh` が最初から入っています。IAP用のルールを作ってからこのルールを削除し、以後は `--tunnel-through-iap` を付けてSSHします。手順は[IAPでSSHする](vpc.md#iapssh)にまとめています。
 
 ```bash
 # SSHとRDPを、どこから許可しているかを確かめる
 gcloud compute firewall-rules list \
   --format="table(name,network,sourceRanges.list(),allowed[].map().firewall_rule().list())"
-
-# IAP経由に切り替えたら、どこからでもSSHできるルールを消す
-# 先にIAP用のルール（allow-ssh-from-iap）を作っておかないと、SSHできなくなる
-gcloud compute firewall-rules delete default-allow-ssh
 ```
 
-## データ
+## データ { #data }
 
 Cloud Storageのバケットは、作った直後は非公開です。ただし `allUsers` にロールを付けると、URLを知っている人なら誰でも読めるようになります。設定の詳細は[Cloud Storageのアクセス制御](cloud-storage.md#access-control)にあります。
 
@@ -125,7 +117,7 @@ gcloud storage buckets update gs://BUCKET_NAME --public-access-prevention
 
 公開用のバケットの作り方は、[チュートリアル：静的サイト公開](tutorial-static-site.md)で扱っています。
 
-## 秘密情報はSecret Managerに
+## 秘密情報はSecret Managerに { #secrets }
 
 データベースのパスワードや外部サービスのAPIキーなどの**秘密情報**は、ソースコードに直接書かないでください。Gitにコミットすると履歴に残り、あとから消しても取り出せます。VMの起動スクリプトやメタデータに書くのも避けます。
 
