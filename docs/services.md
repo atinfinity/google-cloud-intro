@@ -11,11 +11,11 @@
 | ファイルや画像を置きたい | **[Cloud Storage](cloud-storage.md)** | 容量無制限のオブジェクトストレージ |
 | MySQL / PostgreSQLを使いたい | **[Cloud SQL](cloud-sql.md)** | バックアップやパッチを任せられるRDB |
 | スマホアプリのデータを保存したい | **Firestore** | ドキュメント型NoSQL。Firebaseと連携 |
-| 大量データをSQLで分析したい | **BigQuery** | サーバー管理不要のデータウェアハウス |
+| 大量データをSQLで分析したい | **[BigQuery](bigquery.md)** | サーバー管理不要のデータウェアハウス |
 | 生成AIや機械学習を使いたい | **Vertex AI** | Geminiなどのモデル利用と、学習・運用の基盤 |
 | コンテナイメージを保管したい | **Artifact Registry** | イメージやパッケージの置き場 |
 | ビルドとデプロイを自動化したい | **Cloud Build** | CI/CDサービス |
-| ログやメトリクスを見たい | **Cloud Logging / Cloud Monitoring** | ログ検索と監視・アラート |
+| ログやメトリクスを見たい | **[Cloud Logging / Cloud Monitoring](logging-monitoring.md)** | ログ検索と監視・アラート |
 | ネットワークを分けたい | **[VPC](vpc.md)** | VMなどをつなぐ自分専用のネットワークとファイアウォール |
 | 権限を管理したい | **[IAM](iam.md)** | 誰が何をできるかを制御 |
 | パスワードやAPIキーを安全に置きたい | **[Secret Manager](security.md)** | 秘密情報をバージョン付きで保管し、読める相手をIAMで決める |

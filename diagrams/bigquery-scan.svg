@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">クエリの料金は「読んだ列とパーティションの量」で決まる</text>
+
+  <!-- left: SELECT * -->
+  <text x="40" y="104" font-size="20" font-weight="700"><tspan font-family="Menlo" font-size="18">SELECT *</tspan>　すべての列を読む</text>
+  <g font-size="15" font-family="Menlo">
+    <rect x="40" y="122" width="140" height="300" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <rect x="180" y="122" width="140" height="300" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <rect x="320" y="122" width="140" height="300" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <rect x="460" y="122" width="140" height="300" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="110" y="150" text-anchor="middle">date</text>
+    <text x="250" y="150" text-anchor="middle">word</text>
+    <text x="390" y="150" text-anchor="middle">count</text>
+    <text x="530" y="150" text-anchor="middle">corpus</text>
+  </g>
+  <text x="40" y="456" font-size="17" fill="#b8661a" font-weight="700">4列すべてが課金の対象</text>
+  <text x="40" y="482" font-size="15" fill="#5a5a5a"><tspan font-family="Menlo">LIMIT 10</tspan> を付けても、読む量は変わらない</text>
+
+  <!-- right: columns + partition -->
+  <text x="680" y="104" font-size="20" font-weight="700">列を指定 ＋ パーティションで絞る</text>
+  <g font-size="15" font-family="Menlo">
+    <rect x="680" y="122" width="140" height="300" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+    <rect x="820" y="122" width="140" height="300" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+    <rect x="960" y="122" width="140" height="300" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+    <rect x="1100" y="122" width="140" height="300" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+    <rect x="820" y="222" width="140" height="70" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <rect x="960" y="222" width="140" height="70" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="750" y="150" text-anchor="middle">date</text>
+    <text x="890" y="150" text-anchor="middle">word</text>
+    <text x="1030" y="150" text-anchor="middle">count</text>
+    <text x="1170" y="150" text-anchor="middle">corpus</text>
+  </g>
+  <line x1="680" y1="222" x2="1240" y2="222" stroke="#2f72d4" stroke-width="2" stroke-dasharray="6 5"/>
+  <line x1="680" y1="292" x2="1240" y2="292" stroke="#2f72d4" stroke-width="2" stroke-dasharray="6 5"/>
+  <text x="696" y="200" font-size="14" fill="#5a5a5a">11月の分</text>
+  <text x="696" y="262" font-size="14" fill="#2f72d4" font-weight="700">12月の分</text>
+  <text x="696" y="330" font-size="14" fill="#5a5a5a">1月の分</text>
+  <text x="680" y="456" font-size="17" fill="#b8661a" font-weight="700">使う2列 × 使う月だけが課金の対象</text>
+  <text x="680" y="482" font-size="15" fill="#5a5a5a">日付でパーティション分割したテーブルを、<tspan font-family="Menlo">WHERE</tspan> で日付を絞って読む</text>
+
+  <rect x="40" y="504" width="1220" height="44" rx="10" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="533" font-size="16">実行前に <tspan font-family="Menlo">--dry_run</tspan>（コンソールでは右上の見積もり表示）で、読む量を確かめる</text>
+</svg>

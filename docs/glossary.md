@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を137個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を153個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -84,6 +84,14 @@
 | Cloud SQL | 高可用性（HA） | High availability | 別ゾーンにスタンバイを置き、障害時に自動で切り替える構成。料金は2倍 |
 | Cloud SQL | リードレプリカ | Read replica | プライマリを非同期でコピーした読み取り専用のインスタンス |
 | Cloud SQL | 削除保護 | Deletion protection | インスタンスの誤削除を防ぐ設定。オンの間は削除できない |
+| BigQuery | データセット | Dataset | BigQueryでテーブルを入れるフォルダ。作成時に場所（`US` など）を決め、あとから変えられない |
+| BigQuery | ジョブ | Job | BigQueryに頼んだ1回分の処理。クエリ、読み込み、コピー、エクスポートなどがある |
+| BigQuery | スキャン量 | Bytes processed | クエリが読んだデータの量。オンデマンド料金ではこの量で課金され、毎月1TiBまで無料 |
+| BigQuery | ドライラン | Dry run | クエリを実行せずに、読む量だけを見積もる機能。`bq query --dry_run` で使う |
+| BigQuery | 課金されるバイト数の上限 | Maximum bytes billed | クエリが読む量の上限。見積もりが上限を超えると、実行されずにエラーになり料金もかからない。`--maximum_bytes_billed` で指定する |
+| BigQuery | パーティション分割テーブル | Partitioned table | 日付などで区切って保存したテーブル。`WHERE` で区切りを絞ると、その範囲だけを読む |
+| BigQuery | 一般公開データセット | Public dataset | Googleが公開し、誰でもクエリできるデータセット。払うのはクエリの料金だけ |
+| BigQuery | BigQueryサンドボックス | BigQuery sandbox | クレジットカードなしでBigQueryを試せる仕組み。無料枠の範囲に限られ、テーブルは60日で消える |
 | ネットワーク | VPC | Virtual Private Cloud | プロジェクト内の仮想ネットワーク。既定で「default」がある |
 | ネットワーク | defaultネットワーク | Default network | 新しいプロジェクトに最初からある自動モードのVPC。SSHなどの許可ルールが入っている |
 | ネットワーク | 自動モード／カスタムモード | Auto mode / Custom mode | VPCのサブネットの作り方。自動は全リージョンに自動作成、カスタムは自分で作る。本番はカスタム推奨 |
@@ -126,6 +134,14 @@
 | セキュリティ | ログエクスプローラ | Logs Explorer | コンソールでログを検索して見る画面。監査ログもここで見られる |
 | セキュリティ | ロールの推奨事項 | Role recommendations | 使われていない権限を見つけ、外すか狭いロールに替えるよう提案するIAMの機能 |
 | セキュリティ | Security Command Center | Security Command Center | 設定ミスや脆弱性を見つけるセキュリティ管理サービス。Standardティアは追加料金なし |
+| 監視 | ログバケット | Log bucket | Cloud Loggingのログの保存場所。`_Required`（400日、無料）と `_Default`（既定30日）が最初からある |
+| 監視 | ログルーター／シンク | Log Router / Sink | 集まったログを、シンクのルールに従ってログバケットなどの行き先に振り分ける仕組み |
+| 監視 | Ops Agent | Ops Agent | Compute EngineのVMに入れて、VMの中のログやメモリ使用率などのメトリクスをCloud Logging・Cloud Monitoringに送るエージェント |
+| 監視 | メトリクス | Metric | CPU使用率やリクエスト数など、時間とともに変わる数値。Cloud Monitoringで集めてグラフにする |
+| 監視 | ダッシュボード | Dashboard | メトリクスのグラフを並べた画面 |
+| 監視 | アップタイムチェック | Uptime check | 世界の複数の場所から、URLに定期的にアクセスして応答を確かめる機能 |
+| 監視 | アラートポリシー | Alerting policy | メトリクスを見張る条件。満たすと通知チャネルに知らせる |
+| 監視 | 通知チャネル | Notification channel | アラートの知らせ先。メール、SMS、Slack、Webhookなど |
 | ツール | Google Cloudコンソール | Google Cloud console | ブラウザで操作する管理画面（console.cloud.google.com） |
 | ツール | Cloud Shell | Cloud Shell | ブラウザで使えるターミナル。gcloudが最初から入っている |
 | ツール | gcloud CLI | Google Cloud CLI | コマンドで操作するための公式ツール |

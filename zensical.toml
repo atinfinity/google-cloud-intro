@@ -26,9 +26,11 @@ nav = [
     { "Cloud Run" = "cloud-run.md" },
     { "Cloud Storage" = "cloud-storage.md" },
     { "Cloud SQL" = "cloud-sql.md" },
+    { "BigQuery" = "bigquery.md" },
     { "VPCネットワーク" = "vpc.md" },
     { "IAMとサービスアカウント" = "iam.md" },
     { "セキュリティの基本" = "security.md" },
+    { "Cloud LoggingとMonitoring" = "logging-monitoring.md" },
   ] },
   { "実践" = [
     { "gcloud CLIの基本" = "gcloud-basics.md" },

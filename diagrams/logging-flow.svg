@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="600" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">ログが集まって保存され、見られるまで</text>
+
+  <!-- sources -->
+  <text x="40" y="100" font-size="18" font-weight="700" fill="#5a5a5a">ログを出すもの</text>
+  <rect x="40" y="116" width="300" height="96" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="60" y="150" font-size="19" font-weight="700">Cloud Run</text>
+  <text x="60" y="176" font-size="15" fill="#5a5a5a">リクエストログ、</text>
+  <text x="60" y="198" font-size="15" fill="#5a5a5a">コンテナの標準出力・標準エラー</text>
+  <rect x="40" y="226" width="300" height="96" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="60" y="260" font-size="19" font-weight="700">Compute Engine</text>
+  <text x="60" y="286" font-size="15" fill="#5a5a5a">VMの中のログ（syslogなど）は</text>
+  <text x="60" y="308" font-size="15" fill="#5a5a5a">Ops Agentを入れると送られる</text>
+  <rect x="40" y="336" width="300" height="96" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="60" y="370" font-size="19" font-weight="700">監査ログ</text>
+  <text x="60" y="396" font-size="15" fill="#5a5a5a">誰が、いつ、何をしたか</text>
+  <text x="60" y="418" font-size="15" fill="#5a5a5a">（VMの作成、IAMの変更など）</text>
+
+  <!-- router -->
+  <rect x="420" y="116" width="230" height="316" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="535" y="250" font-size="21" font-weight="700" text-anchor="middle">ログルーター</text>
+  <text x="535" y="280" font-size="15" fill="#5a5a5a" text-anchor="middle">シンクのルールで</text>
+  <text x="535" y="302" font-size="15" fill="#5a5a5a" text-anchor="middle">行き先を振り分ける</text>
+
+  <line x1="344" y1="164" x2="414" y2="200" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="344" y1="274" x2="414" y2="274" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="344" y1="384" x2="414" y2="350" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- buckets -->
+  <text x="730" y="100" font-size="18" font-weight="700" fill="#5a5a5a">ログバケット（保存場所）</text>
+  <rect x="730" y="116" width="290" height="146" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="750" y="152" font-size="19" font-weight="700" font-family="Menlo">_Required</text>
+  <text x="750" y="182" font-size="15">管理アクティビティ・システムイベント</text>
+  <text x="750" y="204" font-size="15">の監査ログ</text>
+  <text x="750" y="236" font-size="15" fill="#5a5a5a">400日保持。変更不可。<tspan font-weight="700">料金なし</tspan></text>
+  <rect x="730" y="286" width="290" height="146" rx="10" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="750" y="322" font-size="19" font-weight="700" font-family="Menlo">_Default</text>
+  <text x="750" y="352" font-size="15">それ以外のすべてのログ</text>
+  <text x="750" y="380" font-size="15" fill="#5a5a5a">既定は30日保持（1〜3650日に変更可）</text>
+  <text x="750" y="406" font-size="15" fill="#b8661a" font-weight="700">取り込み量に課金（月50GiBまで無料）</text>
+
+  <line x1="654" y1="200" x2="724" y2="190" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="654" y1="350" x2="724" y2="358" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- viewers -->
+  <text x="1090" y="100" font-size="18" font-weight="700" fill="#5a5a5a">見る</text>
+  <rect x="1090" y="116" width="170" height="146" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1110" y="160" font-size="17" font-weight="700">ログ</text>
+  <text x="1110" y="186" font-size="17" font-weight="700">エクスプローラ</text>
+  <text x="1110" y="220" font-size="14" fill="#5a5a5a">コンソールで検索</text>
+  <rect x="1090" y="286" width="170" height="146" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1110" y="330" font-size="15" font-weight="700" font-family="Menlo">gcloud</text>
+  <text x="1110" y="354" font-size="15" font-weight="700" font-family="Menlo">logging read</text>
+  <text x="1110" y="390" font-size="14" fill="#5a5a5a">コマンドで検索</text>
+  <line x1="1024" y1="274" x2="1084" y2="274" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <rect x="40" y="466" width="1220" height="104" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="504" font-size="18"><tspan font-weight="700">何もしなくても集まる</tspan>　Cloud Runのログと監査ログは、設定なしで自動的にCloud Loggingに届く</text>
+  <text x="66" y="540" font-size="18"><tspan font-weight="700">保持期間を延ばすと課金</tspan>　<tspan font-family="Menlo" font-size="17">_Default</tspan> を30日より長くすると、超えた分に保持の料金がかかる</text>
+</svg>

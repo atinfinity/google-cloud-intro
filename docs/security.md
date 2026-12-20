@@ -166,7 +166,7 @@ Secret Managerの[常時無料枠](https://cloud.google.com/free/docs/free-cloud
 
 どれだけ気をつけても、設定ミスはなくなりません。何か起きたときに**気づける**ようにしておきます。
 
-### 監査ログ（Cloud Audit Logs）
+### 監査ログ（Cloud Audit Logs） { #audit-logs }
 
 **Cloud Audit Logs**（監査ログ）は、「誰が、いつ、どのリソースに、何をしたか」の記録です。主な種類は次のとおりです。
 
@@ -176,7 +176,7 @@ Secret Managerの[常時無料枠](https://cloud.google.com/free/docs/free-cloud
 | **データアクセス監査ログ** | 設定やデータの読み取り、ユーザーのデータの作成・変更 | BigQueryを除き、**オフ**。大量になりやすく、オンにすると料金がかかることがある |
 | **システムイベント監査ログ** | Google Cloudが自動で行った設定変更 | 常にオン |
 
-つまり、「誰がVMを作ったか」「誰がロールを付けたか」は、何もしなくても記録されています。コンソールの**ログエクスプローラ**か、gcloudで見られます。
+つまり、「誰がVMを作ったか」「誰がロールを付けたか」は、何もしなくても記録されています。コンソールの**ログエクスプローラ**か、gcloudで見られます（ログの探し方は[Cloud LoggingとMonitoring](logging-monitoring.md#find-logs)）。
 
 ```bash
 # 直近1日の監査ログを10件見る
