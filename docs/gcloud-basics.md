@@ -60,7 +60,7 @@ sudo apt-get update && sudo apt-get install -y google-cloud-cli
 **RHEL・Fedora・CentOS**：`/etc/yum.repos.d/google-cloud-sdk.repo` にリポジトリの設定を書いてから、DNFで入れます。設定の中身はOSのバージョンとCPUの種類で変わるので、公式ページからコピーしてください。
 
 ```bash
-# リポジトリの設定を書いたあとで
+# リポジトリの設定を書いたあとで（x86_64の場合）
 sudo dnf install libxcrypt-compat.x86_64
 sudo dnf install google-cloud-cli
 ```
@@ -119,7 +119,7 @@ terraform version
 
 WindowsやLinuxは、[HashiCorpのインストール手順](https://developer.hashicorp.com/terraform/install)を見てください。Linuxならパッケージマネージャー用のリポジトリが、Windowsなら実行ファイルのZIPが用意されています。どの方法でも、最後に `terraform version` でバージョンが表示されれば完了です。
 
-手元のPCのTerraformは、`gcloud auth application-default login` で作った認証情報（ADC）を使ってGoogle Cloudにアクセスします。Cloud Shellと違い、これを実行しないと `could not find default credentials` というエラーになります。
+手元のPCのTerraformは、ADC（[認証の2つの種類](#auth)）を使います。先に `gcloud auth application-default login` を実行しておかないと、`could not find default credentials` というエラーになります。
 
 ## コマンドの形
 
@@ -160,7 +160,7 @@ gcloud components list
 
 !!! tip "コンポーネントの追加"
 
-    gcloudは、追加の機能を**コンポーネント**という単位で配っています。必要になったら `gcloud components install` で入れます。ただし、APTやDNFなどのパッケージマネージャーで入れたgcloudでは、この仕組みが使えません。その場合は、パッケージマネージャーで追加のパッケージを入れます（[一緒に入るツールと、あとから足すツール](#components)）。
+    `kubectl` などの追加ツールは、`gcloud components install` かパッケージマネージャーで入れます。入れ方は[一緒に入るツールと、あとから足すツール](#components)を見てください。
 
 ## 既定値を設定する（gcloud config） { #config }
 
@@ -335,7 +335,7 @@ gcloud auth list --filter=status:ACTIVE --format="value(account)"
 | アルファ | `gcloud alpha compute ...` | 初期段階。予告なく変わることがある |
 | プレビュー | `gcloud preview ...` | フィードバック収集用。テスト環境向け |
 
-ベータとアルファのコマンドは、別のコンポーネントです。公式のインストーラーで入れた場合は、初めて実行したときにインストールするかを聞かれます（Cloud Shellと、APTやDNFで入れたgcloudには、最初から入っています）。Web上の記事のコマンドに `beta` が付いていたら、今はGA版に同じものがないか、まず `--help` で確かめてみてください。
+ベータとアルファのコマンドは、別のコンポーネントです。公式のインストーラーやアーカイブ、Homebrewで入れた場合は、初めて実行したときにインストールするかを聞かれます（Cloud Shellと、APTやDNFで入れたgcloudには、最初から入っています）。Web上の記事のコマンドに `beta` が付いていたら、今はGA版に同じものがないか、まず `--help` で確かめてみてください。
 
 ## gsutil ではなく gcloud storage { #gcloud-storage }
 
