@@ -178,3 +178,7 @@ gcloud storage ls gs://BUCKET_NAME \
   --impersonate-service-account=web-app@PROJECT_ID.iam.gserviceaccount.com
 ```
 
+
+!!! tip "あわせて読む"
+
+    権限やサービスアカウント以外も含めた、最初に押さえておきたい設定は[セキュリティの基本](security.md)にまとめています。
