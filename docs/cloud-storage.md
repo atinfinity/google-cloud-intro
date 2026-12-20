@@ -2,7 +2,7 @@
 
 **Cloud Storage**は、画像・動画・バックアップ・ログなど、あらゆるファイルを置いておけるオブジェクトストレージです。容量の上限を気にせず使え、保存した分と取り出した分だけ料金がかかります。WebサイトやアプリのファイルをVMのディスクに置く代わりに、まずここに置くのが定番です。
 
-手を動かして試したい場合は、[チュートリアル：Cloud StorageをCLIで操作する](tutorial-storage.md)に進んでください。
+手を動かして試したい場合は、[チュートリアル：Cloud StorageをCLIで操作する](tutorial-storage.md)に進んでください。gcloudの基本操作や既定値の設定は、[gcloud CLIの基本](gcloud-basics.md)にまとめています。
 
 ## バケットとオブジェクト
 
@@ -25,7 +25,7 @@ Cloud Storageの登場人物は2つだけです。入れ物の**バケット**�
 
     `images/cat.png` の `/` は、名前に含まれるただの文字です。コンソールや `gcloud storage ls` が、`/` で区切ってフォルダのように見せているだけです。
 
-## 場所（ロケーション）
+## 場所（ロケーション） { #location }
 
 バケットを作るときに、データを置く場所を選びます。作成後は変えられません。
 
@@ -50,7 +50,7 @@ Cloud Storageの登場人物は2つだけです。入れ物の**バケット**�
 
 最低保存期間より前に削除や上書きをすると、残りの日数分の保管料金がかかります。使い方が読めないうちは **Standard** を選びます。後述のライフサイクルルールで、古くなったものだけ安いクラスに移すこともできます。
 
-## 料金と常時無料枠
+## 料金と常時無料枠 { #pricing }
 
 料金は主に次の4つで決まります。
 
@@ -79,13 +79,20 @@ Cloud Storageの登場人物は2つだけです。入れ物の**バケット**�
 | **均一なバケットレベルのアクセス** | 権限をバケット単位のIAMだけで管理し、オブジェクトごとのACLを無効にする | オン。`gcloud` では既定でオフなので、作成時に指定する |
 | **公開アクセスの防止** | `allUsers`（インターネット全体）への公開を禁止する | 公開する予定がなければオン |
 
+```bash
+# 既存のバケットで、公開アクセスの防止をオンにする
+gcloud storage buckets update gs://BUCKET_NAME --public-access-prevention
+```
+
+作成時にまとめてオンにするコマンドは、[セキュリティの基本のデータ](security.md#data)にあります。
+
 主なロールは次の3つです。
 
 | ロール | できること |
 | --- | --- |
-| Storage オブジェクト閲覧者 | オブジェクトの一覧と読み取り |
-| Storage オブジェクト ユーザー | 読み取りに加えて、作成・上書き・削除 |
-| Storage 管理者 | バケットの設定変更を含むすべて |
+| Storage オブジェクト閲覧者（`roles/storage.objectViewer`） | オブジェクトの一覧と読み取り |
+| Storage オブジェクト ユーザー（`roles/storage.objectUser`） | 読み取りに加えて、作成・上書き・削除 |
+| Storage 管理者（`roles/storage.admin`） | バケットの設定変更を含むすべて |
 
 !!! danger "うっかり公開に注意"
 
@@ -131,7 +138,9 @@ Cloud Storageには、誤って消したデータを取り戻すための仕組�
 gcloud storage buckets update gs://BUCKET_NAME --lifecycle-file=lifecycle.json
 ```
 
-## [Compute Engine](compute-engine.md)のディスクとの違い
+## Compute Engineのディスクとの違い
+
+[Compute Engine](compute-engine.md)のVMにつなぐ永続ディスクとは、次の点が違います。
 
 | | Cloud Storage | 永続ディスク |
 | --- | --- | --- |

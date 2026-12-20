@@ -27,7 +27,7 @@
 
 ## ステップ0：事前準備
 
-[Compute Engineのチュートリアル](tutorial.md)のステップ0〜1と同じです。練習用プロジェクトと予算アラートを用意し、Compute Engine APIを有効にします。以降のコマンドはすべて**Cloud Shell**で実行します。
+[Compute Engineのチュートリアル](tutorial.md)のステップ0〜1と同じです。練習用プロジェクトと予算アラートを用意し、Compute Engine APIを有効にします。前のチュートリアルのプロジェクトを、そのまま使ってかまいません。以降のコマンドはすべて**Cloud Shell**で実行します。
 
 ```bash
 # 操作対象のプロジェクトを設定（PROJECT_IDは自分のものに置き換える）
@@ -79,6 +79,10 @@ EOF
 !!! tip "メタデータに直接渡せるのは256KBまで"
 
     `startup-script` キーに入れられるのは256KBまでです。それより大きいスクリプトは、Cloud Storageに置いて `startup-script-url` キーで場所を指定します。
+
+!!! danger "パスワードやAPIキーをスクリプトに書かない"
+
+    メタデータは、プロジェクトでVMを閲覧できる人や、VMの中のプログラムから読めます。秘密情報はスクリプトに書かず、Secret Managerに置いて実行時に取り出します。考え方は[セキュリティの基本](security.md#secrets)を見てください。
 
 ## ステップ2：HTTPのファイアウォールルールを確認する
 
@@ -157,6 +161,7 @@ gcloud compute instances get-serial-port-output web-auto \
 
 ```bash
 gcloud compute ssh web-auto --zone=us-central1-a
+# default-allow-ssh を消してIAP経由にした場合は --tunnel-through-iap を付ける（以下同じ）
 
 # 起動スクリプトを実行するサービスのログを表示
 sudo journalctl -u google-startup-scripts.service
@@ -166,7 +171,7 @@ apt-getの出力などが並びます。スクリプトの途中でエラーが�
 
 ## ステップ6：再実行の仕組みを確かめる
 
-起動スクリプトは、**VMが起動するたびに毎回**実行されます。最初の1回だけではありません。SSHしたまま、スクリプトを手動でもう一度動かしてみます。
+起動スクリプトは、**VMが起動するたびに毎回**実行されます。最初の1回だけではありません。ステップ5でSSHしたまま、スクリプトを手動でもう一度動かしてみます。SSHを抜けていたら、先に `gcloud compute ssh web-auto --zone=us-central1-a` で接続し直してください（IAP経由なら `--tunnel-through-iap` を付ける）。
 
 ```bash
 # 起動スクリプトを再実行（再起動しなくてよい）
@@ -199,11 +204,16 @@ gcloud compute instances add-metadata web-auto \
   --metadata-from-file=startup-script=setup.sh
 
 # 再起動せずに、VMの中で新しいスクリプトを実行
+# IAP経由なら --tunnel-through-iap も付ける
 gcloud compute ssh web-auto --zone=us-central1-a \
   --command='sudo google_metadata_script_runner startup'
 
 curl "http://${EXTERNAL_IP}"
 ```
+
+!!! tip "`http://` しか表示されないとき"
+
+    Cloud Shellを開き直すと、ステップ4で入れた変数 `EXTERNAL_IP` は消えています。ステップ4の `EXTERNAL_IP=$(...)` の行をもう一度実行してから、`curl` を試してください。
 
 `Updated!` と表示されれば成功です。メタデータを更新しただけでは、動いているVMの中身は変わりません。次の起動か、手動での再実行で反映されます。
 

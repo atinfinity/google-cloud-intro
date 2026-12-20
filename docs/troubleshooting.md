@@ -21,7 +21,7 @@
 | --- | --- | --- |
 | ブラウザでページが開かない | https:// で開いている、またはタグとルールが不一致 | http:// で開く。VMのタグとルールのターゲットタグを揃える |
 | `ZONE_RESOURCE_POOL_EXHAUSTED` | そのゾーンの空きが一時的に不足 | 同じリージョンの別ゾーン（us-central1-bなど）で作り直す |
-| SSHがつながらない | VMの起動直後、またはSSHのルールを削除した | 1〜2分待つ。`default-allow-ssh` があるか確認 |
+| SSHがつながらない | VMの起動直後、SSHを許可するルールがない、またはIAP経由なのにフラグがない | 1〜2分待つ。`gcloud compute firewall-rules list` で `default-allow-ssh` か `allow-ssh-from-iap` があるか確認する。IAP経由なら `--tunnel-through-iap` を付ける（[IAPでSSHする](vpc.md#iapssh)） |
 | 無料のはずが少額請求された | ディスクが「バランス」、リージョンが米国3か所以外、e2-micro以外 | 条件を満たすVMに作り直す |
 
 ## チュートリアルごとのつまずき
@@ -37,10 +37,13 @@
 
 ## 次のステップ
 
-- **起動スクリプトで自動化する**：VMを作るたびに手でnginxを入れる代わりに、起動時に自動で実行させます。「手作業をコードにする」第一歩です。→ [チュートリアル：起動スクリプト](tutorial-startup-script.md)
-- **Cloud Runを試す**：同じWebページをコンテナとしてデプロイすると、OS管理もHTTPS設定も不要になります。VMとの違いを体感するのに最適です。→ [Cloud Runの解説](cloud-run.md)・[チュートリアル：Cloud Run](tutorial-cloud-run.md)
-- **権限とネットワークを理解する**：チュートリアルで何気なく使っていたロールやファイアウォールルールの仕組みを知ると、エラーの原因がすぐわかるようになります。→ [IAMとサービスアカウント](iam.md)・[VPCネットワーク](vpc.md)
-- **データベースを使う**：アプリのデータを置く場所として、マネージドなMySQL・PostgreSQLを試します。常に料金がかかるので、料金の節を先に読んでください。→ [Cloud SQL](cloud-sql.md)
-- **安全に使う**：本番で使う前に、アカウント・権限・秘密情報の守り方を確認しておきましょう。→ [セキュリティの基本](security.md)
-- **Infrastructure as Code**：Terraformなどで、今回のVMとファイアウォールルールをコードで定義してみましょう。
-- **体系的に学ぶ**：Google公式のハンズオンラボ（Google Skills）や、入門資格「Cloud Digital Leader」「Associate Cloud Engineer」が学習の道しるべになります。
+チュートリアルを一通り終えたら、次のどれかに進んでください。
+
+| やりたいこと | 内容 | 読むページ |
+| --- | --- | --- |
+| データベースを使う | アプリのデータを置く場所として、マネージドなMySQL・PostgreSQLを試す。常時無料枠がないので、料金の節を先に読む | [Cloud SQL](cloud-sql.md) |
+| 権限を理解する | チュートリアルで何気なく使っていたロールやサービスアカウントの仕組みを知る。`PERMISSION_DENIED` の原因がすぐわかるようになる | [IAMとサービスアカウント](iam.md) |
+| ネットワークを理解する | ファイアウォールルールの評価の順番や、外部IPを持たないVMへのSSH（IAP）を知る | [VPCネットワーク](vpc.md) |
+| 安全に使う | 本番で使う前に、アカウント・権限・秘密情報の守り方を確認する | [セキュリティの基本](security.md)・[チェックリスト](security.md#checklist) |
+| Infrastructure as Code | Terraformなどで、チュートリアルのVMやファイアウォールルールをコードで定義する | [Terraform on Google Cloud](https://docs.cloud.google.com/docs/terraform) |
+| 体系的に学ぶ | Google公式のハンズオンラボ（Google Skills）や、入門資格「Cloud Digital Leader」「Associate Cloud Engineer」を道しるべにする | [参考リンク](references.md) |

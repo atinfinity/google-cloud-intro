@@ -7,7 +7,11 @@
   <figcaption>チュートリアルの完成形：PC→ファイアウォール→VM</figcaption>
 </figure>
 
-外から届く通信は、ファイアウォールルールで許可したものだけがVMに届きます。SSH用のルールは「default」ネットワークに最初からあります。HTTP用のルールは自分で追加します。
+外から届く通信は、ファイアウォールルールで許可したものだけがVMに届きます。SSH用のルール `default-allow-ssh` は「default」ネットワークに最初からあります。HTTP用のルールは自分で追加します。
+
+!!! note "`default-allow-ssh` を消している場合"
+
+    [VPCネットワーク](vpc.md#iapssh)の手順で `default-allow-ssh` を消し、IAP経由に切り替えた場合は、このページの `gcloud compute ssh` に `--tunnel-through-iap` を付けてください。
 
 ## 今回作るもの
 
@@ -25,7 +29,7 @@
 1. [Google Cloudコンソール](https://console.cloud.google.com/)にGoogleアカウントでログインし、「無料で開始」から登録します。クレジットカードなどの入力を求められます。
 2. 画面上部のプロジェクト選択 → 「新しいプロジェクト」で、練習用プロジェクトを作ります。表示される**プロジェクトID**をメモしておきます。
 3. [料金と無料枠](pricing.md#budget-alert)の手順で、予算アラートを設定します。
-4. CLIを使う場合は、コンソール右上の「Cloud Shellをアクティブにする」アイコンを押します。gcloudが入ったターミナルが開くので、インストールは不要です。手元のPCで使いたい場合は、[gcloud CLI](https://cloud.google.com/sdk/docs/install)を入れて `gcloud init` を実行します。gcloudコマンドの読み方は[gcloud CLIの基本](gcloud-basics.md)にまとめています。
+4. CLIを使う場合は、コンソール右上の「Cloud Shellをアクティブにする」アイコンを押します。gcloudが入ったターミナルが開くので、インストールは不要です。手元のPCで使いたい場合は、[gcloud CLI](https://docs.cloud.google.com/sdk/docs/install-sdk)を入れて `gcloud init` を実行します。gcloudコマンドの読み方は[gcloud CLIの基本](gcloud-basics.md)にまとめています。
 
 ## ステップ1：Compute Engine APIを有効にする
 
@@ -92,6 +96,9 @@ gcloud compute firewall-rules create allow-http \
 
 ```bash
 gcloud compute ssh web-server --zone=us-central1-a
+
+# default-allow-ssh を消してIAP経由にした場合
+gcloud compute ssh web-server --zone=us-central1-a --tunnel-through-iap
 ```
 
 初回はSSH鍵が自動で作られ、パスフレーズを聞かれます。空のままEnterでも進めます。
@@ -114,7 +121,7 @@ curl http://localhost
 
 `<h1>Hello from Google Cloud!</h1>` と表示されれば成功です。`exit` でSSHを抜けます。
 
-## ステップ6：ブラウザからアクセスする
+## ステップ6：ブラウザからアクセスする { #access }
 
 **GUI**：「VMインスタンス」一覧の「外部IP」列にあるアドレスをクリックします。
 
@@ -130,7 +137,7 @@ curl "http://${EXTERNAL_IP}"
 
 ブラウザでは必ず **http://** で開いてください。今回はHTTPSを設定していないので、https:// ではつながりません。「Hello from Google Cloud!」が表示されたら、インターネットにページが公開できています。
 
-## ステップ7：片付ける
+## ステップ7：片付ける { #cleanup }
 
 練習が終わったら、作ったものを削除します。残すと、無料枠を超えたときに課金の原因になります。選択肢は3つです。
 
@@ -138,9 +145,15 @@ curl "http://${EXTERNAL_IP}"
 | --- | --- | --- |
 | 停止 | あとで再開できる | ディスクの保管料金（無料枠の30GB内なら0円） |
 | VMとルールの削除 | プロジェクトは残して次の練習に使える | なし |
-| プロジェクトごと削除 | 中のリソースをまとめて片付ける | なし |
+| プロジェクトごと削除 | 中のリソースをまとめて片付ける | ほぼなし（削除後30日間の扱いは[セキュリティの基本の片付け](security.md#cleanup)） |
 
-**GUI**：「VMインスタンス」でweb-serverにチェックを入れ、「削除」を押します。プロジェクトごと消す場合は、「IAMと管理」→「設定」→「シャットダウン」を押します。
+続けて次のチュートリアルに進むなら、プロジェクトは残し、VMだけを削除します。HTTPのルールも、次の[起動スクリプトのチュートリアル](tutorial-startup-script.md)で使うなら残してかまいません（そのチュートリアルの最後で削除します）。
+
+**GUI**：
+
+1. 「VMインスタンス」でweb-serverにチェックを入れ、「削除」を押します。
+2. 「VPCネットワーク」→「ファイアウォール」で、ステップ2で自動で作られた `default-allow-http` にチェックを入れ、「削除」を押します。
+3. プロジェクトごと消す場合は、「IAMと管理」→「設定」→「シャットダウン」を押します。
 
 **CLI**：
 
@@ -148,8 +161,11 @@ curl "http://${EXTERNAL_IP}"
 # VMを削除（ブートディスクも既定で一緒に消える）
 gcloud compute instances delete web-server --zone=us-central1-a
 
-# CLIで作ったファイアウォールルールを削除
+# ファイアウォールルールを削除（CLIで作った場合）
 gcloud compute firewall-rules delete allow-http
+
+# GUIで作った場合は、こちらの名前になる
+gcloud compute firewall-rules delete default-allow-http
 
 # またはプロジェクトごと削除（30日間は復元可能）
 gcloud projects delete PROJECT_ID
@@ -157,4 +173,4 @@ gcloud projects delete PROJECT_ID
 
 最後に「お支払い」→「レポート」で、想定外の請求がないかを確認しておくと安心です。グループ化を「SKU」にすると、何に課金されたかを細かく見られます。
 
-次は、ステップ5の手作業を自動化する[起動スクリプトのチュートリアル](tutorial-startup-script.md)に進みましょう。
+次は、ステップ5の手作業を自動化する[起動スクリプトのチュートリアル](tutorial-startup-script.md)に進みましょう。うまくいかなかったときは、[よくあるつまずきと次のステップ](troubleshooting.md)を見てください。

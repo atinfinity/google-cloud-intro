@@ -21,7 +21,7 @@
 
 ## ステップ0：事前準備
 
-[Compute Engineのチュートリアル](tutorial.md)のステップ0と同じです。練習用プロジェクトを作り、予算アラートを設定し、**Cloud Shell**を開きます。以降のコマンドはすべてCloud Shellで実行します。
+[Compute Engineのチュートリアル](tutorial.md)のステップ0と同じです。練習用プロジェクトを作り、予算アラートを設定し、**Cloud Shell**を開きます。前のチュートリアルのプロジェクトを、そのまま使ってかまいません。以降のコマンドはすべてCloud Shellで実行します。
 
 ```bash
 # 操作対象のプロジェクトを設定（PROJECT_IDは自分のものに置き換える）
@@ -124,8 +124,8 @@ Service URL: https://hello-123456789012.us-central1.run.app
 URL=$(gcloud run services describe hello \
   --region=us-central1 \
   --format='value(status.url)')
-echo $URL
-curl $URL
+echo "$URL"
+curl "$URL"
 ```
 
 VM版と違い、URLは最初から **https://** です。証明書の取得や更新は、Cloud Runが行います。ファイアウォールルールの作成も不要です。
@@ -146,7 +146,7 @@ gcloud run deploy hello \
 gcloud run revisions list --service=hello --region=us-central1
 
 # URLが空なら（Cloud Shellが再接続した場合など）、ステップ4の URL=... の行をもう一度実行する
-curl $URL
+curl "$URL"
 ```
 
 URLは変わらず、中身だけが新しくなります。VM版のようにSSHでサーバーに入ってファイルを書き換える作業はありません。
@@ -188,7 +188,7 @@ gcloud storage rm --recursive gs://run-sources-PROJECT_ID-us-central1
 
 !!! danger "消すバケットの名前を必ず確かめる"
 
-    `gcloud storage rm --recursive` は、バケットの中身ごと削除し、取り消せません。他の練習で作ったバケットを消さないよう、名前をよく確認してから実行してください。
+    `gcloud storage rm --recursive` は、バケットの中身ごと削除します。消したデータは、論理削除の期間（既定は7日）を過ぎると戻せません。論理削除を無効にしていれば、すぐに消えます。**取り消せない前提で**、他の練習で作ったバケットを消さないよう、名前をよく確認してから実行してください。
 
 プロジェクトごと消す場合は、[Compute Engineのチュートリアル](tutorial.md)のステップ7と同じです。最後に「お支払い」→「レポート」で、想定外の請求がないかを確認しておくと安心です。
 
@@ -197,11 +197,13 @@ gcloud storage rm --recursive gs://run-sources-PROJECT_ID-us-central1
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
 | デプロイ時にAPIが無効だというエラーが出る | APIが有効になっていない | ステップ1を実行する。聞かれたら `y` で有効にする |
-| ビルドが `PERMISSION_DENIED` で失敗する | Cloud Buildが使うサービスアカウントに必要なロールがない | Compute Engineの既定のサービスアカウントに `roles/run.builder` を付ける（表の下のコマンド）。反映まで数分かかる |
+| ビルドが `PERMISSION_DENIED` で失敗する | Cloud Buildが使うサービスアカウントに必要なロールがない | Compute Engineの既定のサービスアカウントに **Cloud Run Builder**（`roles/run.builder`）のロールを付ける（表の下のコマンド）。反映まで数分かかる |
 | デプロイの最後に「コンテナが起動しない・ポートで待ち受けていない」という内容のエラーが出る | コンテナが8080番で待ち受けていない | `nginx.conf` の `listen 8080;` を確認する |
 | URLを開くと `403 Forbidden` | 認証なしのアクセスが許可されていない | `--allow-unauthenticated` を付けて再デプロイする。組織のポリシーで禁止されている場合もある |
 | 最初のアクセスだけ遅い | コールドスタート | 0台から起動しているため。正常な動作 |
 | サービスを消したのに少額請求された | イメージやソースが残っている | ステップ6の2と3（リポジトリとバケット）を削除する |
+
+`--source` でのデプロイでは、Cloud Buildが既定で**Compute Engineの既定のサービスアカウント**を使ってビルドします。そのため、ロールはこのサービスアカウントに付けます。既定のサービスアカウントの注意点は[IAMとサービスアカウント](iam.md#default-sa)を見てください。
 
 `PERMISSION_DENIED` が出たときは、次のコマンドでビルド用のロールを付けます。`PROJECT_NUMBER` は `gcloud projects describe PROJECT_ID --format='value(projectNumber)'` で調べられます。
 
