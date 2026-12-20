@@ -23,6 +23,7 @@ nav = [
   ] },
   { "サービス解説" = [
     { "Compute Engine" = "compute-engine.md" },
+    { "Cloud Run" = "cloud-run.md" },
     { "Cloud Storage" = "cloud-storage.md" },
     { "IAMとサービスアカウント" = "iam.md" },
   ] },
@@ -30,6 +31,7 @@ nav = [
     { "gcloud CLIの基本" = "gcloud-basics.md" },
     { "チュートリアル：Compute Engine" = "tutorial.md" },
     { "チュートリアル：起動スクリプト" = "tutorial-startup-script.md" },
+    { "チュートリアル：Cloud Run" = "tutorial-cloud-run.md" },
     { "チュートリアル：Cloud Storage" = "tutorial-storage.md" },
     { "チュートリアル：静的サイト公開" = "tutorial-static-site.md" },
     { "つまずきと次のステップ" = "troubleshooting.md" },
