@@ -28,6 +28,7 @@
 | 権限 | プリンシパル | Principal | 権限を与える相手。Googleアカウント、グループ、サービスアカウントなど |
 | 権限 | ロール | Role | 権限のセット。例：オーナー、編集者、閲覧者、Compute 管理者 |
 | 権限 | サービスアカウント | Service account | 人ではなくプログラムやVMが使うアカウント |
+| 権限 | allUsers | allUsers | インターネット上の全員を表すプリンシパル。ログインしていない人も含む。ロールを付けると公開になる |
 | Compute Engine | VMインスタンス | VM instance | Compute Engine上の仮想マシン1台 |
 | Compute Engine | マシンタイプ | Machine type | CPU数とメモリ量の組み合わせ。例：e2-medium |
 | Compute Engine | e2-micro | — | 共有vCPUとメモリ1GBの小型マシンタイプ。常時無料枠の対象 |
@@ -51,6 +52,7 @@
 | ネットワーク | ネットワークタグ | Network tag | VMに付けるラベル。ファイアウォールルールの適用先に使う |
 | ネットワーク | 内部IP／外部IP | Internal / External IP | VPC内だけで使うアドレス／インターネットから届くアドレス |
 | ネットワーク | エフェメラル／静的IP | Ephemeral / Static IP | 停止で変わる一時的なIP／予約して固定するIP |
+| ネットワーク | 外部アプリケーションロードバランサ | External Application Load Balancer | インターネットからのHTTP(S)を受けて振り分ける。独自ドメインのHTTPS配信に使う |
 | Cloud Storage | バケット | Bucket | オブジェクトを入れる入れ物。名前は世界で一意で、場所は作成後に変えられない |
 | Cloud Storage | オブジェクト | Object | バケットに入れるファイル本体とメタデータ |
 | Cloud Storage | gs:// URI | gs:// URI | `gs://バケット名/オブジェクト名` という場所の書き方。gcloud storageで使う |
@@ -62,6 +64,8 @@
 | Cloud Storage | オブジェクトのバージョニング | Object Versioning | 上書き・削除前の古い版を「非現行バージョン」として残す機能 |
 | Cloud Storage | ライフサイクルルール | Lifecycle rule | 「作成から30日で削除」のように、条件に合うオブジェクトを自動で処理するルール |
 | Cloud Storage | 署名付きURL | Signed URL | 期限付きで、ログインなしにオブジェクトを読み書きできるURL |
+| Cloud Storage | 静的ウェブサイト | Static website | HTML・CSS・画像など、サーバー側の処理がないファイルだけでできたサイト。バケットから配信できる |
+| Cloud Storage | Cache-Control | Cache-Control | オブジェクトをどれだけキャッシュしてよいかを示すメタデータ。公開オブジェクトは指定しないと3600秒 |
 | ツール | Cloudコンソール | Google Cloud console | ブラウザで操作する管理画面（console.cloud.google.com） |
 | ツール | gcloud CLI | Google Cloud CLI | コマンドで操作するための公式ツール |
 | ツール | Cloud Shell | Cloud Shell | ブラウザで使えるターミナル。gcloudが最初から入っている |

@@ -22,3 +22,8 @@
 - [VM メタデータへの問い合わせ（メタデータサーバー）](https://cloud.google.com/compute/docs/metadata/querying-metadata)
 - [定義済みのメタデータキー](https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys)
 - [gcloud compute instances get-serial-port-output](https://cloud.google.com/sdk/gcloud/reference/compute/instances/get-serial-port-output)
+- [静的ウェブサイトをホストする](https://cloud.google.com/storage/docs/hosting-static-website)
+- [静的ウェブサイトの例とヒント（メインページ・404ページ・キャッシュ）](https://cloud.google.com/storage/docs/static-website)
+- [Cloud Storage のリクエストエンドポイント（CNAME・Aレコード）](https://cloud.google.com/storage/docs/request-endpoints)
+- [公開データへのアクセス](https://cloud.google.com/storage/docs/access-public-data)
+- [Cloud Storage のキャッシュ](https://cloud.google.com/storage/docs/caching)
