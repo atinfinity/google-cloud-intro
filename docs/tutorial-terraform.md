@@ -1,6 +1,6 @@
 # チュートリアル：TerraformでVMとファイアウォールルールを作る
 
-[Compute Engineのチュートリアル](tutorial.md)では、VMとHTTPのファイアウォールルールをコンソールやgcloudコマンドで1つずつ作りました。今回は同じ構成を**Terraform**のコードに書き、コマンド1つで作って、コマンド1つで消します。所要時間は30〜40分程度です。設定は前回と同じで、常時無料枠の範囲に収まります。
+[Compute Engineのチュートリアル](tutorial.md)では、VMとHTTPのファイアウォールルールをコンソールやgcloudコマンドで1つずつ作りました。今回は同じ構成を**Terraform**のコードに書き、コマンド1つで作って、コマンド1つで消します。所要時間は30〜40分程度です。設定は前回と同じです。VMは常時無料枠のe2-microですが、外部IPには少額の料金がかかります（[料金と無料枠](pricing.md)）。
 
 このように、インフラの構成をコードで定義して作る方法を**Infrastructure as Code（IaC）**と呼びます。コードはファイルとして残るので、同じ構成を何度でも作り直せます。変更の前に差分を確かめたり、Gitで履歴を残してレビューしたりもできます。
 
@@ -50,7 +50,7 @@ Cloud Shellで次のコマンドを実行します。
 terraform version
 ```
 
-`Terraform v1.x.x` のようにバージョンが表示されれば、そのまま使えます。Cloud ShellはTerraformがすぐ使える環境として案内されていますが、公式のインストール手順のページでは、Cloud ShellでもHashiCorpの手順で入れるよう書かれています。`command not found` と出た場合は、次のようにホームディレクトリに入れます。Cloud Shellでは、ホームディレクトリの中身だけがセッションをまたいで残ります。
+`Terraform v1.x.x` のようにバージョンが表示されれば、そのまま使えます。Cloud ShellにはTerraformが入っていることもありますが、公式のインストール手順のページでは、Cloud ShellでもHashiCorpの手順で入れるよう書かれています。`command not found` と出た場合は、次のようにホームディレクトリに入れます。Cloud Shellでは、ホームディレクトリの中身だけがセッションをまたいで残ります。
 
 ```bash
 # 2026年12月時点の最新版。新しい版は https://releases.hashicorp.com/terraform/ で確認する
