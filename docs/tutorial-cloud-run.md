@@ -88,7 +88,7 @@ ls
 
 !!! tip "なぜ8080番なのか"
 
-    Cloud Runは、環境変数 `PORT` で指定したポートにリクエストを送ります。既定値は8080です。nginxの設定ファイルは環境変数を直接読めないので、今回は8080に固定しています。VM版のnginxは80番で待ち受けていましたが、ここが変わる点です。
+    Cloud Runは、環境変数 `PORT` で指定したポートにリクエストを送ります。既定値は8080です。今回は簡単のため、nginxの設定で8080に固定しています。VM版のnginxは80番で待ち受けていましたが、ここが変わる点です。
 
 ## ステップ3：デプロイする
 
@@ -142,9 +142,10 @@ gcloud run deploy hello \
   --region=us-central1 \
   --allow-unauthenticated
 
-# リビジョンの一覧（2つ並び、新しいほうが100%のトラフィックを受ける）
+# リビジョンの一覧（2つ並び、新しいほうがACTIVE＝トラフィックを受けている）
 gcloud run revisions list --service=hello --region=us-central1
 
+# URLが空なら（Cloud Shellが再接続した場合など）、ステップ4の URL=... の行をもう一度実行する
 curl $URL
 ```
 
@@ -178,7 +179,7 @@ gcloud artifacts repositories delete cloud-run-source-deploy \
 gcloud storage ls
 ```
 
-3つ目の一覧に、`run-sources-PROJECT_ID-us-central1` や `PROJECT_ID_cloudbuild` のような、ソースのアップロード用に自動で作られたバケットがあれば削除します。名前はgcloudのバージョンによって違うことがあるので、表示された名前を使ってください。
+3つ目の一覧に、ソースのアップロード用に自動で作られたバケットがあれば削除します。現在のgcloudでは `run-sources-PROJECT_ID-us-central1`（古いバージョンでは `PROJECT_ID_cloudbuild`）という名前なので、表示された名前を使ってください。消したオブジェクトは論理削除で7日間残りますが、量はわずかです（[Cloud Storageのチュートリアル](tutorial-storage.md)のステップ6）。
 
 ```bash
 # 表示されたバケット名に置き換える
@@ -196,8 +197,16 @@ gcloud storage rm --recursive gs://run-sources-PROJECT_ID-us-central1
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
 | デプロイ時にAPIが無効だというエラーが出る | APIが有効になっていない | ステップ1を実行する。聞かれたら `y` で有効にする |
-| ビルドが `PERMISSION_DENIED` で失敗する | Cloud Buildが使うサービスアカウントに必要なロールがない | [公式ドキュメントの必要なロール](https://cloud.google.com/run/docs/deploying-source-code)を確認して付与する |
+| ビルドが `PERMISSION_DENIED` で失敗する | Cloud Buildが使うサービスアカウントに必要なロールがない | Compute Engineの既定のサービスアカウントに `roles/run.builder` を付ける（表の下のコマンド）。反映まで数分かかる |
 | デプロイの最後に「コンテナが起動しない・ポートで待ち受けていない」という内容のエラーが出る | コンテナが8080番で待ち受けていない | `nginx.conf` の `listen 8080;` を確認する |
 | URLを開くと `403 Forbidden` | 認証なしのアクセスが許可されていない | `--allow-unauthenticated` を付けて再デプロイする。組織のポリシーで禁止されている場合もある |
 | 最初のアクセスだけ遅い | コールドスタート | 0台から起動しているため。正常な動作 |
 | サービスを消したのに少額請求された | イメージやソースが残っている | ステップ6の2と3（リポジトリとバケット）を削除する |
+
+`PERMISSION_DENIED` が出たときは、次のコマンドでビルド用のロールを付けます。`PROJECT_NUMBER` は `gcloud projects describe PROJECT_ID --format='value(projectNumber)'` で調べられます。
+
+```bash
+gcloud projects add-iam-policy-binding PROJECT_ID \
+  --member=serviceAccount:PROJECT_NUMBER-compute@developer.gserviceaccount.com \
+  --role=roles/run.builder
+```
