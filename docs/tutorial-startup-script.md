@@ -7,7 +7,7 @@
   <figcaption>起動スクリプトの流れ：setup.sh → メタデータ → VMの起動 → nginx</figcaption>
 </figure>
 
-起動スクリプトは、VMの**メタデータ**に `startup-script` というキーで保存されます。VMは起動するとメタデータサーバーからスクリプトを取り出し、rootユーザーで実行します。手作業と違い、同じVMを何台でも同じ手順で作れます。
+起動スクリプトは、VMの**メタデータ**に `startup-script` というキーで保存されます。VMは起動するとメタデータサーバーからスクリプトを取り出し、rootユーザーで実行します。手作業と違い、同じ構成のVMを何台でも、同じ手順で作れます。
 
 ## 今回作るもの
 
@@ -46,9 +46,10 @@ Cloud Shellで `nano setup.sh` を実行し、次の内容を貼り付けます�
 # 起動のたびに実行されるので、何度動いても同じ結果になるように書く
 
 # nginxが入っていなければインストール（2回目以降の起動ではスキップ）
-if ! dpkg -s nginx > /dev/null 2>&1; then
-  apt-get update
-  apt-get install -y nginx
+# 初回起動直後は自動更新がaptを使っていることがあるので、最大120秒待つ
+if ! command -v nginx > /dev/null 2>&1; then
+  apt-get -o DPkg::Lock::Timeout=120 update
+  apt-get -o DPkg::Lock::Timeout=120 install -y nginx
 fi
 
 # メタデータサーバーから、VM名とゾーンを取り出す
@@ -66,7 +67,8 @@ EOF
 | 部分 | 意味 |
 | --- | --- |
 | `#!/bin/bash` | bashで実行する指定。1行目に書く |
-| `dpkg -s nginx` | nginxが入っているかを調べる。入っていればインストールを飛ばす |
+| `command -v nginx` | nginxが入っているかを調べる。入っていればインストールを飛ばす |
+| `-o DPkg::Lock::Timeout=120` | ほかの処理がaptを使っている間、最大120秒待つ |
 | `metadata.google.internal` | VMの中からだけ使える**メタデータサーバー**。VM自身の情報を返す |
 | `Metadata-Flavor: Google` | メタデータサーバーへの問い合わせに必須のヘッダー。ないと拒否される |
 | `$MD/zone` | `projects/番号/zones/us-central1-a` の形で返るので、最後の部分だけ取り出す |
@@ -133,7 +135,7 @@ echo "http://${EXTERNAL_IP}"
 curl "http://${EXTERNAL_IP}"
 ```
 
-`Hello from web-auto (us-central1-a)!` と表示されれば成功です。SSHで一度も入らずに、Webサーバーができました。ブラウザで開く場合は **http://** で開きます。
+`Hello from web-auto (us-central1-a)!` と表示されれば成功です。SSHで一度も入らずに、Webサーバーができました。ブラウザでは **http://** で開きます。
 
 ## ステップ5：実行ログを見る
 
@@ -184,7 +186,7 @@ nginxはもう入っているので、インストールは飛ばされます。
 
 起動スクリプトは、VMを作り直さなくても差し替えられます。手元の setup.sh で、`<h1>` の行を次のように書き換えます。
 
-```bash
+```html
 <h1>Updated! ${NAME} (${ZONE})</h1>
 ```
 
@@ -211,7 +213,7 @@ curl "http://${EXTERNAL_IP}"
 # VMを削除（ブートディスクも既定で一緒に消える）
 gcloud compute instances delete web-auto --zone=us-central1-a
 
-# ファイアウォールルールを削除（ステップ2で作った場合。前回からのルールを使った場合もここで消してよい）
+# ファイアウォールルールを削除（ほかに使わなければ）
 gcloud compute firewall-rules delete allow-http
 ```
 
