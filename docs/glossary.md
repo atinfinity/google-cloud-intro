@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を79個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を90個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -55,6 +55,13 @@
 | Compute Engine | Hyperdisk | Hyperdisk | 性能を容量と別に指定できる新しいディスク。新しいマシンシリーズでは永続ディスクの代わりに使う |
 | Compute Engine | 停止／一時停止 | Stop / Suspend | 停止はメモリを捨てて止める。一時停止はメモリの中身を保存して止める。どちらもディスクの料金は続く |
 | Compute Engine | Spot VM | Spot VM | 余った設備を大幅割引で使うVM。Google Cloudの都合でいつでも停止される |
+| Cloud Run | サービス（Cloud Run） | Service | Cloud Runでアプリ1つ分を表す単位。リージョンごとに作り、固有のURLを持つ |
+| Cloud Run | リビジョン | Revision | デプロイ1回分のイメージと設定の組。作成後は変更できず、トラフィックの振り分け先になる |
+| Cloud Run | コンテナインスタンス | Container instance | リビジョンのコンテナを実際に動かす実体。リクエスト量に応じて自動で増減し、0台まで縮む |
+| Cloud Run | コールドスタート | Cold start | インスタンスが0台のときにリクエストが来て、起動を待つために応答が遅れること |
+| Cloud Run | 最小インスタンス数 | Minimum instances | 常に起動しておくインスタンスの数。コールドスタートを減らせるが、待機中も課金される |
+| Cloud Run | 同時実行数 | Concurrency | 1つのインスタンスが同時に処理するリクエストの上限。gcloudの既定は1 vCPUあたり80 |
+| Cloud Run | ソースからのデプロイ | Deploy from source | `gcloud run deploy --source` で、Cloud Buildによるビルドからデプロイまでを一度に行う方法 |
 | ネットワーク | VPC | Virtual Private Cloud | プロジェクト内の仮想ネットワーク。既定で「default」がある |
 | ネットワーク | サブネット | Subnet | VPCをリージョンごとに区切ったIPアドレス範囲 |
 | ネットワーク | ファイアウォールルール | Firewall rule | どの通信を許可／拒否するかのルール。VPC単位で設定 |
@@ -83,3 +90,7 @@
 | ツール | プロパティ | Property | gcloudの設定値。`gcloud config set` で設定する。例：project、compute/zone |
 | ツール | ADC（アプリケーションのデフォルト認証情報） | Application Default Credentials | クライアントライブラリが自動で探して使う認証情報。手元では `gcloud auth application-default login` で作る |
 | ツール | リリースレベル | Release level | gcloudコマンドの成熟度。GA（一般提供）、beta、alpha など |
+| ツール | コンテナイメージ | Container image | アプリと実行環境をまとめたもの。Dockerfileから作り、Cloud Runなどで動かす |
+| ツール | Dockerfile | Dockerfile | コンテナイメージの作り方を書いたファイル |
+| ツール | Artifact Registry | Artifact Registry | コンテナイメージやパッケージを保管するサービス |
+| ツール | Cloud Build | Cloud Build | ソースコードからイメージのビルドなどを実行するサービス |

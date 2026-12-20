@@ -5,7 +5,7 @@
 | したいこと | サービス | ひとことで |
 | --- | --- | --- |
 | Linuxサーバーを立てたい | **[Compute Engine](compute-engine.md)** | 仮想マシン（VM）。OSから自由に使える |
-| コンテナを動かしたい | **Cloud Run** | コンテナを置くだけでHTTPSのURLがもらえる |
+| コンテナを動かしたい | **[Cloud Run](cloud-run.md)** | コンテナを置くだけでHTTPSのURLがもらえる |
 | イベントで小さな処理を動かしたい | **Cloud Run functions** | 関数単位のサーバーレス（旧Cloud Functions） |
 | 多数のコンテナをまとめて運用したい | **GKE** | マネージドKubernetes |
 | ファイルや画像を置きたい | **[Cloud Storage](cloud-storage.md)** | 容量無制限のオブジェクトストレージ |
