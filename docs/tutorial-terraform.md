@@ -55,10 +55,15 @@ terraform version
 ```bash
 # 2026年12月時点の最新版。新しい版は https://releases.hashicorp.com/terraform/ で確認する
 TF_VERSION=1.17.3
+TF_URL="https://releases.hashicorp.com/terraform/${TF_VERSION}"
 mkdir -p ~/bin
-curl -fsSLo /tmp/terraform.zip \
-  "https://releases.hashicorp.com/terraform/${TF_VERSION}/terraform_${TF_VERSION}_linux_amd64.zip"
-unzip -o /tmp/terraform.zip terraform -d ~/bin
+cd /tmp
+curl -fsSLO "${TF_URL}/terraform_${TF_VERSION}_linux_amd64.zip"
+curl -fsSLO "${TF_URL}/terraform_${TF_VERSION}_SHA256SUMS"
+# zipが正しくダウンロードできたか確かめてから展開する（「OK」と出ればよい。FAILEDと出たらダウンロードからやり直す）
+sha256sum --ignore-missing -c "terraform_${TF_VERSION}_SHA256SUMS" && \
+  unzip -o "terraform_${TF_VERSION}_linux_amd64.zip" terraform -d ~/bin
+cd ~
 export PATH="$HOME/bin:$PATH"
 terraform version
 ```
@@ -98,6 +103,8 @@ echo "<h1>Hello from ${NAME} (Terraform)!</h1>" > /var/www/html/index.html
 ```hcl
 # ---- Terraformと、使うプロバイダの指定 ----
 terraform {
+  required_version = ">= 1.0" # Terraform本体のバージョン
+
   required_providers {
     google = {
       source  = "hashicorp/google"
@@ -175,7 +182,7 @@ output "url" {
 
 | ブロック | 意味 | gcloudでいうと |
 | --- | --- | --- |
-| `terraform { required_providers }` | 使うプロバイダと、許すバージョンの範囲 | （gcloudのインストールにあたる） |
+| `terraform { required_version, required_providers }` | 使うTerraform本体とプロバイダの、許すバージョンの範囲 | （gcloudのインストールにあたる） |
 | `variable "project_id"` | 外から受け取る値。コードにプロジェクトIDを書かずに済む | — |
 | `provider "google"` | 操作するプロジェクト・リージョン・ゾーンの既定値 | `gcloud config set project` |
 | `resource "google_compute_firewall"` | ファイアウォールルール | `gcloud compute firewall-rules create` |
@@ -186,6 +193,7 @@ output "url" {
 
 | 書き方 | 意味 |
 | --- | --- |
+| `required_version = ">= 1.0"` | Terraform本体が1.0以上でないと、`terraform init` の時点で止める。古いTerraformで思わぬ動きをするのを防ぐ |
 | `version = "~> 8.0"` | 8.0以上9.0未満。2026年12月時点の最新は8.12。メジャーバージョンが上がると書き方が変わることがあるので、上限を付けておく |
 | `image = "debian-cloud/debian-12"` | `--image-project=debian-cloud --image-family=debian-12` と同じ。そのファミリーの最新イメージを使う |
 | `type = "pd-standard"` | 標準永続ディスク。無料枠に収めるための大事な指定 |
