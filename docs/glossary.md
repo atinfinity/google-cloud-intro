@@ -29,6 +29,15 @@
 | 権限 | ロール | Role | 権限のセット。例：オーナー、編集者、閲覧者、Compute 管理者 |
 | 権限 | サービスアカウント | Service account | 人ではなくプログラムやVMが使うアカウント |
 | 権限 | allUsers | allUsers | インターネット上の全員を表すプリンシパル。ログインしていない人も含む。ロールを付けると公開になる |
+| 権限 | 許可ポリシー | Allow policy | 「どのプリンシパルにどのロールを付けるか」の一覧。リソースに付け、下の階層へ継承される |
+| 権限 | ロールバインディング | Role binding | プリンシパルとロールの組。許可ポリシーの1行にあたる |
+| 権限 | 基本ロール | Basic role | オーナー・編集者・閲覧者など、全サービスにまたがる広いロール。本番では使わない |
+| 権限 | 事前定義ロール | Predefined role | サービスごとに細かく分かれた、Googleが管理するロール。例：roles/storage.objectViewer |
+| 権限 | カスタムロール | Custom role | 必要な権限だけを選んで自分で作るロール |
+| 権限 | 最小権限の原則 | Principle of least privilege | 必要な操作だけを、必要なリソースにだけ許可する考え方 |
+| 権限 | サービスアカウントキー | Service account key | サービスアカウントとして認証するためのJSONファイル。漏れると悪用されるので、なるべく作らない |
+| 権限 | 権限借用 | Service account impersonation | 自分のアカウントで認証したうえで、一時的にサービスアカウントとして操作する仕組み |
+| 権限 | アクセススコープ | Access scope | VMから呼べるAPIの範囲を絞る古い仕組み。cloud-platformにしてIAMロールで絞るのが推奨 |
 | Compute Engine | VMインスタンス | VM instance | Compute Engine上の仮想マシン1台 |
 | Compute Engine | マシンタイプ | Machine type | CPU数とメモリ量の組み合わせ。例：e2-medium |
 | Compute Engine | e2-micro | — | 共有vCPUとメモリ1GBの小型マシンタイプ。常時無料枠の対象 |
