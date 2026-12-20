@@ -185,3 +185,16 @@
 - [google_compute_firewall リファレンス](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_firewall)
 - [状態ファイルの秘密情報（HashiCorp）](https://developer.hashicorp.com/terraform/language/state/sensitive-data)
 - [バージョン制約の書き方（HashiCorp）](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)
+
+## Cloud BuildとCI/CD
+
+- [Cloud Build の料金（ビルド時間の無料枠）](https://cloud.google.com/build/pricing)
+- [GitHub のリポジトリに接続する（第2世代）](https://docs.cloud.google.com/build/docs/automating-builds/github/connect-repo-github)
+- [GitHub のリポジトリからビルドする（トリガーの作成）](https://docs.cloud.google.com/build/docs/automating-builds/github/build-repos-from-github)
+- [Cloud Build から Cloud Run にデプロイする](https://docs.cloud.google.com/build/docs/deploying-builds/deploy-cloud-run)
+- [ユーザー指定のサービスアカウントを使う（ログの置き場所）](https://docs.cloud.google.com/build/docs/securing-builds/configure-user-specified-service-accounts)
+- [Cloud Build の既定のサービスアカウントの変更](https://docs.cloud.google.com/build/docs/cloud-build-service-account-updates)
+- [置換変数（$PROJECT_ID・$SHORT_SHA など）](https://docs.cloud.google.com/build/docs/configuring-builds/substitute-variable-values)
+- [Cloud Run の IAM ロール（run.developer と run.admin）](https://docs.cloud.google.com/run/docs/reference/iam/roles)
+- [Artifact Registry の料金](https://cloud.google.com/artifact-registry/pricing)
+- [Secret Manager の料金](https://cloud.google.com/secret-manager/pricing)

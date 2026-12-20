@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="620" viewBox="0 0 1300 620" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="620" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">mainにpushすると、Cloud Runまで自動でデプロイされる</text>
+
+  <!-- developer -->
+  <rect x="40" y="100" width="220" height="200" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="140" font-size="20" font-weight="700">あなた</text>
+  <text x="62" y="170" font-size="15" fill="#5a5a5a">index.html を</text>
+  <text x="62" y="192" font-size="15" fill="#5a5a5a">書き換えてコミット</text>
+  <text x="62" y="244" font-size="16" font-family="Menlo" fill="#b8661a">git push</text>
+  <text x="62" y="270" font-size="14" fill="#5a5a5a">（GitHubの画面でも可）</text>
+
+  <line x1="264" y1="200" x2="326" y2="200" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="295" y="186" font-size="15" text-anchor="middle" fill="#5a5a5a">①</text>
+
+  <!-- GitHub -->
+  <rect x="332" y="100" width="270" height="200" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="354" y="140" font-size="20" font-weight="700">GitHub</text>
+  <text x="354" y="168" font-size="15" font-family="Menlo" fill="#5a5a5a">hello-cicd（mainブランチ）</text>
+  <text x="354" y="206" font-size="15" font-family="Menlo">Dockerfile</text>
+  <text x="354" y="230" font-size="15" font-family="Menlo">nginx.conf</text>
+  <text x="354" y="254" font-size="15" font-family="Menlo">index.html</text>
+  <text x="354" y="278" font-size="15" font-family="Menlo" fill="#b8661a">cloudbuild.yaml</text>
+
+  <line x1="606" y1="200" x2="668" y2="200" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="637" y="186" font-size="15" text-anchor="middle" fill="#5a5a5a">②</text>
+  <text x="637" y="226" font-size="13" text-anchor="middle" fill="#5a5a5a">通知</text>
+
+  <!-- Cloud Build -->
+  <rect x="674" y="90" width="586" height="300" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="696" y="130" font-size="21" font-weight="700">Cloud Build（us-central1）</text>
+  <text x="696" y="158" font-size="15" fill="#5a5a5a">GitHubアプリの接続 → トリガーが起動し、cloudbuild.yaml を上から実行</text>
+  <rect x="696" y="176" width="542" height="56" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="714" y="211" font-size="16" font-weight="700">ステップ1</text>
+  <text x="810" y="211" font-size="15" font-family="Menlo">docker build</text>
+  <text x="944" y="211" font-size="15" fill="#5a5a5a">イメージを作る</text>
+  <rect x="696" y="242" width="542" height="56" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="714" y="277" font-size="16" font-weight="700">ステップ2</text>
+  <text x="810" y="277" font-size="15" font-family="Menlo">docker push</text>
+  <text x="944" y="277" font-size="15" fill="#5a5a5a">Artifact Registryに保管</text>
+  <rect x="696" y="308" width="542" height="56" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="714" y="343" font-size="16" font-weight="700">ステップ3</text>
+  <text x="810" y="343" font-size="15" font-family="Menlo">gcloud run deploy</text>
+  <text x="1000" y="343" font-size="15" fill="#5a5a5a">新しいリビジョン</text>
+
+  <!-- Artifact Registry -->
+  <rect x="332" y="440" width="300" height="140" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="354" y="478" font-size="20" font-weight="700">Artifact Registry</text>
+  <text x="354" y="506" font-size="15" font-family="Menlo" fill="#5a5a5a">hello-cicd-repo</text>
+  <text x="354" y="536" font-size="15" font-family="Menlo" fill="#b8661a">hello:コミットの短縮SHA</text>
+  <text x="354" y="562" font-size="14" fill="#5a5a5a">pushのたびにイメージが増える</text>
+  <path d="M 760 394 L 760 416 L 482 416 L 482 434" fill="none" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="620" y="406" font-size="15" fill="#5a5a5a">③</text>
+
+  <!-- Cloud Run -->
+  <rect x="700" y="440" width="560" height="140" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2.5"/>
+  <text x="722" y="478" font-size="20" font-weight="700">Cloud Run サービス</text>
+  <text x="934" y="478" font-size="16" font-family="Menlo" fill="#5a5a5a">hello-cicd</text>
+  <text x="722" y="510" font-size="15">保管したイメージから新しいリビジョンを作り、切り替える</text>
+  <text x="722" y="540" font-size="14" font-family="Menlo" fill="#5a5a5a">https://hello-cicd-….us-central1.run.app</text>
+  <line x1="636" y1="510" x2="694" y2="510" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="980" y1="394" x2="980" y2="434" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="994" y="422" font-size="15" fill="#5a5a5a">④</text>
+
+  <!-- browser -->
+  <rect x="40" y="440" width="220" height="140" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="62" y="480" font-size="20" font-weight="700">ブラウザ</text>
+  <text x="62" y="510" font-size="15" fill="#b8661a">⑤ 同じURLで</text>
+  <text x="62" y="534" font-size="15" fill="#b8661a">新しいページが見える</text>
+  <path d="M 980 584 L 980 604 L 150 604 L 150 584" fill="none" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+</svg>
