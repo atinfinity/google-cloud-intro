@@ -60,7 +60,7 @@ gcloud storage buckets create $BUCKET \
 gcloud storage buckets describe $BUCKET
 ```
 
-`location: US-CENTRAL1`、`default_storage_class: STANDARD`、`public_access_prevention: enforced` が見えればOKです。コンソールの **Cloud Storage → バケット** にも表示されます。
+場所が `US-CENTRAL1`、既定のストレージクラスが `STANDARD`、`public_access_prevention` が `enforced` になっていればOKです（`location: US-CENTRAL1` のような形で表示されます）。コンソールの **Cloud Storage → バケット** にも表示されます。
 
 ## ステップ2：ファイルをアップロードする
 
@@ -195,7 +195,7 @@ gcloud storage ls
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
 | `409` や「already exists」で作れない | バケット名が世界のどこかで使われている | 名前を変える。ランダムな文字列を付けると衝突しにくい |
-| `403` や「does not have storage.objects…」 | 権限がない、または別のプロジェクトを操作している | `gcloud config list` でプロジェクトを確認する |
+| `403` や「doesn't have storage.objects.get access…」のようなエラー | 権限がない、または別のプロジェクトを操作している | `gcloud config list` でプロジェクトを確認する |
 | `allUsers` を追加しようとすると失敗する | 公開アクセスの防止がオン | 意図どおりの動作。公開が必要なら設計から見直す |
 | 無料のはずが少額請求された | 場所が `us` などで、無料枠の対象外 | `buckets describe` で場所を確認し、us-central1 に作り直す |
 | 消したのに容量が減らない | 論理削除で7日間残っている | `--soft-deleted` で確認する。急ぐなら論理削除を無効にする |

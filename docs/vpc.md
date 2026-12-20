@@ -133,7 +133,7 @@ VMに外部IPを付けなければ、インターネットから直接届く道�
 
 !!! warning "Cloud NATは有料"
 
-    Cloud NATは、ゲートウェイの時間料金と、通過したデータ量に応じた料金がかかります。練習が終わったら削除してください。料金は[ネットワークの料金](https://cloud.google.com/vpc/network-pricing)を確認してください。
+    Cloud NATは、ゲートウェイを使うVMの台数に応じた時間料金、NATが使う外部IPアドレスの時間料金、通過したデータ量に応じた料金がかかります。練習が終わったら削除してください。料金は[ネットワークの料金](https://cloud.google.com/vpc/network-pricing)を確認してください。
 
 ### IAPでSSHする { #iapssh }
 

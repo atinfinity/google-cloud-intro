@@ -129,7 +129,7 @@ gcloud compute instances create web-auto \
 
 ## ステップ4：動作を確認する
 
-VMの作成が終わっても、起動スクリプトはまだ実行中のことがあります。nginxのインストールに1〜2分かかるので、少し待ってから確かめます。
+VMの作成が終わっても、起動スクリプトはまだ実行中のことがあります。nginxのインストールがあるので、終わるまで1〜2分ほどかかることがあります。少し待ってから確かめます。
 
 ```bash
 EXTERNAL_IP=$(gcloud compute instances describe web-auto \
