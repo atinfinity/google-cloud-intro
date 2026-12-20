@@ -60,7 +60,7 @@ mkdir -p ~/bin
 cd /tmp
 curl -fsSLO "${TF_URL}/terraform_${TF_VERSION}_linux_amd64.zip"
 curl -fsSLO "${TF_URL}/terraform_${TF_VERSION}_SHA256SUMS"
-# zipが正しくダウンロードできたか確かめてから展開する（「OK」と出ればよい）
+# zipが正しくダウンロードできたか確かめてから展開する（「OK」と出ればよい。FAILEDと出たらダウンロードからやり直す）
 sha256sum --ignore-missing -c "terraform_${TF_VERSION}_SHA256SUMS" && \
   unzip -o "terraform_${TF_VERSION}_linux_amd64.zip" terraform -d ~/bin
 cd ~

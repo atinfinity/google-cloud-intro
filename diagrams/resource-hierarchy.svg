@@ -32,7 +32,7 @@
   <!-- projects -->
   <rect x="150" y="408" width="353" height="98" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
   <text x="326" y="450" font-size="21" font-weight="700" text-anchor="middle">プロジェクト</text>
-  <text x="326" y="484" font-size="17" text-anchor="middle">例：<tspan font-family="Menlo">my-first-project</tspan></text>
+  <text x="326" y="484" font-size="17" text-anchor="middle">例：<tspan font-family="Menlo">my-first-project-123456</tspan></text>
 
   <rect x="589" y="408" width="353" height="98" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
   <text x="766" y="450" font-size="21" font-weight="700" text-anchor="middle">プロジェクト</text>
