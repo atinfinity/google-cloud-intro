@@ -9,7 +9,7 @@
 | イベントで小さな処理を動かしたい | **Cloud Run functions** | 関数単位のサーバーレス（旧Cloud Functions） |
 | 多数のコンテナをまとめて運用したい | **GKE** | マネージドKubernetes |
 | ファイルや画像を置きたい | **[Cloud Storage](cloud-storage.md)** | 容量無制限のオブジェクトストレージ |
-| MySQL / PostgreSQLを使いたい | **Cloud SQL** | バックアップやパッチを任せられるRDB |
+| MySQL / PostgreSQLを使いたい | **[Cloud SQL](cloud-sql.md)** | バックアップやパッチを任せられるRDB |
 | スマホアプリのデータを保存したい | **Firestore** | ドキュメント型NoSQL。Firebaseと連携 |
 | 大量データをSQLで分析したい | **BigQuery** | サーバー管理不要のデータウェアハウス |
 | 生成AIや機械学習を使いたい | **Vertex AI** | Geminiなどのモデル利用と、学習・運用の基盤 |
