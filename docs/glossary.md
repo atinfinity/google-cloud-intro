@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を173個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を178個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -177,3 +177,8 @@
 | ツール | プロバイダ（Terraform） | Provider | TerraformからGoogle CloudなどのAPIを操作するためのプラグイン。Google Cloud用は `hashicorp/google`。`terraform init` でダウンロードする |
 | ツール | 状態ファイル（tfstate） | Terraform state | Terraformが作ったリソースを記録するファイル（`terraform.tfstate`）。平文で秘密情報が入ることがあるので、Gitにコミットしない。チームではCloud Storageなどに置く |
 | ツール | ドリフト | Drift | Terraformで作ったリソースを手で変更し、コードと実物がずれた状態。次の `plan` で差分として表れる |
+| CI/CD | CI/CD | Continuous Integration / Continuous Delivery | コードの変更をきっかけに、ビルド・テスト・デプロイを自動で行う仕組み。[チュートリアル](tutorial-cicd.md)では、GitHubへのpushでCloud Runまでデプロイする |
+| CI/CD | ビルド構成ファイル | Build config file | Cloud Buildに実行させる手順を書いたファイル。ふつうは `cloudbuild.yaml`。`steps` を上から順に実行する |
+| CI/CD | ビルドトリガー | Build trigger | GitHubへのpushなどのイベントで、Cloud Buildのビルドを自動で始める設定 |
+| CI/CD | ホスト接続（Cloud Build） | Host connection | Cloud BuildとGitHubなどをつなぐ第2世代の接続。Cloud BuildのGitHubアプリを認可・インストールして作り、リージョンごとに置く |
+| CI/CD | 置換変数 | Substitution | `cloudbuild.yaml` の中で、ビルド時に値が入る変数。例：`$PROJECT_ID`、コミットIDの先頭7文字の `$SHORT_SHA` |

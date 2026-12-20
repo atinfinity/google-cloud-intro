@@ -388,4 +388,4 @@ cd ~ && rm -rf ~/tf-web
 | curlがつながらない（作成直後） | 起動スクリプトがまだ実行中 | 1〜2分待ってから再度試す。ログの見方は[起動スクリプトのチュートリアル](tutorial-startup-script.md)のステップ5 |
 | curlがつながらない（待っても） | `tags` と `target_tags` がずれている、または https:// で開いている | 両方が `web-tf` か確かめる。http:// で開く |
 
-次は、[よくあるつまずきと次のステップ](troubleshooting.md)で、ほかに学ぶことを選びましょう。
+次は、GitHubへのpushでCloud Runまで自動でデプロイする[チュートリアル：Cloud BuildでCI/CD](tutorial-cicd.md)に進みましょう。
