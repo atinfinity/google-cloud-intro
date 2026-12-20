@@ -22,6 +22,7 @@ nav = [
     { "料金と無料枠" = "pricing.md" },
   ] },
   { "サービス解説" = [
+    { "Compute Engine" = "compute-engine.md" },
     { "Cloud Storage" = "cloud-storage.md" },
   ] },
   { "実践" = [
