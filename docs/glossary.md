@@ -92,7 +92,7 @@
 | Cloud Storage | Cache-Control | Cache-Control | オブジェクトをどれだけキャッシュしてよいかを示すメタデータ。公開オブジェクトは指定しないと3600秒 |
 | Cloud SQL | インスタンス（Cloud SQL） | Instance | DBサーバー1台分。中にデータベースとユーザーを作る。料金の単位 |
 | Cloud SQL | Cloud SQLのエディション | Cloud SQL edition | Enterprise と Enterprise Plus の2種類。性能・可用性・使えるマシンが違う |
-| Cloud SQL | 共有コア | Shared-core | db-f1-micro や db-g1-small のようにCPUを分け合う安いマシン。SLAの対象外 |
+| Cloud SQL | 共有コア（Cloud SQL） | Shared-core | db-f1-micro や db-g1-small のようにCPUを分け合う安いマシン。SLAの対象外 |
 | Cloud SQL | アクティベーションポリシー | Activation policy | インスタンスを動かすか（ALWAYS）止めるか（NEVER）の設定。止めてもストレージは課金 |
 | Cloud SQL | 承認済みネットワーク | Authorized networks | パブリックIPへの直接接続を許可する送信元IPアドレスの一覧 |
 | Cloud SQL | Cloud SQL Auth Proxy | Cloud SQL Auth Proxy | IAMで認可し、TLSで暗号化してインスタンスにつなぐクライアント側のプロキシ |
