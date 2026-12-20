@@ -90,6 +90,17 @@
 | Cloud Storage | 署名付きURL | Signed URL | 期限付きで、ログインなしにオブジェクトを読み書きできるURL |
 | Cloud Storage | 静的ウェブサイト | Static website | HTML・CSS・画像など、サーバー側の処理がないファイルだけでできたサイト。バケットから配信できる |
 | Cloud Storage | Cache-Control | Cache-Control | オブジェクトをどれだけキャッシュしてよいかを示すメタデータ。公開オブジェクトは指定しないと3600秒 |
+| Cloud SQL | インスタンス（Cloud SQL） | Instance | DBサーバー1台分。中にデータベースとユーザーを作る。料金の単位 |
+| Cloud SQL | Cloud SQLのエディション | Cloud SQL edition | Enterprise と Enterprise Plus の2種類。性能・可用性・使えるマシンが違う |
+| Cloud SQL | 共有コア | Shared-core | db-f1-micro や db-g1-small のようにCPUを分け合う安いマシン。SLAの対象外 |
+| Cloud SQL | アクティベーションポリシー | Activation policy | インスタンスを動かすか（ALWAYS）止めるか（NEVER）の設定。止めてもストレージは課金 |
+| Cloud SQL | 承認済みネットワーク | Authorized networks | パブリックIPへの直接接続を許可する送信元IPアドレスの一覧 |
+| Cloud SQL | Cloud SQL Auth Proxy | Cloud SQL Auth Proxy | IAMで認可し、TLSで暗号化してインスタンスにつなぐクライアント側のプロキシ |
+| Cloud SQL | 接続名 | Instance connection name | `プロジェクトID:リージョン:インスタンスID` という形のインスタンスの識別子 |
+| Cloud SQL | ポイントインタイムリカバリ（PITR） | Point-in-time recovery | 指定した時刻の状態を、新しいインスタンスとして復元する機能 |
+| Cloud SQL | 高可用性（HA） | High availability | 別ゾーンにスタンバイを置き、障害時に自動で切り替える構成。料金は2倍 |
+| Cloud SQL | リードレプリカ | Read replica | プライマリを非同期でコピーした読み取り専用のインスタンス |
+| Cloud SQL | 削除保護 | Deletion protection | インスタンスの誤削除を防ぐ設定。オンの間は削除できない |
 | ツール | Cloudコンソール | Google Cloud console | ブラウザで操作する管理画面（console.cloud.google.com） |
 | ツール | gcloud CLI | Google Cloud CLI | コマンドで操作するための公式ツール |
 | ツール | Cloud Shell | Cloud Shell | ブラウザで使えるターミナル。gcloudが最初から入っている |

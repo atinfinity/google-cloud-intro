@@ -25,6 +25,7 @@ nav = [
     { "Compute Engine" = "compute-engine.md" },
     { "Cloud Run" = "cloud-run.md" },
     { "Cloud Storage" = "cloud-storage.md" },
+    { "Cloud SQL" = "cloud-sql.md" },
     { "VPCネットワーク" = "vpc.md" },
     { "IAMとサービスアカウント" = "iam.md" },
   ] },
