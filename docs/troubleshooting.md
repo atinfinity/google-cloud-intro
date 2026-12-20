@@ -34,6 +34,7 @@
 | [Cloud Run](tutorial-cloud-run.md#troubleshooting) | ビルドの `PERMISSION_DENIED`、ポートで待ち受けていない、URLが `403` |
 | [Cloud Storage](tutorial-storage.md#troubleshooting) | バケット名の重複、公開アクセスの防止、論理削除で容量が減らない |
 | [静的サイト公開](tutorial-static-site.md#troubleshooting) | `allUsers` を追加できない、XMLが出る、更新がすぐ反映されない |
+| [Terraform](tutorial-terraform.md#troubleshooting) | APIが無効で `Error 403`、`var.project_id` の入力を求められる、名前の重複 |
 
 ## 次のステップ
 
@@ -45,5 +46,5 @@
 | 権限を理解する | チュートリアルで何気なく使っていたロールやサービスアカウントの仕組みを知る。`PERMISSION_DENIED` の原因がすぐわかるようになる | [IAMとサービスアカウント](iam.md) |
 | ネットワークを理解する | ファイアウォールルールの評価の順番や、外部IPを持たないVMへのSSH（IAP）を知る | [VPCネットワーク](vpc.md) |
 | 安全に使う | 本番で使う前に、アカウント・権限・秘密情報の守り方を確認する | [セキュリティの基本](security.md)・[チェックリスト](security.md#checklist) |
-| Infrastructure as Code | Terraformなどで、チュートリアルのVMやファイアウォールルールをコードで定義する | [Terraform on Google Cloud](https://docs.cloud.google.com/docs/terraform) |
+| Infrastructure as Code | Terraformで、チュートリアルのVMやファイアウォールルールをコードで定義する。慣れたら、状態ファイルをCloud Storageに置いてチームで使う | [チュートリアル：Terraform](tutorial-terraform.md)・[Terraform on Google Cloud](https://docs.cloud.google.com/docs/terraform) |
 | 体系的に学ぶ | Google公式のハンズオンラボ（Google Skills）や、入門資格「Cloud Digital Leader」「Associate Cloud Engineer」を道しるべにする | [参考リンク](references.md) |

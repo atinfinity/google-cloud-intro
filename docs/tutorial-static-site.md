@@ -271,4 +271,4 @@ rm -rf mysite
 | 更新したのに古いページが出る | 公開オブジェクトの既定のキャッシュ（1時間） | Cache-Controlで `max-age` を短くする。スーパーリロードで確認する |
 | 画像だけ表示されない | パスの書き間違い、または画像をアップロードしていない | `gcloud storage ls --recursive $BUCKET` で場所を確認する |
 
-チュートリアルはここまでです。うまくいかなかったことの確認や次に学ぶことは[よくあるつまずきと次のステップ](troubleshooting.md)を、本番で使う前の確認は[セキュリティのチェックリスト](security.md#checklist)を見てください。
+次は、最初のチュートリアルと同じVMとファイアウォールルールをコードで作る[チュートリアル：Terraform](tutorial-terraform.md)に進みましょう。うまくいかなかったことの確認や次に学ぶことは[よくあるつまずきと次のステップ](troubleshooting.md)を、本番で使う前の確認は[セキュリティのチェックリスト](security.md#checklist)を見てください。
