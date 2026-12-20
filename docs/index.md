@@ -13,7 +13,7 @@
 7. **[ファイルを置く](cloud-storage.md)**：Cloud Storageの仕組みを知り、[CLIでバケットを操作する](tutorial-storage.md)。[静的サイトの公開](tutorial-static-site.md)にも挑戦する
 8. **もう一歩深く**：必要に応じて[Cloud SQL](cloud-sql.md)・[VPCネットワーク](vpc.md)・[IAMとサービスアカウント](iam.md)・[セキュリティの基本](security.md)を読む
 
-詰まったときは[よくあるつまずきと次のステップ](troubleshooting.md)を見てください。
+詰まったときは[よくあるつまずきと次のステップ](troubleshooting.md)を、公式ドキュメントをたどりたいときは[参考リンク](references.md)を見てください。
 
 チュートリアルは、ブラウザで操作する**コンソール**（GUI）と、コマンドで操作する**gcloud CLI**の両方を併記しています。最初はGUIで流れをつかみ、2周目にCLIで同じことを試すのがおすすめです。
 
