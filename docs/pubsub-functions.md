@@ -94,7 +94,7 @@ Cloud Storageを起点にするときは、Eventarcのトリガーにバケッ�
 | 誰に | ロール | 必要なとき |
 | --- | --- | --- |
 | トリガーのサービスアカウント | Cloud Run 起動元（`roles/run.invoker`） | いつも。関数を呼び出すため |
-| トリガーのサービスアカウント | Eventarc イベント受信者（`roles/eventarc.eventReceiver`） | いつも。イベントを受け取るため |
+| トリガーのサービスアカウント | Eventarc イベント受信者（`roles/eventarc.eventReceiver`） | Cloud Storageなど、Pub/Sub以外のイベントを受け取るとき。Pub/Subのイベントだけなら不要ですが、公式チュートリアルに合わせてここでも付けます |
 | Cloud Storageのサービスエージェント | Pub/Sub パブリッシャー（`roles/pubsub.publisher`） | Cloud Storageのイベントを使うとき |
 | Pub/Subのサービスエージェント（`service-PROJECT_NUMBER@gcp-sa-pubsub.iam.gserviceaccount.com`） | サービス アカウント トークン作成者（`roles/iam.serviceAccountTokenCreator`） | **2021年4月8日以前に**Pub/Sub APIを有効にしたプロジェクトだけ。それより後のプロジェクトでは、最初から同じ権限がある |
 
@@ -111,7 +111,7 @@ Cloud Storageを起点にするときは、Eventarcのトリガーにバケッ�
 | **Eventarc**（Standard） | イベントの数 | 50,000イベント | Google Cloudのサービス（Cloud Storageなど）とPub/Subからのイベントは**無料**。運ぶのに使うPub/Subの料金は別にかかる |
 | **Cloud Build・Artifact Registry** | 関数のビルドと、イメージの保管 | ビルド2,500分、保管0.5GB | 関数を消しても**イメージは残る**ので、[片付け](#cleanup)で消す |
 
-Pub/Subには、これに加えて**メッセージの保管料金**（1GiB・月あたり0.27ドル）があります。保管期間を1日より長くしたサブスクリプションで、1日以上ackされずに残ったメッセージなどが対象です。練習で作ったサブスクリプションは、最後に消しておきます。
+Pub/Subには、これに加えて**メッセージの保管料金**（1GiB・月あたり0.27ドル）があります。保管期間が1日より長いサブスクリプション（既定の7日も該当）で、1日以上ackされずに残ったメッセージなどが対象です。練習で作ったサブスクリプションは、最後に消しておきます。
 
 !!! note "第1世代は料金が別"
 
@@ -232,7 +232,7 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
   --member=serviceAccount:PROJECT_NUMBER-compute@developer.gserviceaccount.com \
   --role=roles/run.invoker
 
-# イベントを受け取る権限
+# イベントを受け取る権限（Pub/Subのイベントだけなら不要だが、公式チュートリアルに合わせて付ける）
 gcloud projects add-iam-policy-binding PROJECT_ID \
   --member=serviceAccount:PROJECT_NUMBER-compute@developer.gserviceaccount.com \
   --role=roles/eventarc.eventReceiver
@@ -287,7 +287,8 @@ gcloud run services logs read hello-pubsub --region=us-central1 --limit=20
 関数とトリガー、Pub/Subのトピックとサブスクリプション、ビルドで作られたイメージを削除します。トピックを消しても、つながっているサブスクリプションは**自動では消えない**ので、別に消します。
 
 ```bash
-# 1. Eventarcのトリガーを削除（自動で作られたサブスクリプションも消える）
+# 1. Eventarcのトリガーを削除（自動で作られたサブスクリプションも通常は一緒に消える。
+#    残っていたら gcloud pubsub subscriptions delete で消す）
 gcloud eventarc triggers delete hello-pubsub-trigger --location=us-central1
 
 # 2. 関数（Cloud Runのサービス）を削除
@@ -298,7 +299,7 @@ gcloud pubsub subscriptions delete hello-sub
 gcloud pubsub topics delete hello-topic
 ```
 
-ビルドで作られたイメージと、アップロードされたソースは、[Cloud Runのチュートリアルの片付け](tutorial-cloud-run.md#cleanup)と同じ場所に残っています。同じ手順で、Artifact Registryのリポジトリ `cloud-run-source-deploy` と、ソースのアップロード用のバケットを削除します。Cloud Runのチュートリアルのサービスがまだ残っていて使い続けるなら、そのイメージも一緒に消える点に注意してください。
+ビルドで作られたイメージと、アップロードされたソースは、[Cloud Runのチュートリアルの片付け](tutorial-cloud-run.md#cleanup)と同じ場所に残っています。同じ手順で、Artifact Registryのリポジトリ `cloud-run-source-deploy` と、ソースのアップロード用のバケットを削除します。Cloud Runのチュートリアルのサービスがまだ残っていて使い続けるなら、そのイメージも一緒に消える点に注意してください。`gcloud storage rm --recursive` は中身ごと消すので、**バケット名を必ず確かめてから**実行します。
 
 ```bash
 # 4. イメージを保管しているリポジトリを削除（中のイメージもすべて消える）
