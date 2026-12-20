@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="330" viewBox="0 0 1300 330" font-family="Hiragino Sans" fill="#1f1f1f">
+  <rect width="1300" height="330" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">マシンタイプ名の読み方</text>
+
+  <text x="650" y="140" font-size="64" font-family="Menlo" text-anchor="middle"><tspan fill="#2f72d4" font-weight="700">e2</tspan><tspan fill="#9a9a90">-</tspan><tspan fill="#d98b2b" font-weight="700">standard</tspan><tspan fill="#9a9a90">-</tspan><tspan fill="#1f1f1f" font-weight="700">2</tspan></text>
+
+  <!-- brackets: approx centers e2 ~ 409, standard ~ 640, 2 ~ 852 -->
+  <path d="M400,164 L400,178 L473,178 L473,164" fill="none" stroke="#2f72d4" stroke-width="2.5"/>
+  <path d="M518,164 L518,178 L820,178 L820,164" fill="none" stroke="#d98b2b" stroke-width="2.5"/>
+  <path d="M862,164 L862,178 L898,178 L898,164" fill="none" stroke="#1f1f1f" stroke-width="2.5"/>
+  <line x1="436" y1="178" x2="250" y2="214" stroke="#2f72d4" stroke-width="2"/>
+  <line x1="669" y1="178" x2="650" y2="214" stroke="#d98b2b" stroke-width="2"/>
+  <line x1="880" y1="178" x2="1050" y2="214" stroke="#1f1f1f" stroke-width="2"/>
+
+  <rect x="60" y="216" width="380" height="94" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+  <text x="80" y="250" font-size="20" font-weight="700">シリーズ</text>
+  <text x="80" y="282" font-size="16">E2・N4・C4 など。性能と価格の系統</text>
+
+  <rect x="460" y="216" width="380" height="94" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="480" y="250" font-size="20" font-weight="700">vCPUあたりのメモリ</text>
+  <text x="480" y="282" font-size="16">highcpu ＜ standard ＜ highmem</text>
+
+  <rect x="860" y="216" width="380" height="94" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="880" y="250" font-size="20" font-weight="700">vCPU数</text>
+  <text x="880" y="282" font-size="16">e2-standard-2 は 2 vCPU・メモリ 8GB</text>
+</svg>

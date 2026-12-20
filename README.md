@@ -16,5 +16,16 @@ zensical serve
 ## 構成
 
 - `docs/` … ページのMarkdownと画像
+- `diagrams/` … 図のSVGソース（PNGの作り方は下記）
 - `zensical.toml` … サイト設定とナビゲーション
 - `.github/workflows/docs.yml` … `main` へのpushでGitHub Pagesへ自動デプロイ
+
+## 図の作り方
+
+`docs/images/` の図（PNG）は、`diagrams/` にあるSVGから作ります。SVGを編集したら、同じ名前でPNGを書き出します。
+
+```bash
+rsvg-convert diagrams/x.svg -o docs/images/x.png
+```
+
+`rsvg-convert` はlibrsvgに含まれています（macOSなら `brew install librsvg`）。文字は「Hiragino Sans」（コードはMenlo）で描いているので、ほかの環境では字形や幅が変わることがあります。

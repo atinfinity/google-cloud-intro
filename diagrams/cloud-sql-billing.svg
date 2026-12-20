@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="470" viewBox="0 0 1300 470" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="470" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">インスタンスの状態と、何に料金がかかるか</text>
+
+  <!-- running -->
+  <rect x="40" y="100" width="360" height="210" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="64" y="142" font-size="23" font-weight="700">実行中</text>
+  <text x="154" y="142" font-size="15" font-family="Menlo" fill="#5a5a5a">ALWAYS</text>
+  <text x="64" y="184" font-size="18" fill="#b8661a" font-weight="700">CPU・メモリ：かかる</text>
+  <text x="64" y="216" font-size="18" fill="#b8661a" font-weight="700">ストレージ：かかる</text>
+  <text x="64" y="256" font-size="16" fill="#5a5a5a">アクセスがなくても</text>
+  <text x="64" y="280" font-size="16" fill="#5a5a5a">秒単位で課金が続く</text>
+
+  <!-- stopped -->
+  <rect x="500" y="100" width="360" height="210" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="524" y="142" font-size="23" font-weight="700">停止</text>
+  <text x="590" y="142" font-size="15" font-family="Menlo" fill="#5a5a5a">NEVER</text>
+  <text x="524" y="184" font-size="18">CPU・メモリ：<tspan font-weight="700">かからない</tspan></text>
+  <text x="524" y="216" font-size="18" fill="#b8661a" font-weight="700">ストレージ・IP：かかる</text>
+  <text x="524" y="256" font-size="16" fill="#5a5a5a">データは残る</text>
+  <text x="524" y="280" font-size="16" fill="#5a5a5a">接続は受け付けない</text>
+
+  <!-- deleted -->
+  <rect x="960" y="100" width="300" height="210" rx="12" fill="#f4f4f1" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="984" y="142" font-size="23" font-weight="700" fill="#5a5a5a">削除</text>
+  <text x="984" y="184" font-size="18">インスタンスの料金：</text>
+  <text x="984" y="210" font-size="18" font-weight="700">なくなる</text>
+  <text x="984" y="252" font-size="16" fill="#b8661a" font-weight="700">残したバックアップは</text>
+  <text x="984" y="276" font-size="16" fill="#b8661a" font-weight="700">保持期間中、課金される</text>
+
+  <!-- arrows -->
+  <line x1="404" y1="180" x2="494" y2="180" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="449" y="170" font-size="15" text-anchor="middle">停止</text>
+  <line x1="494" y1="232" x2="404" y2="232" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="449" y="256" font-size="15" text-anchor="middle">起動</text>
+  <line x1="864" y1="205" x2="954" y2="205" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="909" y="195" font-size="15" text-anchor="middle">削除</text>
+
+  <!-- note -->
+  <rect x="40" y="340" width="1220" height="100" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="380" font-size="18"><tspan font-weight="700">常時無料枠はない</tspan>　作った瞬間から課金が始まる（30日間の無料トライアルインスタンスは別）</text>
+  <text x="66" y="416" font-size="18"><tspan font-weight="700">練習が終わったら削除</tspan>　停止だけではストレージの料金が残る</text>
+</svg>

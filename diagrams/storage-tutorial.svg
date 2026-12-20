@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <g id="file">
+      <path d="M0,0 h16 l8,8 v24 h-24 z" fill="#ffffff" stroke="#9a9a90" stroke-width="1.8"/>
+    </g>
+  </defs>
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">チュートリアルの流れ：Cloud Shellからバケットを操作する</text>
+
+  <!-- Cloud Shell -->
+  <rect x="24" y="86" width="300" height="440" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <rect x="24" y="86" width="300" height="44" rx="12" fill="#3b3b3b"/>
+  <rect x="24" y="112" width="300" height="18" fill="#3b3b3b"/>
+  <circle cx="48" cy="108" r="6" fill="#e06c5c"/><circle cx="68" cy="108" r="6" fill="#e3b341"/><circle cx="88" cy="108" r="6" fill="#5fb15f"/>
+  <text x="110" y="115" font-size="17" fill="#ffffff" font-weight="700">Cloud Shell</text>
+  <text x="48" y="168" font-size="17" fill="#5a5a5a">gcloud導入済みのターミナル</text>
+  <text x="48" y="206" font-size="18" font-weight="700">手元のファイル</text>
+  <use href="#file" x="48" y="224"/><text x="84" y="248" font-size="18" font-family="Menlo">hello.txt</text>
+  <use href="#file" x="48" y="270"/><text x="84" y="294" font-size="18" font-family="Menlo">site/index.html</text>
+  <use href="#file" x="48" y="316"/><text x="84" y="340" font-size="18" font-family="Menlo">site/about.html</text>
+  <use href="#file" x="48" y="362"/><text x="84" y="386" font-size="18" font-family="Menlo">download/</text>
+
+  <!-- Bucket -->
+  <rect x="976" y="86" width="300" height="440" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="1000" y="130" font-size="22" font-weight="700">バケット</text>
+  <text x="1000" y="164" font-size="17" font-family="Menlo" fill="#2f72d4">gs://BUCKET_NAME</text>
+  <text x="1000" y="206" font-size="18" font-weight="700">オブジェクト</text>
+  <use href="#file" x="1000" y="224"/><text x="1036" y="248" font-size="18" font-family="Menlo">hello.txt</text>
+  <use href="#file" x="1000" y="270"/><text x="1036" y="294" font-size="18" font-family="Menlo">site/index.html</text>
+  <use href="#file" x="1000" y="316"/><text x="1036" y="340" font-size="18" font-family="Menlo">site/about.html</text>
+  <text x="1000" y="400" font-size="16" fill="#5a5a5a">us-central1 ・ Standard</text>
+  <text x="1000" y="426" font-size="16" fill="#5a5a5a">均一なアクセス ・ 公開アクセス防止</text>
+
+  <!-- steps -->
+  <g font-size="18">
+    <line x1="334" y1="150" x2="966" y2="150" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+    <text x="650" y="138" text-anchor="middle"><tspan font-weight="700">作る</tspan>　<tspan font-family="Menlo" font-size="17">buckets create</tspan></text>
+
+    <line x1="334" y1="216" x2="966" y2="216" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+    <text x="650" y="204" text-anchor="middle"><tspan font-weight="700">アップロード</tspan>　<tspan font-family="Menlo" font-size="17">cp hello.txt gs://…</tspan></text>
+
+    <line x1="334" y1="282" x2="966" y2="282" stroke="#9a9a90" stroke-width="2" marker-start="url(#a)"/>
+    <text x="650" y="270" text-anchor="middle"><tspan font-weight="700">一覧・中身を見る</tspan>　<tspan font-family="Menlo" font-size="17">ls / cat</tspan></text>
+
+    <line x1="334" y1="348" x2="966" y2="348" stroke="#9a9a90" stroke-width="2" marker-start="url(#a)"/>
+    <text x="650" y="336" text-anchor="middle"><tspan font-weight="700">ダウンロード</tspan>　<tspan font-family="Menlo" font-size="17">cp gs://… download/</tspan></text>
+
+    <line x1="334" y1="414" x2="966" y2="414" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+    <text x="650" y="402" text-anchor="middle"><tspan font-weight="700">フォルダを同期</tspan>　<tspan font-family="Menlo" font-size="17">rsync site gs://…/site</tspan></text>
+
+    <line x1="334" y1="480" x2="966" y2="480" stroke="#d98b2b" stroke-width="2" stroke-dasharray="7 5" marker-end="url(#a)"/>
+    <text x="650" y="468" text-anchor="middle"><tspan font-weight="700" fill="#b8661a">片付け</tspan>　<tspan font-family="Menlo" font-size="17">rm --recursive gs://…</tspan></text>
+  </g>
+  <text x="650" y="545" font-size="16" fill="#5a5a5a" text-anchor="middle">コマンドはすべて gcloud storage で始まる</text>
+</svg>

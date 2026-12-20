@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="640" viewBox="0 0 1300 640" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="640" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">外部IPを持たないVM：入口はIAP、出口はCloud NAT</text>
+
+  <!-- PC -->
+  <rect x="40" y="110" width="220" height="100" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="150" y="152" font-size="20" font-weight="700" text-anchor="middle">自分のPC</text>
+  <text x="150" y="182" font-size="14" font-family="Menlo" text-anchor="middle" fill="#5a5a5a">gcloud compute ssh</text>
+
+  <!-- IAP -->
+  <rect x="40" y="290" width="220" height="120" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="150" y="330" font-size="20" font-weight="700" text-anchor="middle">IAP</text>
+  <text x="150" y="358" font-size="15" text-anchor="middle">IAMで本人を確認して</text>
+  <text x="150" y="380" font-size="15" text-anchor="middle">VMの内部IPへ中継</text>
+  <line x1="150" y1="214" x2="150" y2="284" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="160" y="254" font-size="12" font-family="Menlo" fill="#b8661a">--tunnel-through-iap</text>
+
+  <!-- VPC -->
+  <rect x="330" y="90" width="520" height="450" rx="14" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="354" y="128" font-size="21" font-weight="700">VPCネットワーク</text>
+  <rect x="354" y="146" width="472" height="370" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="374" y="180" font-size="18" font-weight="700">サブネット</text>
+  <text x="474" y="180" font-size="15" fill="#5a5a5a">限定公開のGoogleアクセス：オン</text>
+
+  <!-- firewall -->
+  <rect x="374" y="300" width="150" height="100" rx="10" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="449" y="332" font-size="16" font-weight="700" text-anchor="middle">許可ルール</text>
+  <text x="449" y="356" font-size="13" font-family="Menlo" text-anchor="middle">35.235.240.0/20</text>
+  <text x="449" y="378" font-size="13" font-family="Menlo" text-anchor="middle">tcp:22</text>
+  <line x1="264" y1="350" x2="368" y2="350" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+
+  <!-- VM -->
+  <rect x="580" y="280" width="226" height="140" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="3"/>
+  <text x="693" y="320" font-size="20" font-weight="700" text-anchor="middle">VM</text>
+  <text x="693" y="350" font-size="15" text-anchor="middle">内部IPだけ</text>
+  <text x="693" y="374" font-size="15" text-anchor="middle" fill="#5a5a5a">外部IPなし</text>
+  <text x="693" y="398" font-size="15" text-anchor="middle" fill="#5a5a5a">外から直接は届かない</text>
+  <line x1="528" y1="350" x2="574" y2="350" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+
+  <!-- Cloud NAT -->
+  <rect x="930" y="110" width="330" height="120" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="950" y="148" font-size="20" font-weight="700">Cloud NAT</text>
+  <text x="950" y="178" font-size="15" fill="#5a5a5a">リージョンごとに作る。外向きだけ通す</text>
+  <text x="950" y="202" font-size="15" fill="#5a5a5a">外から始まる接続は通さない</text>
+  <path d="M760,276 L760,170 L924,170" fill="none" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="774" y="246" font-size="15" fill="#5a5a5a">apt update など</text>
+
+  <rect x="930" y="280" width="330" height="80" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1095" y="328" font-size="20" font-weight="700" text-anchor="middle">インターネット</text>
+  <line x1="1095" y1="234" x2="1095" y2="274" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- Google APIs -->
+  <rect x="930" y="420" width="330" height="120" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="950" y="458" font-size="20" font-weight="700">Google API</text>
+  <text x="950" y="488" font-size="15" fill="#5a5a5a">Cloud Storage など</text>
+  <text x="950" y="512" font-size="15" fill="#5a5a5a">NATなしで届く</text>
+  <path d="M693,424 L693,480 L924,480" fill="none" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="710" y="470" font-size="15" fill="#2f72d4">限定公開のGoogleアクセス</text>
+
+  <text x="40" y="584" font-size="17" fill="#5a5a5a">入口（SSH）：IAPの送信元範囲だけをファイアウォールで許可する。0.0.0.0/0 は開けない。</text>
+  <text x="40" y="612" font-size="17" fill="#5a5a5a">出口：インターネットへはCloud NAT、Google APIへは限定公開のGoogleアクセスを使う。</text>
+</svg>

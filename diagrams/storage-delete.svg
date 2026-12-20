@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="540" viewBox="0 0 1300 540" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="540" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">消してもすぐには消えない：論理削除（ソフトデリート）</text>
+
+  <!-- live -->
+  <rect x="40" y="96" width="290" height="190" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="68" y="140" font-size="23" font-weight="700">ライブ（通常の状態）</text>
+  <text x="68" y="182" font-size="18">読み書きできる</text>
+  <text x="68" y="214" font-size="18">ls に表示される</text>
+  <text x="68" y="246" font-size="18">保管料金がかかる</text>
+
+  <line x1="338" y1="160" x2="432" y2="160" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="385" y="146" font-size="17" text-anchor="middle">削除</text>
+  <text x="385" y="186" font-size="15" font-family="Menlo" text-anchor="middle" fill="#5a5a5a">rm</text>
+
+  <!-- soft deleted -->
+  <rect x="440" y="96" width="420" height="190" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="468" y="140" font-size="23" font-weight="700">論理削除中</text>
+  <text x="468" y="182" font-size="18">既定で <tspan font-weight="700">7日間</tspan> 保持（3〜90日・0で無効）</text>
+  <text x="468" y="214" font-size="18">ls には出ない（--soft-deleted で見える）</text>
+  <text x="468" y="246" font-size="18" fill="#b8661a" font-weight="700">保管料金はかかり続ける</text>
+
+  <line x1="868" y1="160" x2="962" y2="160" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="915" y="146" font-size="17" text-anchor="middle">保持期間</text>
+  <text x="915" y="186" font-size="17" text-anchor="middle">が過ぎる</text>
+
+  <!-- gone -->
+  <rect x="970" y="96" width="290" height="190" rx="12" fill="#f4f4f1" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="996" y="140" font-size="23" font-weight="700" fill="#5a5a5a">完全に削除</text>
+  <text x="996" y="182" font-size="18" fill="#5a5a5a">復元できない</text>
+  <text x="996" y="214" font-size="18" fill="#5a5a5a">料金もかからない</text>
+
+  <!-- restore -->
+  <path d="M630,292 C 590,370 280,370 190,294" fill="none" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="410" y="386" font-size="18" text-anchor="middle" fill="#2f72d4" font-weight="700">期間内なら復元できる</text>
+  <text x="410" y="412" font-size="16" text-anchor="middle" fill="#2f72d4" font-family="Menlo">gcloud storage restore</text>
+
+  <!-- note -->
+  <rect x="40" y="440" width="1220" height="80" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="472" font-size="18"><tspan font-weight="700">一時ファイル置き場なら</tspan>　バケット作成時に --soft-delete-duration=0 で無効にすると、消した分の料金がすぐ止まる</text>
+  <text x="66" y="502" font-size="18"><tspan font-weight="700">もっと長く守りたいなら</tspan>　バージョニングを有効にすると、上書き・削除した古い版が「非現行バージョン」として残る</text>
+</svg>

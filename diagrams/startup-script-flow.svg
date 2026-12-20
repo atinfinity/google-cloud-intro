@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">起動スクリプトがnginxを入れるまで</text>
+
+  <!-- 1 Cloud Shell -->
+  <rect x="40" y="100" width="260" height="230" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="136" font-size="15" fill="#5a5a5a">1. 手元（Cloud Shell）</text>
+  <text x="62" y="172" font-size="22" font-weight="700">setup.sh を書く</text>
+  <text x="62" y="212" font-size="16">VM作成のコマンドで</text>
+  <text x="62" y="236" font-size="16">ファイルごと渡す</text>
+  <text x="62" y="282" font-size="13" font-family="Menlo" fill="#5a5a5a">--metadata-from-file=</text>
+  <text x="62" y="302" font-size="13" font-family="Menlo" fill="#5a5a5a">startup-script=setup.sh</text>
+
+  <!-- 2 metadata -->
+  <rect x="360" y="100" width="260" height="230" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="382" y="136" font-size="15" fill="#5a5a5a">2. VMのメタデータ</text>
+  <text x="382" y="172" font-size="22" font-weight="700">スクリプトを保存</text>
+  <text x="382" y="212" font-size="16">キー</text>
+  <text x="382" y="236" font-size="15" font-family="Menlo">startup-script</text>
+  <text x="382" y="270" font-size="16">値：setup.sh の中身</text>
+  <text x="382" y="302" font-size="15" fill="#5a5a5a">あとから差し替えられる</text>
+
+  <!-- 3 VM -->
+  <rect x="680" y="100" width="260" height="230" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="702" y="136" font-size="15" fill="#5a5a5a">3. VMの起動</text>
+  <text x="702" y="172" font-size="22" font-weight="700">rootで自動実行</text>
+  <text x="702" y="212" font-size="16">メタデータサーバーから</text>
+  <text x="702" y="236" font-size="16">スクリプトを取り出す</text>
+  <text x="702" y="270" font-size="16" fill="#b8661a" font-weight="700">起動のたびに毎回実行</text>
+  <text x="702" y="302" font-size="12" font-family="Menlo" fill="#5a5a5a">google-startup-scripts</text>
+
+  <!-- 4 nginx -->
+  <rect x="1000" y="100" width="260" height="230" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1022" y="136" font-size="15" fill="#5a5a5a">4. 結果</text>
+  <text x="1022" y="172" font-size="22" font-weight="700">ページを公開</text>
+  <text x="1022" y="212" font-size="16">nginxをインストール</text>
+  <text x="1022" y="236" font-size="16">index.htmlを書き込む</text>
+  <text x="1022" y="270" font-size="16">ポート80で応答</text>
+  <text x="1022" y="302" font-size="15" fill="#5a5a5a">SSHでの手作業は不要</text>
+
+  <!-- arrows -->
+  <line x1="304" y1="215" x2="354" y2="215" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="624" y1="215" x2="674" y2="215" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="944" y1="215" x2="994" y2="215" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- logs -->
+  <line x1="810" y1="334" x2="810" y2="384" stroke="#9a9a90" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <rect x="440" y="390" width="740" height="90" rx="12" fill="#f4f4f1" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="464" y="424" font-size="19" font-weight="700">実行ログの見方</text>
+  <text x="464" y="458" font-size="16">外から：シリアルポート1の出力　／　VMの中から：</text>
+  <text x="852" y="458" font-size="14" font-family="Menlo">journalctl -u google-startup-scripts</text>
+
+  <!-- note -->
+  <rect x="40" y="496" width="1220" height="50" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="528" font-size="18"><tspan font-weight="700">何度実行しても同じ結果になるように書く</tspan>　再起動のたびに同じスクリプトがもう一度動くため</text>
+</svg>

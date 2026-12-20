@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="530" viewBox="0 0 1300 530" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="530" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">構成（configuration）：設定のセットを切り替える</text>
+
+  <rect x="40" y="96" width="380" height="290" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="64" y="136" font-size="22" font-weight="700">構成「default」</text>
+  <text x="396" y="136" font-size="16" text-anchor="end" fill="#2f72d4" font-weight="700">有効（active）</text>
+  <rect x="60" y="148" width="340" height="48" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="76" y="180" font-size="15" font-family="Menlo" fill="#5a5a5a">account</text>
+  <text x="220" y="180" font-size="15" font-family="Menlo" font-weight="700">you@gmail.com</text>
+  <rect x="60" y="204" width="340" height="48" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="76" y="236" font-size="15" font-family="Menlo" fill="#5a5a5a">project</text>
+  <text x="220" y="236" font-size="15" font-family="Menlo" font-weight="700">practice-123</text>
+  <rect x="60" y="260" width="340" height="48" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="76" y="292" font-size="15" font-family="Menlo" fill="#5a5a5a">compute/region</text>
+  <text x="220" y="292" font-size="15" font-family="Menlo" font-weight="700">us-central1</text>
+  <rect x="60" y="316" width="340" height="48" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="76" y="348" font-size="15" font-family="Menlo" fill="#5a5a5a">compute/zone</text>
+  <text x="220" y="348" font-size="15" font-family="Menlo" font-weight="700">us-central1-a</text>
+  <rect x="460" y="96" width="380" height="290" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="484" y="136" font-size="22" font-weight="700">構成「work」</text>
+  <text x="816" y="136" font-size="16" text-anchor="end" fill="#5a5a5a" font-weight="700">待機中</text>
+  <rect x="480" y="148" width="340" height="48" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="496" y="180" font-size="15" font-family="Menlo" fill="#5a5a5a">account</text>
+  <text x="640" y="180" font-size="15" font-family="Menlo" font-weight="700">you@example.com</text>
+  <rect x="480" y="204" width="340" height="48" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="496" y="236" font-size="15" font-family="Menlo" fill="#5a5a5a">project</text>
+  <text x="640" y="236" font-size="15" font-family="Menlo" font-weight="700">work-prod-456</text>
+  <rect x="480" y="260" width="340" height="48" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="496" y="292" font-size="15" font-family="Menlo" fill="#5a5a5a">compute/region</text>
+  <text x="640" y="292" font-size="15" font-family="Menlo" font-weight="700">asia-northeast1</text>
+  <rect x="480" y="316" width="340" height="48" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="496" y="348" font-size="15" font-family="Menlo" fill="#5a5a5a">compute/zone</text>
+  <text x="640" y="348" font-size="15" font-family="Menlo" font-weight="700">asia-northeast1-b</text>
+  <path d="M230,392 C230,440 650,440 650,394" fill="none" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="440" y="470" font-size="16" text-anchor="middle" font-family="Menlo" fill="#b8661a">gcloud config configurations activate work</text>
+  <text x="440" y="496" font-size="15" text-anchor="middle" fill="#5a5a5a">で、有効な構成を切り替える（同時に有効なのは1つだけ）</text>
+  <rect x="920" y="150" width="340" height="120" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1090" y="192" font-size="20" font-weight="700" text-anchor="middle">gcloudコマンド</text>
+  <text x="1090" y="222" font-size="14" font-family="Menlo" text-anchor="middle">gcloud compute instances list</text>
+  <text x="1090" y="250" font-size="15" text-anchor="middle" fill="#5a5a5a">有効な構成の値を使う</text>
+  <path d="M420,110 C600,60 860,60 1030,146" fill="none" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <rect x="920" y="306" width="340" height="110" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="1090" y="344" font-size="18" font-weight="700" text-anchor="middle">フラグがいちばん優先</text>
+  <text x="1090" y="372" font-size="14" font-family="Menlo" text-anchor="middle">--project=other-789</text>
+  <text x="1090" y="398" font-size="15" text-anchor="middle">そのコマンドだけ構成の値を上書き</text>
+  <line x1="1090" y1="302" x2="1090" y2="276" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="610" viewBox="0 0 1300 610" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#b9b9b0"/>
+    </marker>
+    <g id="file">
+      <path d="M0,0 h26 l12,12 v38 h-38 z" fill="#ffffff" stroke="#9a9a90" stroke-width="2"/>
+      <path d="M26,0 v12 h12" fill="none" stroke="#9a9a90" stroke-width="2"/>
+    </g>
+  </defs>
+  <rect width="1300" height="610" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">バケットの中に、オブジェクト（ファイル）を入れる</text>
+
+  <!-- PC -->
+  <rect x="24" y="200" width="230" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="139" y="248" font-size="22" font-weight="700" text-anchor="middle">あなたのPC・アプリ</text>
+  <text x="139" y="288" font-size="19" text-anchor="middle">gcloud storage</text>
+  <text x="139" y="318" font-size="19" text-anchor="middle">コンソール</text>
+  <text x="139" y="348" font-size="19" text-anchor="middle">プログラム（API）</text>
+
+  <line x1="260" y1="262" x2="364" y2="262" stroke="#b9b9b0" stroke-width="2" marker-end="url(#a)"/>
+  <text x="312" y="250" font-size="17" text-anchor="middle">アップロード</text>
+  <line x1="260" y1="318" x2="364" y2="318" stroke="#b9b9b0" stroke-width="2" marker-start="url(#a)"/>
+  <text x="312" y="306" font-size="17" text-anchor="middle">ダウンロード</text>
+
+  <!-- project -->
+  <rect x="372" y="90" width="904" height="350" rx="12" fill="none" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="398" y="130" font-size="22" font-weight="700">プロジェクト（練習用）</text>
+
+  <!-- bucket -->
+  <rect x="398" y="150" width="852" height="264" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="426" y="192" font-size="23" font-weight="700">バケット：my-bucket-2026</text>
+  <text x="426" y="226" font-size="18" fill="#5a5a5a">場所 us-central1 ・ 既定のストレージクラス Standard ・ 権限はバケット単位で設定</text>
+
+  <!-- objects -->
+  <g>
+    <rect x="426" y="250" width="256" height="138" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+    <use href="#file" x="448" y="272"/>
+    <text x="502" y="294" font-size="20" font-weight="700">index.html</text>
+    <text x="502" y="322" font-size="16" fill="#5a5a5a">text/html ・ 2 KB</text>
+    <text x="448" y="366" font-size="16" fill="#5a5a5a">データ＋メタデータ</text>
+  </g>
+  <g>
+    <rect x="696" y="250" width="256" height="138" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+    <use href="#file" x="718" y="272"/>
+    <text x="772" y="294" font-size="20" font-weight="700">images/cat.png</text>
+    <text x="772" y="322" font-size="16" fill="#5a5a5a">image/png ・ 350 KB</text>
+    <text x="718" y="366" font-size="16" fill="#5a5a5a">データ＋メタデータ</text>
+  </g>
+  <g>
+    <rect x="966" y="250" width="256" height="138" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+    <use href="#file" x="988" y="272"/>
+    <text x="1042" y="294" font-size="20" font-weight="700">logs/12-01.log</text>
+    <text x="1042" y="322" font-size="16" fill="#5a5a5a">text/plain ・ 80 MB</text>
+    <text x="988" y="366" font-size="16" fill="#5a5a5a">データ＋メタデータ</text>
+  </g>
+
+  <!-- URI -->
+  <text x="24" y="500" font-size="20" font-weight="700">場所の書き方</text>
+  <text x="250" y="500" font-size="27" font-family="Menlo"><tspan fill="#5a5a5a">gs://</tspan><tspan fill="#2f72d4" font-weight="700">my-bucket-2026</tspan><tspan fill="#5a5a5a">/</tspan><tspan font-weight="700">images/cat.png</tspan></text>
+  <!-- Menlo 27px ≈ 16.26px/char: gs:// 5ch, bucket 14ch, / 1ch, object 14ch -->
+  <path d="M332,514 v10 h226 v-10" fill="none" stroke="#2f72d4" stroke-width="2"/>
+  <text x="445" y="556" font-size="18" text-anchor="middle" fill="#2f72d4">バケット名（世界で一意）</text>
+  <path d="M575,514 v10 h226 v-10" fill="none" stroke="#5a5a5a" stroke-width="2"/>
+  <text x="688" y="556" font-size="18" text-anchor="middle">オブジェクト名</text>
+  <text x="840" y="490" font-size="18" fill="#5a5a5a">「/」はフォルダではなく、名前の一部。</text>
+  <text x="840" y="520" font-size="18" fill="#5a5a5a">コンソールやlsがフォルダ風に見せているだけ</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">gcloud run deploy --source . の裏側</text>
+
+  <!-- source -->
+  <rect x="40" y="110" width="250" height="220" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="150" font-size="20" font-weight="700">Cloud Shell</text>
+  <text x="62" y="176" font-size="15" fill="#5a5a5a">手元のフォルダ</text>
+  <text x="62" y="214" font-size="16" font-family="Menlo">Dockerfile</text>
+  <text x="62" y="244" font-size="16" font-family="Menlo">nginx.conf</text>
+  <text x="62" y="274" font-size="16" font-family="Menlo">index.html</text>
+
+  <!-- step 1 -->
+  <line x1="294" y1="220" x2="356" y2="220" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="325" y="206" font-size="15" text-anchor="middle" fill="#5a5a5a">①</text>
+  <rect x="362" y="110" width="270" height="220" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="384" y="150" font-size="20" font-weight="700">Cloud Storage</text>
+  <text x="384" y="180" font-size="15" fill="#5a5a5a">ソースをまとめて</text>
+  <text x="384" y="202" font-size="15" fill="#5a5a5a">アップロード</text>
+  <text x="384" y="246" font-size="14" font-family="Menlo" fill="#b8661a">run-sources-…</text>
+  <text x="384" y="270" font-size="14" fill="#b8661a">などのバケット</text>
+
+  <!-- step 2 -->
+  <line x1="636" y1="220" x2="698" y2="220" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="667" y="206" font-size="15" text-anchor="middle" fill="#5a5a5a">②</text>
+  <rect x="704" y="110" width="250" height="220" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="726" y="150" font-size="20" font-weight="700">Cloud Build</text>
+  <text x="726" y="180" font-size="15" fill="#5a5a5a">Dockerfileどおりに</text>
+  <text x="726" y="202" font-size="15" fill="#5a5a5a">コンテナイメージを作る</text>
+
+  <!-- step 3 -->
+  <line x1="958" y1="220" x2="1020" y2="220" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="989" y="206" font-size="15" text-anchor="middle" fill="#5a5a5a">③</text>
+  <rect x="1026" y="110" width="234" height="220" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1046" y="150" font-size="20" font-weight="700">Artifact Registry</text>
+  <text x="1046" y="180" font-size="15" fill="#5a5a5a">イメージを保管</text>
+  <text x="1046" y="246" font-size="13" font-family="Menlo" fill="#b8661a">cloud-run-</text>
+  <text x="1046" y="266" font-size="13" font-family="Menlo" fill="#b8661a">source-deploy</text>
+
+  <!-- step 4 -->
+  <line x1="1143" y1="334" x2="1143" y2="396" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1160" y="372" font-size="15" fill="#5a5a5a">④</text>
+  <rect x="660" y="402" width="600" height="120" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="684" y="442" font-size="21" font-weight="700">Cloud Run サービス</text>
+  <text x="900" y="442" font-size="16" font-family="Menlo" fill="#5a5a5a">hello</text>
+  <text x="684" y="474" font-size="16">イメージから新しいリビジョンを作り、URLを発行</text>
+  <text x="684" y="502" font-size="15" font-family="Menlo" fill="#5a5a5a">https://hello-….us-central1.run.app</text>
+
+  <!-- browser -->
+  <rect x="40" y="402" width="250" height="120" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="446" font-size="20" font-weight="700">ブラウザ</text>
+  <text x="62" y="478" font-size="15" fill="#5a5a5a">Hello from</text>
+  <text x="62" y="500" font-size="15" fill="#5a5a5a">Google Cloud!</text>
+  <line x1="294" y1="462" x2="654" y2="462" stroke="#d98b2b" stroke-width="3" marker-start="url(#o)"/>
+  <text x="474" y="450" font-size="16" fill="#b8661a" font-weight="700" text-anchor="middle">HTTPS（証明書の設定は不要）</text>
+</svg>

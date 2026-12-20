@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="440" viewBox="0 0 1300 440" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="440" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">gcloudコマンドの形</text>
+
+  <text x="81.0" y="140" font-size="30" font-family="Menlo" xml:space="preserve"><tspan fill="#1f1f1f" font-weight="700">gcloud</tspan> <tspan fill="#2f72d4" font-weight="700">compute</tspan> <tspan fill="#2f72d4" font-weight="700">instances</tspan> <tspan fill="#d98b2b" font-weight="700">create</tspan> <tspan fill="#1f1f1f" font-weight="700">web-server</tspan> <tspan fill="#5a5a5a" font-weight="700">--zone=us-central1-a</tspan></text>
+  <path d="M83.0,158 L83.0,170 L187.4,170 L187.4,158" fill="none" stroke="#9a9a90" stroke-width="2.5"/>
+  <line x1="135.2" y1="170" x2="130.0" y2="214" stroke="#9a9a90" stroke-width="2"/>
+  <rect x="32.0" y="216" width="196" height="100" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="130.0" y="256" font-size="20" font-weight="700" text-anchor="middle">本体</text>
+  <text x="130.0" y="288" font-size="15" text-anchor="middle" fill="#5a5a5a">gcloud</text>
+  <path d="M209.5,158 L209.5,170 L331.9,170 L331.9,158" fill="none" stroke="#2f72d4" stroke-width="2.5"/>
+  <line x1="270.7" y1="170" x2="338.0" y2="214" stroke="#2f72d4" stroke-width="2"/>
+  <rect x="240.0" y="216" width="196" height="100" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+  <text x="338.0" y="256" font-size="20" font-weight="700" text-anchor="middle">グループ</text>
+  <text x="338.0" y="288" font-size="15" text-anchor="middle" fill="#5a5a5a">サービス単位</text>
+  <path d="M354.0,158 L354.0,170 L512.5,170 L512.5,158" fill="none" stroke="#2f72d4" stroke-width="2.5"/>
+  <line x1="433.2" y1="170" x2="546.0" y2="214" stroke="#2f72d4" stroke-width="2"/>
+  <rect x="448.0" y="216" width="196" height="100" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+  <text x="546.0" y="256" font-size="20" font-weight="700" text-anchor="middle">サブグループ</text>
+  <text x="546.0" y="288" font-size="15" text-anchor="middle" fill="#5a5a5a">リソースの種類</text>
+  <path d="M534.6,158 L534.6,170 L639.0,170 L639.0,158" fill="none" stroke="#d98b2b" stroke-width="2.5"/>
+  <line x1="586.8" y1="170" x2="754.0" y2="214" stroke="#d98b2b" stroke-width="2"/>
+  <rect x="656.0" y="216" width="196" height="100" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="754.0" y="256" font-size="20" font-weight="700" text-anchor="middle">コマンド</text>
+  <text x="754.0" y="288" font-size="15" text-anchor="middle" fill="#5a5a5a">する操作</text>
+  <path d="M661.0,158 L661.0,170 L837.7,170 L837.7,158" fill="none" stroke="#9a9a90" stroke-width="2.5"/>
+  <line x1="749.3" y1="170" x2="962.0" y2="214" stroke="#9a9a90" stroke-width="2"/>
+  <rect x="864.0" y="216" width="196" height="100" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="962.0" y="256" font-size="20" font-weight="700" text-anchor="middle">位置引数</text>
+  <text x="962.0" y="288" font-size="15" text-anchor="middle" fill="#5a5a5a">操作の対象</text>
+  <path d="M859.7,158 L859.7,170 L1217.0,170 L1217.0,158" fill="none" stroke="#9a9a90" stroke-width="2.5"/>
+  <line x1="1038.4" y1="170" x2="1170.0" y2="214" stroke="#9a9a90" stroke-width="2"/>
+  <rect x="1072.0" y="216" width="196" height="100" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1170.0" y="256" font-size="20" font-weight="700" text-anchor="middle">フラグ</text>
+  <text x="1170.0" y="288" font-size="15" text-anchor="middle" fill="#5a5a5a">--で始まる指定</text>
+  <rect x="60" y="346" width="1180" height="70" rx="12" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="84" y="378" font-size="17" fill="#5a5a5a">ベータ版などの機能は、gcloudの直後にリリースレベルを入れて呼びます。</text>
+  <text x="84" y="402" font-size="16" font-family="Menlo" xml:space="preserve"><tspan fill="#1f1f1f">gcloud </tspan><tspan fill="#b8661a" font-weight="700">beta</tspan><tspan fill="#1f1f1f"> compute instances create ...</tspan><tspan font-family="Hiragino Sans" fill="#5a5a5a">　（alpha・beta・preview があります）</tspan></text>
+</svg>

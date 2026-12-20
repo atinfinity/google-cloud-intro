@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="670" viewBox="0 0 1300 670" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="670" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">ファイアウォールで許可した通信だけがVMに届く</text>
+
+  <!-- project / vpc -->
+  <rect x="330" y="88" width="954" height="514" rx="14" fill="#ffffff" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="360" y="128" font-size="20" font-weight="700">プロジェクト（練習用）</text>
+  <rect x="360" y="150" width="896" height="424" rx="12" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="390" y="192" font-size="20" font-weight="700">VPCネットワーク：default</text>
+
+  <!-- PC -->
+  <rect x="24" y="290" width="212" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="130" y="334" font-size="20" font-weight="700" text-anchor="middle">あなたのPC</text>
+  <text x="130" y="372" font-size="17" text-anchor="middle">ブラウザ</text>
+  <text x="130" y="402" font-size="17" text-anchor="middle">ターミナル</text>
+
+  <!-- firewall -->
+  <rect x="390" y="220" width="390" height="330" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="410" y="258" font-size="20" font-weight="700">ファイアウォールルール</text>
+  <rect x="410" y="276" width="350" height="116" rx="10" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="428" y="308" font-size="17" font-family="Menlo" font-weight="700">default-allow-http</text>
+  <text x="428" y="338" font-size="16">tcp:80 を許可</text>
+  <text x="428" y="372" font-size="16">ターゲットタグ：<tspan font-family="Menlo" fill="#b8661a" font-weight="700">http-server</tspan></text>
+  <rect x="410" y="404" width="350" height="84" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="428" y="436" font-size="17" font-family="Menlo">default-allow-ssh</text>
+  <text x="428" y="466" font-size="16" fill="#5a5a5a">tcp:22 を許可（最初からある）</text>
+  <text x="410" y="518" font-size="15" fill="#5a5a5a">その他の受信は拒否</text>
+  <text x="410" y="540" font-size="14" fill="#5a5a5a">※CLIで作った場合のルール名は <tspan font-family="Menlo">allow-http</tspan></text>
+
+  <!-- VM -->
+  <rect x="840" y="220" width="390" height="330" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="862" y="260" font-size="20" font-weight="700">VM：web-server</text>
+  <text x="862" y="302" font-size="17">e2-micro / us-central1-a</text>
+  <text x="862" y="334" font-size="17">Debian 12 ＋ nginx</text>
+  <text x="862" y="366" font-size="17">標準永続ディスク 10GB</text>
+  <text x="862" y="398" font-size="17">外部IP（エフェメラル）</text>
+  <rect x="858" y="430" width="354" height="56" rx="10" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="876" y="465" font-size="17">ネットワークタグ：<tspan font-family="Menlo" fill="#b8661a" font-weight="700">http-server</tspan></text>
+
+  <!-- traffic -->
+  <line x1="236" y1="334" x2="406" y2="334" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="248" y="322" font-size="16" fill="#5a5a5a">HTTP :80</text>
+  <line x1="236" y1="446" x2="406" y2="446" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="248" y="434" font-size="16" fill="#5a5a5a">SSH :22</text>
+  <line x1="780" y1="290" x2="836" y2="290" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- tag match -->
+  <path d="M760,372 L806,372 L806,458 L854,458" fill="none" stroke="#d98b2b" stroke-width="2.5" stroke-dasharray="7 5" marker-start="url(#o)" marker-end="url(#o)"/>
+
+  <line x1="330" y1="636" x2="380" y2="636" stroke="#d98b2b" stroke-width="2.5" stroke-dasharray="7 5"/>
+  <text x="392" y="642" font-size="16" fill="#5a5a5a">ルールのターゲットタグとVMのネットワークタグが一致すると、そのVMにルールが適用される</text>
+</svg>
