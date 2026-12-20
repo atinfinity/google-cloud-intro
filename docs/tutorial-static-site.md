@@ -7,7 +7,7 @@
   <figcaption>今回の構成</figcaption>
 </figure>
 
-**静的サイト**とは、HTML・CSS・JavaScript・画像だけでできたサイトです。PHPのようにサーバー側でプログラムを動かすページは置けません。
+**静的サイト**とは、HTML・CSS・JavaScript・画像だけでできたサイトです。PHPのようにサーバー側でプログラムを動かすページは、置いても動きません。
 
 !!! danger "公開バケットには、見られて困るものを置かない"
 
@@ -52,6 +52,7 @@ gcloud storage buckets create $BUCKET \
 | オプション | 意味 |
 | --- | --- |
 | `--location=us-central1` | 場所。省略するとマルチリージョンの `us` になり、無料枠の対象外 |
+| `--default-storage-class=STANDARD` | ストレージクラス。常時無料枠の対象 |
 | `--uniform-bucket-level-access` | 権限をバケット単位のIAMだけで管理する |
 | `--no-public-access-prevention` | 公開アクセスの防止を**強制しない**。これで `allUsers` に公開できるようになる |
 
@@ -63,7 +64,7 @@ gcloud storage buckets describe $BUCKET
 
 !!! note "会社のアカウントでは公開できないことがある"
 
-    組織のポリシー（`storage.publicAccessPrevention`）で公開が禁止されていると、`inherited` でも公開できません。会社の組織に属するプロジェクトで試すときは、管理者に確認してください。個人のGoogleアカウントで作ったプロジェクトなら、この制限はありません。
+    組織のポリシー（公開アクセスの防止の強制 `storage.publicAccessPrevention`、ドメイン制限付き共有 `iam.allowedPolicyMemberDomains`）で公開が禁止されていると、`inherited` でも公開できません。会社の組織に属するプロジェクトで試すときは、管理者に確認してください。個人のGoogleアカウントで作ったプロジェクトなら、この制限はありません。
 
 ## ステップ2：サイトのファイルを作る
 
@@ -231,7 +232,7 @@ gcloud storage cp mysite/index.html $BUCKET/ \
 | 下り通信 | ブラウザに送ったデータ量 | 北米から100GB（中国・豪州向けを除く） |
 | ロードバランサ | 使わない | 対象外。③の構成では大きな費用になりやすい |
 
-練習の範囲なら、ほぼ無料で収まります。ただし公開URLは誰でも何度でも読めるため、大きなファイルを置いて多くの人にダウンロードされると、下り通信の料金が増えます。[予算アラート](tutorial.md)は必ず設定しておきます。料金の考え方は[料金と無料枠](pricing.md)と[Cloud Storage](cloud-storage.md)を参照してください。
+練習の範囲なら、ほぼ無料で収まります。ただし公開URLは誰でも何度でも読めるため、大きなファイルを置いて多くの人にダウンロードされると、下り通信の料金が増えます。[予算アラート](pricing.md#budget-alert)は必ず設定しておきます。料金の考え方は[料金と無料枠](pricing.md)と[Cloud Storage](cloud-storage.md)を参照してください。
 
 ## ステップ8：片付ける
 
@@ -243,7 +244,8 @@ gcloud storage buckets remove-iam-policy-binding $BUCKET \
   --member=allUsers \
   --role=roles/storage.objectViewer
 
-# ログインなしで読めなくなったことを確認する（エラーのXMLが返ればOK）
+# ログインなしで読めなくなったことを確認する
+# （キャッシュのため、1分ほど待ってから試す。エラーのXMLが返ればOK）
 curl -s "https://storage.googleapis.com/${BUCKET#gs://}/index.html"
 
 # 2. 中のオブジェクトごと、バケットを削除
@@ -256,13 +258,13 @@ gcloud storage ls
 rm -rf mysite
 ```
 
-キャッシュの関係で、公開をやめた直後も、しばらくは古い内容が見えることがあります。`rm --recursive` は取り消せないので、`echo $BUCKET` で対象を確かめてから実行してください。
+キャッシュの関係で、公開をやめた直後も、しばらくは古い内容が見えることがあります。削除したオブジェクトは論理削除で7日間残り、その間も保管料金がかかります。数KBなので気にしなくて構いませんが、すぐ消したい場合は[Cloud Storageのチュートリアル](tutorial-storage.md)のステップ6を参照してください。`rm --recursive` は取り消せないので、`echo $BUCKET` で対象を確かめてから実行してください。
 
 ## よくあるつまずき
 
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
-| `allUsers` の追加が失敗する | 公開アクセスの防止が有効、または組織のポリシーで禁止されている | `buckets describe` で `inherited` か確認する。組織のポリシーは管理者に相談する |
+| `allUsers` の追加が失敗する | 公開アクセスの防止が有効、または組織のポリシー（公開アクセスの防止の強制、ドメイン制限付き共有）で禁止されている | `buckets describe` で `inherited` か確認する。組織のポリシーは管理者に相談する |
 | ブラウザでログインを求められる | `storage.cloud.google.com` のURLを開いている | `https://storage.googleapis.com/バケット名/…` を使う |
 | バケット名だけのURLで、ファイル一覧のXMLが出る | `storage.googleapis.com` ではメインページの設定が使われない | `/index.html` まで書く。一覧を隠すなら `legacyObjectReader` に替える |
 | 404ページが出ず、XMLのエラーになる | 同上。エラーページは独自ドメイン経由でだけ使われる | 仕様どおり。独自ドメインとロードバランサの構成で使う |
