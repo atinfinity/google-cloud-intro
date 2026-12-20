@@ -65,6 +65,8 @@ terraform version
 
 Cloud Shellでは、ログインしたときの認証情報がTerraformからもそのまま使われます。`gcloud auth application-default login` を実行する必要はありません。
 
+手元のPCで試す場合は、[Terraformを入れる](gcloud-basics.md#install-terraform)の手順でTerraformを入れ、`gcloud auth application-default login` を実行しておきます。
+
 ## ステップ2：作業用のフォルダとファイルを用意する
 
 Terraformは、1つのフォルダの中にある `.tf` ファイルをまとめて読み込みます。チュートリアル用のフォルダを作り、その中で作業します。
@@ -373,7 +375,7 @@ cd ~ && rm -rf ~/tf-web
 | `Error 403` で `Required 'compute.instances.create' permission` などと出る | 自分のアカウントに必要なロールがない、または別のプロジェクトを指している | `echo $TF_VAR_project_id` でプロジェクトを確認する。権限は[IAMとサービスアカウント](iam.md)を参照 |
 | `Error 409` や `already exists` | 同じ名前のVMやルールが、手作業などですでにある | 今回の名前（web-tf、allow-http-tf）が使われていないか確かめる。使われていれば `name` を変える |
 | `Quota ... exceeded` や `ZONE_RESOURCE_POOL_EXHAUSTED` | 割り当て（クォータ）の上限、またはそのゾーンの空き不足 | 使っていないVMを消す。空き不足なら `zone` を us-central1-b などに変えて `apply` し直す |
-| `could not find default credentials` | 手元のPCで実行していて、認証情報がない | Cloud Shellで実行する。手元なら `gcloud auth application-default login` を実行する |
+| `could not find default credentials` | 手元のPCで実行していて、認証情報がない | Cloud Shellで実行する。手元なら `gcloud auth application-default login` を実行する（[gcloud CLIの基本](gcloud-basics.md#auth)） |
 | `Error acquiring the state lock` | 別のターミナルで `terraform` が動いている | 先の処理が終わるのを待つ |
 | curlがつながらない（作成直後） | 起動スクリプトがまだ実行中 | 1〜2分待ってから再度試す。ログの見方は[起動スクリプトのチュートリアル](tutorial-startup-script.md)のステップ5 |
 | curlがつながらない（待っても） | `tags` と `target_tags` がずれている、または https:// で開いている | 両方が `web-tf` か確かめる。http:// で開く |
