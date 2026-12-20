@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を153個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を166個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -56,6 +56,19 @@
 | Cloud Run | 同時実行数 | Concurrency | 1つのインスタンスが同時に処理するリクエストの上限。gcloudの既定は1 vCPUあたり80 |
 | Cloud Run | リクエストベースの課金 | Request-based billing | Cloud Runの既定の課金方式。インスタンスが起動中・リクエスト処理中・停止処理中の時間だけCPUとメモリに課金し、リクエスト数の料金が加わる |
 | Cloud Run | ソースからのデプロイ | Deploy from source | `gcloud run deploy --source` で、Cloud Buildによるビルドからデプロイまでを一度に行う方法 |
+| GKE | Kubernetes | Kubernetes | 多数のコンテナを複数のマシンに配置し、数を保ち、増減させるオープンソースの仕組み |
+| GKE | GKE | Google Kubernetes Engine | GoogleがKubernetesのコントロールプレーンなどを管理するサービス |
+| GKE | クラスタ | Cluster | Kubernetesの環境1つ分。コントロールプレーンとノードのまとまり |
+| GKE | コントロールプレーン | Control plane | クラスタの頭脳。命令を受け、Podの配置などを決める。GKEではGoogleが管理する |
+| GKE | ノード | Node | Podを実際に動かすマシン。GKEではCompute EngineのVM |
+| GKE | Pod | Pod | Kubernetesで動かすいちばん小さな単位。1個以上のコンテナの組 |
+| GKE | Deployment | Deployment | 指定した数のPodを保ち、イメージの更新時にPodを順に入れ替えるKubernetesのリソース |
+| GKE | Service（Kubernetes） | Service | Podへの固定の入口。`type: LoadBalancer` にすると外部IPが付き、ロードバランサが作られる |
+| GKE | Autopilot | Autopilot | GKEのモードの1つ。ノードの管理をGoogleが行い、Podが要求したリソースの量に課金する |
+| GKE | Standard（GKE） | Standard mode | GKEのモードの1つ。ノードプールを自分で作り、ノードのVMの時間に課金される |
+| GKE | kubectl | kubectl | Kubernetesを操作するコマンド。Cloud Shellには最初から入っている |
+| GKE | クラスタ管理手数料 | Cluster management fee | GKEのクラスタ1つあたり1時間0.10ドルの料金。毎月74.40ドル分のクレジットで1つ分が相殺される |
+| GKE | 転送ルール | Forwarding rule | ロードバランサの入口（IPアドレスとポート）を表すリソース。動いている時間に課金される |
 | Cloud Storage | バケット | Bucket | オブジェクトを入れる入れ物。名前は世界で一意で、場所は作成後に変えられない |
 | Cloud Storage | オブジェクト | Object | バケットに入れるファイル本体とメタデータ |
 | Cloud Storage | gs:// URI | gs:// URI | `gs://バケット名/オブジェクト名` という場所の書き方。gcloud storageで使う |

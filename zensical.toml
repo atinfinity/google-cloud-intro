@@ -24,6 +24,7 @@ nav = [
   { "サービス解説" = [
     { "Compute Engine" = "compute-engine.md" },
     { "Cloud Run" = "cloud-run.md" },
+    { "GKE（Kubernetes）" = "gke.md" },
     { "Cloud Storage" = "cloud-storage.md" },
     { "Cloud SQL" = "cloud-sql.md" },
     { "BigQuery" = "bigquery.md" },

@@ -7,7 +7,7 @@
 | Linuxサーバーを立てたい | **[Compute Engine](compute-engine.md)** | 仮想マシン（VM）。OSから自由に使える |
 | コンテナを動かしたい | **[Cloud Run](cloud-run.md)** | コンテナを置くだけでHTTPSのURLがもらえる |
 | イベントで小さな処理を動かしたい | **Cloud Run functions** | 関数単位のサーバーレス（旧Cloud Functions） |
-| 多数のコンテナをまとめて運用したい | **GKE** | マネージドKubernetes |
+| 多数のコンテナをまとめて運用したい | **[GKE](gke.md)** | マネージドKubernetes。Autopilotならノードの管理も任せられる |
 | ファイルや画像を置きたい | **[Cloud Storage](cloud-storage.md)** | 容量無制限のオブジェクトストレージ |
 | MySQL / PostgreSQLを使いたい | **[Cloud SQL](cloud-sql.md)** | バックアップやパッチを任せられるRDB |
 | スマホアプリのデータを保存したい | **Firestore** | ドキュメント型NoSQL。Firebaseと連携 |

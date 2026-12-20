@@ -41,6 +41,17 @@
 - [Cloud Run の URL（run.app）](https://docs.cloud.google.com/run/docs/triggering/https-request)
 - [gcloud run deploy リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy)
 
+## GKE（Kubernetes）
+
+- [GKE の料金（クラスタ管理手数料、無料枠、Autopilot の課金）](https://cloud.google.com/kubernetes-engine/pricing)
+- [GKE の概要](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/kubernetes-engine-overview)
+- [Autopilot のリソース要求の既定値と最小値](https://docs.cloud.google.com/kubernetes-engine/docs/concepts/autopilot-resource-requests)
+- [クイックスタート：GKE クラスタにアプリをデプロイする](https://docs.cloud.google.com/kubernetes-engine/docs/deploy-app-cluster)
+- [kubectl のインストールとクラスタへのアクセス（gke-gcloud-auth-plugin）](https://docs.cloud.google.com/kubernetes-engine/docs/how-to/cluster-access-for-kubectl)
+- [gcloud container clusters create-auto リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/container/clusters/create-auto)
+- [クラスタの削除（ロードバランサのリソースは削除されない場合がある）](https://docs.cloud.google.com/kubernetes-engine/docs/reference/rest/v1/projects.zones.clusters/delete)
+- [ネットワークの料金（転送ルール）](https://cloud.google.com/vpc/network-pricing)
+
 ## Cloud Storage
 
 - [Cloud Storage のストレージクラス](https://docs.cloud.google.com/storage/docs/storage-classes)
