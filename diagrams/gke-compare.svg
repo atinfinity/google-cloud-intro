@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="720" viewBox="0 0 1300 720" font-family="Hiragino Sans" fill="#1f1f1f">
+  <rect width="1300" height="720" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">どこまで自分で管理するか</text>
+
+  <!-- legend -->
+  <rect x="760" y="28" width="26" height="22" rx="4" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="796" y="46" font-size="16">自分で管理</text>
+  <rect x="910" y="28" width="26" height="22" rx="4" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+  <text x="946" y="46" font-size="16">Googleが管理</text>
+  <rect x="1080" y="28" width="26" height="22" rx="4" fill="#ffffff" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="1116" y="46" font-size="16">ない・不要</text>
+
+  <!-- column headers -->
+  <text x="390" y="108" font-size="20" font-weight="700" text-anchor="middle">Compute Engine</text>
+  <text x="642" y="108" font-size="20" font-weight="700" text-anchor="middle">GKE Standard</text>
+  <text x="894" y="108" font-size="20" font-weight="700" text-anchor="middle">GKE Autopilot</text>
+  <text x="1146" y="108" font-size="20" font-weight="700" text-anchor="middle">Cloud Run</text>
+
+  <!-- row labels -->
+  <text x="40" y="168" font-size="17" font-weight="700">アプリ</text>
+  <text x="40" y="190" font-size="14" fill="#5a5a5a">コード・コンテナイメージ</text>
+  <text x="40" y="254" font-size="17" font-weight="700">Kubernetesの構成</text>
+  <text x="40" y="276" font-size="14" fill="#5a5a5a">Deployment・Service</text>
+  <text x="40" y="340" font-size="17" font-weight="700">台数の増減</text>
+  <text x="40" y="362" font-size="14" fill="#5a5a5a">スケーリング</text>
+  <text x="40" y="426" font-size="17" font-weight="700">ノード（VM）とOS</text>
+  <text x="40" y="448" font-size="14" fill="#5a5a5a">マシンの種類・台数・更新</text>
+  <text x="40" y="512" font-size="17" font-weight="700">コントロールプレーン</text>
+  <text x="40" y="534" font-size="14" fill="#5a5a5a">クラスタの頭脳</text>
+  <text x="40" y="598" font-size="17" font-weight="700">設備</text>
+  <text x="40" y="620" font-size="14" fill="#5a5a5a">ハードウェア・データセンター</text>
+  <text x="40" y="684" font-size="17" font-weight="700">主な課金の単位</text>
+
+  <g font-size="15" text-anchor="middle">
+    <!-- row: app -->
+    <rect x="270" y="140" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="390" y="181">自分</text>
+    <rect x="522" y="140" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="642" y="181">自分</text>
+    <rect x="774" y="140" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="894" y="181">自分</text>
+    <rect x="1026" y="140" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="1146" y="181">自分</text>
+
+    <!-- row: k8s config -->
+    <rect x="270" y="226" width="240" height="70" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="390" y="267" fill="#5a5a5a">なし</text>
+    <rect x="522" y="226" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="642" y="267">自分（kubectlで定義）</text>
+    <rect x="774" y="226" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="894" y="267">自分（kubectlで定義）</text>
+    <rect x="1026" y="226" width="240" height="70" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="1146" y="267" fill="#5a5a5a">不要（サービスの設定だけ）</text>
+
+    <!-- row: scaling -->
+    <rect x="270" y="312" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="390" y="342">自分</text>
+    <text x="390" y="364" font-size="13" fill="#5a5a5a">VMを増やす・自動化を設定</text>
+    <rect x="522" y="312" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="642" y="342">自分</text>
+    <text x="642" y="364" font-size="13" fill="#5a5a5a">Podの数とノードの数を設定</text>
+    <rect x="774" y="312" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="894" y="342">Podの数だけ自分</text>
+    <text x="894" y="364" font-size="13" fill="#5a5a5a">ノードはPodに合わせて自動</text>
+    <rect x="1026" y="312" width="240" height="70" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="1146" y="342">Google</text>
+    <text x="1146" y="364" font-size="13" fill="#5a5a5a">リクエストに合わせて0台まで</text>
+
+    <!-- row: nodes & OS -->
+    <rect x="270" y="398" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="390" y="439">自分</text>
+    <rect x="522" y="398" width="240" height="70" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+    <text x="642" y="428">自分</text>
+    <text x="642" y="450" font-size="13" fill="#5a5a5a">マシンの種類と台数を選ぶ</text>
+    <rect x="774" y="398" width="240" height="70" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="894" y="439">Google</text>
+    <rect x="1026" y="398" width="240" height="70" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="1146" y="439">Google</text>
+
+    <!-- row: control plane -->
+    <rect x="270" y="484" width="240" height="70" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="5 4"/>
+    <text x="390" y="525" fill="#5a5a5a">なし</text>
+    <rect x="522" y="484" width="240" height="70" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="642" y="525">Google</text>
+    <rect x="774" y="484" width="240" height="70" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="894" y="525">Google</text>
+    <rect x="1026" y="484" width="240" height="70" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="1146" y="525">Google（見えない）</text>
+
+    <!-- row: facilities -->
+    <rect x="270" y="570" width="996" height="70" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="768" y="611">Google</text>
+
+    <!-- billing -->
+    <text x="390" y="684" fill="#b8661a">VMが動いている時間</text>
+    <text x="642" y="672" fill="#b8661a">ノード（VM）の時間</text>
+    <text x="642" y="696" fill="#b8661a">＋クラスタ管理手数料</text>
+    <text x="894" y="672" fill="#b8661a">Podが要求したCPU・メモリ</text>
+    <text x="894" y="696" fill="#b8661a">＋クラスタ管理手数料</text>
+    <text x="1146" y="672" fill="#b8661a">処理している時間</text>
+    <text x="1146" y="696" fill="#b8661a">＋リクエスト数</text>
+  </g>
+</svg>

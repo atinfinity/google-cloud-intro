@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="700" viewBox="0 0 1300 700" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="700" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">GKEクラスタの中の登場人物</text>
+
+  <!-- kubectl -->
+  <rect x="40" y="110" width="190" height="96" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="135" y="150" font-size="20" font-weight="700" font-family="Menlo" text-anchor="middle">kubectl</text>
+  <text x="135" y="180" font-size="15" fill="#5a5a5a" text-anchor="middle">Cloud Shellなど</text>
+
+  <!-- users -->
+  <rect x="40" y="390" width="190" height="110" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="135" y="436" font-size="20" font-weight="700" text-anchor="middle">利用者</text>
+  <text x="135" y="466" font-size="15" fill="#5a5a5a" text-anchor="middle">ブラウザ・curl</text>
+
+  <!-- cluster -->
+  <rect x="264" y="86" width="1000" height="590" rx="14" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="1240" y="122" font-size="23" font-weight="700" text-anchor="end">クラスタ</text>
+  <text x="1240" y="148" font-size="15" fill="#5a5a5a" text-anchor="end">コントロールプレーンとノードのまとまり</text>
+
+  <!-- arrows from outside -->
+  <line x1="234" y1="158" x2="290" y2="158" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="234" y1="445" x2="306" y2="445" stroke="#d98b2b" stroke-width="3" marker-end="url(#o)"/>
+
+  <!-- control plane -->
+  <rect x="296" y="110" width="400" height="96" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="318" y="148" font-size="20" font-weight="700">コントロールプレーン</text>
+  <text x="318" y="180" font-size="15" fill="#5a5a5a">Googleが管理。命令を受け、目標の状態に保つ</text>
+
+  <!-- service -->
+  <rect x="312" y="380" width="230" height="130" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="330" y="418" font-size="20" font-weight="700">Service</text>
+  <text x="330" y="442" font-size="14" font-family="Menlo" fill="#b8661a">type: LoadBalancer</text>
+  <text x="330" y="470" font-size="15" fill="#5a5a5a">外部IPで受けて</text>
+  <text x="330" y="492" font-size="15" fill="#5a5a5a">Podに振り分ける</text>
+
+  <!-- deployment -->
+  <rect x="580" y="234" width="660" height="66" rx="10" fill="#ffffff" stroke="#2f72d4" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="600" y="264" font-size="20" font-weight="700">Deployment</text>
+  <text x="600" y="289" font-size="15" fill="#5a5a5a">Podを決めた数（レプリカ数）だけ保つ。止まったPodは作り直す</text>
+
+  <!-- node 1 -->
+  <rect x="580" y="330" width="310" height="240" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="600" y="364" font-size="19" font-weight="700">ノード（VM）</text>
+  <rect x="600" y="400" width="270" height="90" rx="10" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+  <text x="620" y="434" font-size="19" font-weight="700">Pod</text>
+  <text x="620" y="464" font-size="14" font-family="Menlo" fill="#5a5a5a">nginx:alpine</text>
+  <text x="600" y="530" font-size="15" fill="#5a5a5a">Autopilotでは、ノードの</text>
+  <text x="600" y="552" font-size="15" fill="#5a5a5a">作成・更新はGoogleが行う</text>
+
+  <!-- node 2 -->
+  <rect x="930" y="330" width="310" height="240" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="950" y="364" font-size="19" font-weight="700">ノード（VM）</text>
+  <rect x="950" y="400" width="270" height="90" rx="10" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+  <text x="970" y="434" font-size="19" font-weight="700">Pod</text>
+  <text x="970" y="464" font-size="14" font-family="Menlo" fill="#5a5a5a">nginx:alpine</text>
+  <text x="950" y="530" font-size="15" fill="#5a5a5a">Podは1個以上のコンテナ</text>
+  <text x="950" y="552" font-size="15" fill="#5a5a5a">を包む、いちばん小さな単位</text>
+
+  <!-- deployment manages pods -->
+  <line x1="820" y1="300" x2="820" y2="396" stroke="#2f72d4" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#a)"/>
+  <line x1="1170" y1="300" x2="1170" y2="396" stroke="#2f72d4" stroke-width="2" stroke-dasharray="5 5" marker-end="url(#a)"/>
+
+  <!-- service routes to pods -->
+  <line x1="546" y1="445" x2="596" y2="445" stroke="#d98b2b" stroke-width="3" marker-end="url(#o)"/>
+  <path d="M427,514 L427,620 L1205,620 L1205,496" fill="none" stroke="#d98b2b" stroke-width="3" marker-end="url(#o)"/>
+  <text x="756" y="650" font-size="15" fill="#b8661a" text-anchor="middle">Podに、リクエストを振り分ける</text>
+</svg>
