@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を109個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を117個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -38,6 +38,14 @@
 | 権限 | サービスアカウントキー | Service account key | サービスアカウントとして認証するためのJSONファイル。漏れると悪用されるので、なるべく作らない |
 | 権限 | 権限借用 | Service account impersonation | 自分のアカウントで認証したうえで、一時的にサービスアカウントとして操作する仕組み |
 | 権限 | アクセススコープ | Access scope | VMから呼べるAPIの範囲を絞る古い仕組み。cloud-platformにしてIAMロールで絞るのが推奨 |
+| セキュリティ | 2段階認証 | 2-Step Verification (2SV) | パスワードに加えて、スマートフォンやセキュリティキーでも本人確認する仕組み。多要素認証（MFA）とも呼ぶ |
+| セキュリティ | Secret Manager | Secret Manager | パスワードやAPIキーなどの秘密情報を、バージョン付きで保管するサービス。読める相手はIAMで決める |
+| セキュリティ | シークレット | Secret | Secret Managerに保管する秘密情報1つ分。値を変えるたびに新しいバージョンが増える |
+| セキュリティ | 監査ログ（Cloud Audit Logs） | Cloud Audit Logs | 「誰が、いつ、どのリソースに、何をしたか」の記録 |
+| セキュリティ | 管理アクティビティ監査ログ | Admin Activity audit logs | VMの作成やIAMの変更など、設定を変える操作の監査ログ。常にオンで、無効にできない |
+| セキュリティ | データアクセス監査ログ | Data Access audit logs | データの読み取りなどの監査ログ。BigQueryを除き、既定ではオフ |
+| セキュリティ | ロールの推奨事項 | Role recommendations | 使われていない権限を見つけ、外すか狭いロールに替えるよう提案するIAMの機能 |
+| セキュリティ | Security Command Center | Security Command Center | 設定ミスや脆弱性を見つけるセキュリティ管理サービス。Standardティアは追加料金なし |
 | Compute Engine | VMインスタンス | VM instance | Compute Engine上の仮想マシン1台 |
 | Compute Engine | マシンタイプ | Machine type | CPU数とメモリ量の組み合わせ。例：e2-medium |
 | Compute Engine | e2-micro | — | 共有vCPUとメモリ1GBの小型マシンタイプ。常時無料枠の対象 |

@@ -28,6 +28,7 @@ nav = [
     { "Cloud SQL" = "cloud-sql.md" },
     { "VPCネットワーク" = "vpc.md" },
     { "IAMとサービスアカウント" = "iam.md" },
+    { "セキュリティの基本" = "security.md" },
   ] },
   { "実践" = [
     { "gcloud CLIの基本" = "gcloud-basics.md" },
