@@ -26,6 +26,7 @@ nav = [
     { "Cloud Storage" = "cloud-storage.md" },
   ] },
   { "実践" = [
+    { "gcloud CLIの基本" = "gcloud-basics.md" },
     { "チュートリアル：Compute Engine" = "tutorial.md" },
     { "チュートリアル：起動スクリプト" = "tutorial-startup-script.md" },
     { "チュートリアル：Cloud Storage" = "tutorial-storage.md" },

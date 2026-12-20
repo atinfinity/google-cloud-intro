@@ -25,7 +25,7 @@
 1. [Google Cloudコンソール](https://console.cloud.google.com/)にGoogleアカウントでログインし、「無料で開始」から登録します。クレジットカードなどの入力を求められます。
 2. 画面上部のプロジェクト選択 → 「新しいプロジェクト」で、練習用プロジェクトを作ります。表示される**プロジェクトID**をメモしておきます。
 3. [料金と無料枠](pricing.md#budget-alert)の手順で、予算アラートを設定します。
-4. CLIを使う場合は、コンソール右上の「Cloud Shellをアクティブにする」アイコンを押します。gcloudが入ったターミナルが開くので、インストールは不要です。手元のPCで使いたい場合は、[gcloud CLI](https://cloud.google.com/sdk/docs/install)を入れて `gcloud init` を実行します。
+4. CLIを使う場合は、コンソール右上の「Cloud Shellをアクティブにする」アイコンを押します。gcloudが入ったターミナルが開くので、インストールは不要です。手元のPCで使いたい場合は、[gcloud CLI](https://cloud.google.com/sdk/docs/install)を入れて `gcloud init` を実行します。gcloudコマンドの読み方は[gcloud CLIの基本](gcloud-basics.md)にまとめています。
 
 ## ステップ1：Compute Engine APIを有効にする
 
