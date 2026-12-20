@@ -1,6 +1,6 @@
 # チュートリアル：起動スクリプトでWebサーバーを自動構築する
 
-[Compute Engineのチュートリアル](tutorial.md)では、SSHでVMに入ってnginxを手作業で入れました。今回は、その手順を**起動スクリプト**にまとめ、VMを作るだけでページが公開される状態にします。所要時間は20〜30分程度です。設定は前回と同じで、常時無料枠の範囲に収まります。
+[Compute Engineのチュートリアル](tutorial.md)では、SSHでVMに入ってnginxを手作業で入れました。今回は、その手順を**起動スクリプト**にまとめ、VMを作るだけでページが公開される状態にします。所要時間は20〜30分程度です。設定は前回と同じです。VMは常時無料枠のe2-microですが、外部IPには少額の料金がかかります（[料金と無料枠](pricing.md)）。
 
 <figure markdown="span">
   ![setup.shをメタデータに保存し、VMの起動時にrootで実行されてnginxが動く流れ](images/startup-script-flow.png){ .diagram }
@@ -129,7 +129,7 @@ gcloud compute instances create web-auto \
 
 ## ステップ4：動作を確認する
 
-VMの作成が終わっても、起動スクリプトはまだ実行中のことがあります。nginxのインストールに1〜2分かかるので、少し待ってから確かめます。
+VMの作成が終わっても、起動スクリプトはまだ実行中のことがあります。nginxのインストールがあるので、終わるまで1〜2分ほどかかることがあります。少し待ってから確かめます。
 
 ```bash
 EXTERNAL_IP=$(gcloud compute instances describe web-auto \

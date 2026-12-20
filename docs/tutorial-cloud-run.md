@@ -198,7 +198,7 @@ gcloud storage rm --recursive gs://run-sources-PROJECT_ID-us-central1
 | --- | --- | --- |
 | デプロイ時にAPIが無効だというエラーが出る | APIが有効になっていない | ステップ1を実行する。聞かれたら `y` で有効にする |
 | ビルドが `PERMISSION_DENIED` で失敗する | Cloud Buildが使うサービスアカウントに必要なロールがない | Compute Engineの既定のサービスアカウントに **Cloud Run Builder**（`roles/run.builder`）のロールを付ける（表の下のコマンド）。反映まで数分かかる |
-| デプロイの最後に「コンテナが起動しない・ポートで待ち受けていない」という内容のエラーが出る | コンテナが8080番で待ち受けていない | `nginx.conf` の `listen 8080;` を確認する |
+| デプロイの最後に `Container failed to start. Failed to start and then listen on the port defined by the PORT environment variable.` のようなエラーが出る | コンテナが8080番で待ち受けていない | `nginx.conf` の `listen 8080;` を確認する |
 | URLを開くと `403 Forbidden` | 認証なしのアクセスが許可されていない | `--allow-unauthenticated` を付けて再デプロイする。組織のポリシーで禁止されている場合もある |
 | 最初のアクセスだけ遅い | コールドスタート | 0台から起動しているため。正常な動作 |
 | サービスを消したのに少額請求された | イメージやソースが残っている | ステップ6の2と3（リポジトリとバケット）を削除する |
