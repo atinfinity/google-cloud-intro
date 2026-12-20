@@ -1,14 +1,19 @@
-# Google Cloud入門：用語集とCompute Engineチュートリアル
+# Google Cloud入門：用語集・サービス解説・チュートリアル
 
-この記事を読み終えると、Google Cloud（GCP）の全体像と頻出用語がわかり、自分の手で仮想マシン（VM）を立ててWebページを公開できるようになります。想定読者は「コードは書けるけれど、クラウドは触ったことがない」開発者です。
+この記事を読み終えると、Google Cloud（GCP）の全体像と頻出用語がわかり、自分の手で仮想マシン（VM）やコンテナを動かしてWebページを公開できるようになります。想定読者は「コードは書けるけれど、クラウドは触ったことがない」開発者です。
 
 クラウドの解説は用語の多さで挫折しがちです。そこで本記事は、次の順番で進めます。
 
-1. **[全体像をつかむ](overview.md)**：Google Cloudとは何か、どんな部品でできているか（図解）
+1. **[全体像をつかむ](overview.md)**：Google Cloudとは何か、どんな部品でできているか（図解）。[主要サービス早見表](services.md)もあります
 2. **3つの土台を押さえる**（[リソース階層](resource-hierarchy.md)・[リージョンとゾーン](regions-zones.md)・[料金と無料枠](pricing.md)）
 3. **[用語集](glossary.md)で辞書を作る**：記事に出てくる主な用語を117個、用語集にまとめています
-4. **[手を動かす](tutorial.md)**：Compute EngineでVMを作り、Webサーバーを公開し、最後に片付ける（仕組みは[Compute Engineの解説](compute-engine.md)）
-5. **[ファイルを置く](cloud-storage.md)**：Cloud Storageの仕組みを知り、[CLIでバケットを操作する](tutorial-storage.md)
+4. **[gcloud CLIの基本](gcloud-basics.md)を知る**：コマンドの形、既定値の設定、認証。チュートリアルの前に一読しておくと迷いません
+5. **[手を動かす](tutorial.md)**：Compute EngineでVMを作り、Webサーバーを公開し、最後に片付ける（仕組みは[Compute Engineの解説](compute-engine.md)）。続けて[起動スクリプト](tutorial-startup-script.md)で自動化する
+6. **[コンテナで動かす](tutorial-cloud-run.md)**：同じページをCloud Runにデプロイし、VMとの違いを体感する（仕組みは[Cloud Runの解説](cloud-run.md)）
+7. **[ファイルを置く](cloud-storage.md)**：Cloud Storageの仕組みを知り、[CLIでバケットを操作する](tutorial-storage.md)。[静的サイトの公開](tutorial-static-site.md)にも挑戦する
+8. **もう一歩深く**：必要に応じて[Cloud SQL](cloud-sql.md)・[VPCネットワーク](vpc.md)・[IAMとサービスアカウント](iam.md)・[セキュリティの基本](security.md)を読む
+
+詰まったときは[よくあるつまずきと次のステップ](troubleshooting.md)を見てください。
 
 チュートリアルは、ブラウザで操作する**コンソール**（GUI）と、コマンドで操作する**gcloud CLI**の両方を併記しています。最初はGUIで流れをつかみ、2周目にCLIで同じことを試すのがおすすめです。
 

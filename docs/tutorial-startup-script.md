@@ -219,7 +219,7 @@ gcloud compute firewall-rules delete allow-http
 
 GUIで作った `default-allow-http` を使った場合は、`allow-http` の代わりにその名前を指定します。プロジェクトごと消す場合は、[Compute Engineのチュートリアル](tutorial.md)のステップ7と同じです。
 
-## よくあるつまずき
+## よくあるつまずき { #troubleshooting }
 
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
@@ -229,3 +229,5 @@ GUIで作った `default-allow-http` を使った場合は、`allow-http` の代
 | ログに何も出ない | `--metadata-from-file` のキー名を間違えた | `startup-script` と正確に書く。`gcloud compute instances describe web-auto --zone=us-central1-a` でmetadataを確認する |
 | 1行目のエラーで動かない | Windowsで作ったファイルで改行コードがCRLFになっている | Cloud Shellのnanoやエディタで作り直す |
 | 再起動のたびにファイルの行が増える | `>>` で追記している | 毎回まるごと書き直す形にする |
+
+次は、同じページをコンテナとして動かす[チュートリアル：Cloud Run](tutorial-cloud-run.md)に進みましょう。VMとの違いがよくわかります。

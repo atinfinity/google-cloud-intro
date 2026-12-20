@@ -1,7 +1,7 @@
 [project]
 site_url = "https://atinfinity.github.io/google-cloud-intro/"
 site_name = "Google Cloud入門"
-site_description = "クラウド未経験の開発者向けGoogle Cloud入門。用語集とCompute Engine・Cloud Storageのチュートリアル"
+site_description = "クラウド未経験の開発者向けGoogle Cloud入門。用語集、主要サービスの解説、Compute Engine・Cloud Run・Cloud Storageのチュートリアル"
 # site_author = "Your name"
 
 # copyright = "Copyright &copy; 2026 Your name"
