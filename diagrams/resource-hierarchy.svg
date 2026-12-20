@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="730" viewBox="0 0 1300 730" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="730" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">すべてのリソースはプロジェクトに属する</text>
+
+  <!-- IAM inheritance arrow -->
+  <line x1="88" y1="102" x2="88" y2="704" stroke="#2f72d4" stroke-width="2" marker-end="url(#b)"/>
+  <text x="0" y="0" font-size="17" fill="#5a5a5a" text-anchor="middle" transform="translate(62,404) rotate(-90)">IAMの権限は上から下へ継承される</text>
+
+  <!-- organization -->
+  <rect x="334" y="96" width="424" height="98" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="546" y="138" font-size="21" font-weight="700" text-anchor="middle">組織（Organization）</text>
+  <text x="546" y="172" font-size="17" fill="#5a5a5a" text-anchor="middle">会社のドメイン単位。個人アカウントには無い</text>
+
+  <line x1="546" y1="196" x2="546" y2="248" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- folder -->
+  <rect x="334" y="252" width="424" height="98" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="546" y="294" font-size="21" font-weight="700" text-anchor="middle">フォルダ（Folder）</text>
+  <text x="546" y="328" font-size="17" fill="#5a5a5a" text-anchor="middle">部署や環境ごとの整理用（任意）</text>
+
+  <path d="M546,352 L546,378 L326,378 L326,404" fill="none" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M546,378 L766,378 L766,404" fill="none" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- projects -->
+  <rect x="150" y="408" width="353" height="98" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="326" y="450" font-size="21" font-weight="700" text-anchor="middle">プロジェクト</text>
+  <text x="326" y="484" font-size="17" text-anchor="middle">例：<tspan font-family="Menlo">my-first-project</tspan></text>
+
+  <rect x="589" y="408" width="353" height="98" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="766" y="450" font-size="21" font-weight="700" text-anchor="middle">プロジェクト</text>
+  <text x="766" y="484" font-size="17" text-anchor="middle">例：<tspan font-family="Menlo">prod-project</tspan></text>
+
+  <!-- billing -->
+  <line x1="946" y1="457" x2="996" y2="457" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="6 5"/>
+  <rect x="999" y="408" width="282" height="98" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1140" y="450" font-size="21" font-weight="700" text-anchor="middle">請求先アカウント</text>
+  <text x="1140" y="484" font-size="17" text-anchor="middle">Cloud Billing</text>
+  <text x="1140" y="548" font-size="17" fill="#5a5a5a" text-anchor="middle">各プロジェクトに1つ紐付け</text>
+  <text x="1140" y="578" font-size="17" fill="#5a5a5a" text-anchor="middle">（複数プロジェクトで共用可）</text>
+
+  <line x1="326" y1="508" x2="326" y2="588" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="766" y1="508" x2="766" y2="588" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- resources -->
+  <rect x="150" y="592" width="353" height="112" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="326" y="630" font-size="21" font-weight="700" text-anchor="middle">リソース</text>
+  <text x="326" y="662" font-size="17" text-anchor="middle">VM・ディスク・外部IP</text>
+  <text x="326" y="690" font-size="17" text-anchor="middle">ファイアウォールルール</text>
+
+  <rect x="589" y="592" width="353" height="112" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="766" y="630" font-size="21" font-weight="700" text-anchor="middle">リソース</text>
+  <text x="766" y="662" font-size="17" text-anchor="middle">Cloud SQL・バケット</text>
+  <text x="766" y="690" font-size="17" text-anchor="middle">Cloud Run サービスなど</text>
+</svg>
