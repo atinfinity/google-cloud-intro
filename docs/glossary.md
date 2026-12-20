@@ -36,6 +36,10 @@
 | Compute Engine | 永続ディスク | Persistent Disk | VMに接続するネットワークディスク。標準・バランス・SSDなどがある |
 | Compute Engine | スナップショット | Snapshot | ディスクのバックアップ。保管容量に応じて課金 |
 | Compute Engine | 起動スクリプト | Startup script | VMの起動時に自動実行されるシェルスクリプト |
+| Compute Engine | メタデータ | Metadata | VMやプロジェクトに付けるキーと値の組。起動スクリプトもstartup-scriptキーに保存する |
+| Compute Engine | メタデータサーバー | Metadata server | VMの中からだけ使える問い合わせ先。VM名やゾーン、メタデータの値を返す |
+| Compute Engine | シリアルポート出力 | Serial port output | VMの起動メッセージなどのログ。SSHできなくてもVMの外から読める |
+| Compute Engine | 冪等（べきとう） | Idempotent | 何回実行しても同じ結果になること。起動のたびに動く起動スクリプトで大切 |
 | Compute Engine | マシンファミリー／シリーズ | Machine family / series | マシンタイプの分類。汎用・メモリ最適化などのファミリーの下に、E2・N4などのシリーズがある |
 | Compute Engine | 共有コア | Shared-core | 物理コアを他のVMと分け合う安価なマシンタイプ。例：e2-micro、e2-small |
 | Compute Engine | Hyperdisk | Hyperdisk | 性能を容量と別に指定できる新しいディスク。新しいマシンシリーズでは永続ディスクの代わりに使う |

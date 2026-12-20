@@ -18,3 +18,7 @@
 - [論理削除（Soft delete）](https://cloud.google.com/storage/docs/soft-delete)
 - [公開アクセスの防止](https://cloud.google.com/storage/docs/public-access-prevention)
 - [gcloud storage コマンドリファレンス](https://cloud.google.com/sdk/gcloud/reference/storage)
+- [Linux VM で起動スクリプトを使う](https://cloud.google.com/compute/docs/instances/startup-scripts/linux)
+- [VM メタデータへの問い合わせ（メタデータサーバー）](https://cloud.google.com/compute/docs/metadata/querying-metadata)
+- [定義済みのメタデータキー](https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys)
+- [gcloud compute instances get-serial-port-output](https://cloud.google.com/sdk/gcloud/reference/compute/instances/get-serial-port-output)
