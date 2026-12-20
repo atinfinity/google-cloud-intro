@@ -57,7 +57,7 @@ VMのディスクは、VMとは別のリソースとしてネットワーク越�
 | SSD永続ディスク | `pd-ssd` | 高速なSSD |
 | Hyperdisk | `hyperdisk-balanced` など | 性能を容量と別に決められる新しい種類 |
 
-新しいマシンシリーズ（C4やN4など）では永続ディスクが使えず、**Hyperdisk**を選びます。E2やN2では、どちらも使えます。
+新しいマシンシリーズ（C4やN4など）では永続ディスクが使えず、**Hyperdisk**を選びます。E2では永続ディスクを使います。
 
 ディスクを守る・増やす仕組みが2つあります。
 
@@ -73,7 +73,7 @@ VMは、プロジェクトのVPCネットワークにつながります。最初
 | 種類 | 届く範囲 | 料金・注意点 |
 | --- | --- | --- |
 | 内部IP | 同じVPCの中だけ | 無料 |
-| エフェメラル外部IP | インターネット | VMを停止・再開すると変わることがある |
+| エフェメラル外部IP | インターネット | VMを停止して起動し直すと変わることがある |
 | 静的外部IP | インターネット | 予約して固定する。VMを消しても残り、**使っていなくても課金** |
 
 外から接続する必要がないVMには、外部IPを付けないのが安全です。
@@ -89,7 +89,7 @@ VMは、プロジェクトのVPCネットワークにつながります。最初
 | `default-allow-rdp` | リモートデスクトップ（tcp:3389） | **インターネット全体** |
 | `default-allow-icmp` | ping など | **インターネット全体** |
 
-Webサーバーとして公開するときは、HTTP（tcp:80）を許可するルールを足します。適用先は**ネットワークタグ**で選びます。手順は[チュートリアルのステップ3](tutorial.md)にあります。
+Webサーバーとして公開するときは、HTTP（tcp:80）を許可するルールを足します。適用先は**ネットワークタグ**で選びます。手順は[チュートリアルのステップ3](tutorial.md#3http)にあります。
 
 !!! warning "SSHが世界中に開いている"
 
@@ -128,7 +128,7 @@ gcloud compute instances list
 # 使えるマシンタイプを調べる（ゾーンとシリーズで絞る）
 gcloud compute machine-types list --zones=us-central1-a --filter="name~^e2-"
 
-# 停止・再開・一時停止・再開（一時停止から）
+# 停止・起動・一時停止・再開
 gcloud compute instances stop web-server --zone=us-central1-a
 gcloud compute instances start web-server --zone=us-central1-a
 gcloud compute instances suspend web-server --zone=us-central1-a
