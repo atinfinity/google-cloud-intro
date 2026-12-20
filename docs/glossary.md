@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を37個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を51個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -14,12 +14,14 @@
 | 場所 | リージョン | Region | データセンターがある地域。例：asia-northeast1（東京） |
 | 場所 | ゾーン | Zone | リージョン内の独立した区画。例：us-central1-a |
 | 場所 | マルチリージョン | Multi-region | 複数リージョンにまたがる大きな地域。例：US、ASIA |
+| 場所 | デュアルリージョン | Dual-region | 2つのリージョンの組み合わせ。例：asia1（東京＋大阪）。Cloud Storageで使う |
 | 料金 | 請求先アカウント | Cloud Billing account | 支払い方法を登録する場所。プロジェクトに紐付ける |
 | 料金 | 無料トライアル | Free Trial | 新規登録者向けの$300クレジット。90日間有効 |
 | 料金 | 常時無料枠 | Free Tier | 毎月の上限まで無期限に無料で使える枠 |
 | 料金 | 予算アラート | Budget alert | 利用額がしきい値を超えたらメールで知らせる。自動停止はしない |
 | 料金 | 従量課金 | Pay-as-you-go | 使った分だけ支払う方式 |
 | 料金 | 下り通信（エグレス） | Egress | Google Cloudから外へ出ていく通信。多くの場合課金対象 |
+| 料金 | クラスA／クラスB操作 | Class A / Class B operations | Cloud StorageのAPI呼び出しの区分。書き込み・一覧がA、読み取りがBで、Aのほうが高い |
 | 権限 | IAM | Identity and Access Management | 誰がどのリソースに何をできるかを定める仕組み |
 | 権限 | プリンシパル | Principal | 権限を与える相手。Googleアカウント、グループ、サービスアカウントなど |
 | 権限 | ロール | Role | 権限のセット。例：オーナー、編集者、閲覧者、Compute 管理者 |
@@ -38,6 +40,18 @@
 | ネットワーク | ネットワークタグ | Network tag | VMに付けるラベル。ファイアウォールルールの適用先に使う |
 | ネットワーク | 内部IP／外部IP | Internal / External IP | VPC内だけで使うアドレス／インターネットから届くアドレス |
 | ネットワーク | エフェメラル／静的IP | Ephemeral / Static IP | 停止で変わる一時的なIP／予約して固定するIP |
+| Cloud Storage | バケット | Bucket | オブジェクトを入れる入れ物。名前は世界で一意で、場所は作成後に変えられない |
+| Cloud Storage | オブジェクト | Object | バケットに入れるファイル本体とメタデータ |
+| Cloud Storage | gs:// URI | gs:// URI | `gs://バケット名/オブジェクト名` という場所の書き方。gcloud storageで使う |
+| Cloud Storage | ストレージクラス | Storage class | 取り出す頻度に応じた料金体系。Standard、Nearline、Coldline、Archive |
+| Cloud Storage | 最低保存期間 | Minimum storage duration | これより前に消すと残り日数分も課金される期間。Nearline 30日、Coldline 90日、Archive 365日 |
+| Cloud Storage | 均一なバケットレベルのアクセス | Uniform bucket-level access | 権限をバケット単位のIAMだけで管理する設定。オブジェクトごとのACLを無効にする |
+| Cloud Storage | 公開アクセスの防止 | Public access prevention | allUsers（インターネット全体）への公開を禁止する設定 |
+| Cloud Storage | 論理削除（ソフトデリート） | Soft delete | 削除したオブジェクトを既定で7日間残し、復元できるようにする機能。残っている間も課金 |
+| Cloud Storage | オブジェクトのバージョニング | Object Versioning | 上書き・削除前の古い版を「非現行バージョン」として残す機能 |
+| Cloud Storage | ライフサイクルルール | Lifecycle rule | 「作成から30日で削除」のように、条件に合うオブジェクトを自動で処理するルール |
+| Cloud Storage | 署名付きURL | Signed URL | 期限付きで、ログインなしにオブジェクトを読み書きできるURL |
 | ツール | Cloudコンソール | Google Cloud console | ブラウザで操作する管理画面（console.cloud.google.com） |
 | ツール | gcloud CLI | Google Cloud CLI | コマンドで操作するための公式ツール |
 | ツール | Cloud Shell | Cloud Shell | ブラウザで使えるターミナル。gcloudが最初から入っている |
+| ツール | gcloud storage | gcloud storage | Cloud Storageを操作するgcloudのコマンド群。旧来のgsutilの後継 |

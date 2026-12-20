@@ -8,3 +8,8 @@
 - [Protect your Google Cloud spending with budgets（予算アラート）](https://cloud.google.com/blog/topics/developers-practitioners/protect-your-google-cloud-spending-budgets)
 - [Getting started with Go on Compute Engine（ファイアウォールルール作成例）](https://docs.cloud.google.com/go/getting-started/getting-started-on-compute-engine)
 - [gcloud CLI のインストール](https://cloud.google.com/sdk/docs/install)
+- [Cloud Storage のストレージクラス](https://cloud.google.com/storage/docs/storage-classes)
+- [Cloud Storage の料金](https://cloud.google.com/storage/pricing)
+- [論理削除（Soft delete）](https://cloud.google.com/storage/docs/soft-delete)
+- [公開アクセスの防止](https://cloud.google.com/storage/docs/public-access-prevention)
+- [gcloud storage コマンドリファレンス](https://cloud.google.com/sdk/gcloud/reference/storage)

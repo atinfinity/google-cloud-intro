@@ -12,17 +12,27 @@ edit_uri = "edit/main/docs/"
 
 nav = [
   { "はじめに" = "index.md" },
-  { "Google Cloudとは" = "overview.md" },
+  { "全体像" = [
+    { "Google Cloudとは" = "overview.md" },
+    { "主要サービス早見表" = "services.md" },
+  ] },
   { "3つの土台" = [
     { "リソース階層とプロジェクト" = "resource-hierarchy.md" },
     { "リージョンとゾーン" = "regions-zones.md" },
     { "料金と無料枠" = "pricing.md" },
   ] },
-  { "主要サービス早見表" = "services.md" },
-  { "用語集" = "glossary.md" },
-  { "チュートリアル" = "tutorial.md" },
-  { "つまずきと次のステップ" = "troubleshooting.md" },
-  { "参考リンク" = "references.md" },
+  { "サービス解説" = [
+    { "Cloud Storage" = "cloud-storage.md" },
+  ] },
+  { "実践" = [
+    { "チュートリアル：Compute Engine" = "tutorial.md" },
+    { "チュートリアル：Cloud Storage" = "tutorial-storage.md" },
+    { "つまずきと次のステップ" = "troubleshooting.md" },
+  ] },
+  { "資料" = [
+    { "用語集" = "glossary.md" },
+    { "参考リンク" = "references.md" },
+  ] },
 ]
 
 extra_css = ["stylesheets/extra.css"]

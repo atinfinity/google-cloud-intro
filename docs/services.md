@@ -8,7 +8,7 @@
 | コンテナを動かしたい | **Cloud Run** | コンテナを置くだけでHTTPSのURLがもらえる |
 | イベントで小さな処理を動かしたい | **Cloud Run functions** | 関数単位のサーバーレス（旧Cloud Functions） |
 | 多数のコンテナをまとめて運用したい | **GKE** | マネージドKubernetes |
-| ファイルや画像を置きたい | **Cloud Storage** | 容量無制限のオブジェクトストレージ |
+| ファイルや画像を置きたい | **[Cloud Storage](cloud-storage.md)** | 容量無制限のオブジェクトストレージ |
 | MySQL / PostgreSQLを使いたい | **Cloud SQL** | バックアップやパッチを任せられるRDB |
 | スマホアプリのデータを保存したい | **Firestore** | ドキュメント型NoSQL。Firebaseと連携 |
 | 大量データをSQLで分析したい | **BigQuery** | サーバー管理不要のデータウェアハウス |
