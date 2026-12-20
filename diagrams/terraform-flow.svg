@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="600" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">Terraformの基本の流れ</text>
+
+  <!-- 0 write -->
+  <rect x="30" y="96" width="180" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="50" y="130" font-size="15" fill="#5a5a5a">0. 書く</text>
+  <text x="50" y="166" font-size="20" font-weight="700" font-family="Menlo">main.tf</text>
+  <text x="50" y="200" font-size="15">作りたい構成を</text>
+  <text x="50" y="222" font-size="15">コードで書く</text>
+  <text x="50" y="250" font-size="13" font-family="Menlo" fill="#5a5a5a">fmt / validate</text>
+
+  <!-- 1 init -->
+  <rect x="244" y="96" width="180" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="264" y="130" font-size="15" fill="#5a5a5a">1. 準備</text>
+  <text x="264" y="166" font-size="20" font-weight="700" font-family="Menlo">init</text>
+  <text x="264" y="200" font-size="15">プロバイダを</text>
+  <text x="264" y="222" font-size="15">ダウンロード</text>
+  <text x="264" y="250" font-size="13" fill="#5a5a5a">フォルダごとに1回</text>
+
+  <!-- 2 plan -->
+  <rect x="458" y="96" width="180" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="478" y="130" font-size="15" fill="#5a5a5a">2. 差分を見る</text>
+  <text x="478" y="166" font-size="20" font-weight="700" font-family="Menlo">plan</text>
+  <text x="478" y="200" font-size="15">何を作る・変える</text>
+  <text x="478" y="222" font-size="15">・消すかを表示</text>
+  <text x="478" y="250" font-size="13" fill="#5a5a5a">まだ何も作らない</text>
+
+  <!-- 3 apply -->
+  <rect x="672" y="96" width="180" height="170" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="692" y="130" font-size="15" fill="#5a5a5a">3. 作る</text>
+  <text x="692" y="166" font-size="20" font-weight="700" font-family="Menlo">apply</text>
+  <text x="692" y="200" font-size="15">yes と答えると</text>
+  <text x="692" y="222" font-size="15">実際に作成</text>
+  <text x="692" y="250" font-size="13" fill="#5a5a5a">最後にoutputを表示</text>
+
+  <!-- 4 check -->
+  <rect x="886" y="96" width="180" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="906" y="130" font-size="15" fill="#5a5a5a">4. 確認</text>
+  <text x="906" y="166" font-size="20" font-weight="700" font-family="Menlo">curl</text>
+  <text x="906" y="200" font-size="15">outputのURLに</text>
+  <text x="906" y="222" font-size="15">アクセスする</text>
+  <text x="906" y="250" font-size="13" fill="#5a5a5a">Hello from web-tf</text>
+
+  <!-- 5 destroy -->
+  <rect x="1100" y="96" width="180" height="170" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="1120" y="130" font-size="15" fill="#5a5a5a">5. 片付ける</text>
+  <text x="1120" y="166" font-size="20" font-weight="700" font-family="Menlo">destroy</text>
+  <text x="1120" y="200" font-size="15">作ったものを</text>
+  <text x="1120" y="222" font-size="15">まとめて削除</text>
+  <text x="1120" y="250" font-size="13" fill="#5a5a5a">yes で実行</text>
+
+  <!-- arrows -->
+  <line x1="212" y1="181" x2="240" y2="181" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="426" y1="181" x2="454" y2="181" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="640" y1="181" x2="668" y2="181" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="854" y1="181" x2="882" y2="181" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="1068" y1="181" x2="1096" y2="181" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- change loop: apply back to write -->
+  <path d="M762,92 C762,62 120,62 120,92" fill="none" stroke="#9a9a90" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <rect x="236" y="58" width="410" height="26" fill="#ffffff"/>
+  <text x="441" y="77" font-size="14" text-anchor="middle" fill="#5a5a5a">変えたいときは、コードを直して plan → apply をくり返す</text>
+
+  <!-- Google Cloud -->
+  <rect x="560" y="340" width="400" height="150" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="584" y="376" font-size="19" font-weight="700">Google Cloud（プロジェクト）</text>
+  <rect x="584" y="394" width="170" height="74" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="1.5"/>
+  <text x="669" y="426" font-size="16" font-weight="700" text-anchor="middle">VM</text>
+  <text x="669" y="450" font-size="14" font-family="Menlo" text-anchor="middle">web-tf</text>
+  <rect x="768" y="394" width="170" height="74" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="1.5"/>
+  <text x="853" y="426" font-size="16" font-weight="700" text-anchor="middle">ルール</text>
+  <text x="853" y="450" font-size="14" font-family="Menlo" text-anchor="middle">allow-http-tf</text>
+  <line x1="762" y1="270" x2="762" y2="334" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="772" y="308" font-size="14" fill="#2f72d4">作成・変更</text>
+  <path d="M1190,270 C1190,400 1060,415 964,415" fill="none" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="1100" y="350" font-size="14" fill="#b8661a">削除</text>
+
+  <!-- tfstate -->
+  <rect x="40" y="340" width="440" height="150" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="64" y="376" font-size="19" font-weight="700" font-family="Menlo">terraform.tfstate</text>
+  <text x="64" y="406" font-size="15">Terraformが作ったものの記録（状態ファイル）</text>
+  <text x="64" y="434" font-size="15">apply・destroy のたびに更新される</text>
+  <text x="64" y="462" font-size="15" fill="#b8661a" font-weight="700">秘密情報が入ることも。コミットしない</text>
+  <line x1="556" y1="415" x2="486" y2="415" stroke="#9a9a90" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#a)"/>
+  <text x="521" y="404" font-size="13" text-anchor="middle" fill="#5a5a5a">記録</text>
+  <path d="M548,270 C548,300 400,310 400,334" fill="none" stroke="#9a9a90" stroke-width="2" stroke-dasharray="6 5" marker-start="url(#a)"/>
+  <text x="430" y="298" font-size="13" fill="#5a5a5a" text-anchor="end">planが読んで比べる</text>
+
+  <!-- note -->
+  <rect x="40" y="520" width="1220" height="54" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="554" font-size="17"><tspan font-weight="700">plan は「コード」「tfstate」「実物」を見比べる</tspan>　差が出たところだけを作る・変える・消す</text>
+</svg>

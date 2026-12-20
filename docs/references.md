@@ -127,3 +127,16 @@
 - [gcloud topic formats（--format）](https://docs.cloud.google.com/sdk/gcloud/reference/topic/formats)
 - [gcloud topic filters（--filter）](https://docs.cloud.google.com/sdk/gcloud/reference/topic/filters)
 - [gcloud CLI のコンポーネント](https://docs.cloud.google.com/sdk/docs/components)
+
+## Terraform
+
+- [Terraform on Google Cloud](https://docs.cloud.google.com/docs/terraform)
+- [Terraform のインストール（Cloud Shell・ローカル）](https://docs.cloud.google.com/docs/terraform/install-configure-terraform)
+- [Terraform の認証（Cloud Shell では追加の設定が不要）](https://docs.cloud.google.com/docs/terraform/authentication)
+- [Terraform の基本コマンド（init・plan・apply・destroy・fmt・validate）](https://docs.cloud.google.com/docs/terraform/basic-commands)
+- [Terraform の状態を Cloud Storage に保存する](https://docs.cloud.google.com/docs/terraform/resource-management/store-state)
+- [Google プロバイダ（Terraform Registry）](https://registry.terraform.io/providers/hashicorp/google/latest)
+- [google_compute_instance リファレンス](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_instance)
+- [google_compute_firewall リファレンス](https://registry.terraform.io/providers/hashicorp/google/latest/docs/resources/compute_firewall)
+- [状態ファイルの秘密情報（HashiCorp）](https://developer.hashicorp.com/terraform/language/state/sensitive-data)
+- [バージョン制約の書き方（HashiCorp）](https://developer.hashicorp.com/terraform/language/expressions/version-constraints)

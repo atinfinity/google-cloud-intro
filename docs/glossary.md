@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を132個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を137個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -136,3 +136,8 @@
 | ツール | ADC（アプリケーションのデフォルト認証情報） | Application Default Credentials | クライアントライブラリが自動で探して使う認証情報。手元では `gcloud auth application-default login` で作る |
 | ツール | gcloud storage | gcloud storage | Cloud Storageを操作するgcloudのコマンド群。旧来のgsutilの後継 |
 | ツール | Infrastructure as Code | Infrastructure as Code (IaC) | VMやファイアウォールルールなどの構成をコードで定義し、そのコードから作る方法。例：Terraform |
+| ツール | Terraform | Terraform | HashiCorpが開発するIaCのツール。構成を `.tf` ファイルに書き、`plan` で差分を確かめて `apply` で作る。[チュートリアル](tutorial-terraform.md)で使う |
+| ツール | HCL | HashiCorp Configuration Language | Terraformの設定ファイルの書式。`resource "種類" "名前" { ... }` のようなブロックを並べて書く |
+| ツール | プロバイダ（Terraform） | Provider | TerraformからGoogle CloudなどのAPIを操作するためのプラグイン。Google Cloud用は `hashicorp/google`。`terraform init` でダウンロードする |
+| ツール | 状態ファイル（tfstate） | Terraform state | Terraformが作ったリソースを記録するファイル（`terraform.tfstate`）。平文で秘密情報が入ることがあるので、Gitにコミットしない。チームではCloud Storageなどに置く |
+| ツール | ドリフト | Drift | Terraformで作ったリソースを手で変更し、コードと実物がずれた状態。次の `plan` で差分として表れる |

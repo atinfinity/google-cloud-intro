@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="620" viewBox="0 0 1300 620" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="620" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">main.tfのブロックと、できあがるもの</text>
+
+  <!-- left: code -->
+  <rect x="40" y="80" width="600" height="510" rx="12" fill="#f4f4f1" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="112" font-size="18" font-weight="700" font-family="Menlo">main.tf</text>
+  <text x="618" y="112" font-size="14" fill="#5a5a5a" text-anchor="end">Cloud Shellの ~/tf-web</text>
+
+  <!-- A provider -->
+  <rect x="60" y="128" width="560" height="84" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="78" y="158" font-size="15" font-family="Menlo"><tspan fill="#2f72d4" font-weight="700">provider</tspan> "google" {</text>
+  <text x="98" y="182" font-size="14" font-family="Menlo">project = var.project_id</text>
+  <text x="98" y="202" font-size="14" font-family="Menlo">zone    = "us-central1-a" }</text>
+
+  <!-- B firewall -->
+  <rect x="60" y="226" width="560" height="104" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="78" y="256" font-size="15" font-family="Menlo"><tspan fill="#2f72d4" font-weight="700">resource</tspan> "google_compute_firewall"</text>
+  <text x="98" y="278" font-size="14" font-family="Menlo">name        = "allow-http-tf"</text>
+  <text x="98" y="300" font-size="14" font-family="Menlo">allow tcp 80 / 0.0.0.0/0</text>
+  <text x="98" y="322" font-size="14" font-family="Menlo">target_tags = [<tspan fill="#b8661a" font-weight="700">"web-tf"</tspan>]</text>
+
+  <!-- C instance -->
+  <rect x="60" y="344" width="560" height="126" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="78" y="374" font-size="15" font-family="Menlo"><tspan fill="#2f72d4" font-weight="700">resource</tspan> "google_compute_instance"</text>
+  <text x="98" y="396" font-size="14" font-family="Menlo">name         = "web-tf"</text>
+  <text x="98" y="418" font-size="14" font-family="Menlo">machine_type = "e2-micro"</text>
+  <text x="98" y="440" font-size="14" font-family="Menlo">tags         = [<tspan fill="#b8661a" font-weight="700">"web-tf"</tspan>]</text>
+  <text x="98" y="462" font-size="14" font-family="Menlo">startup-script = file("setup.sh")</text>
+
+  <!-- D output -->
+  <rect x="60" y="484" width="560" height="84" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="78" y="514" font-size="15" font-family="Menlo"><tspan fill="#2f72d4" font-weight="700">output</tspan> "external_ip" / "url"</text>
+  <text x="98" y="538" font-size="14" font-family="Menlo">value = ...access_config[0].nat_ip</text>
+  <text x="98" y="558" font-size="13" fill="#5a5a5a">作ったあとで決まる値を取り出す</text>
+
+  <!-- right: project -->
+  <rect x="740" y="128" width="520" height="342" rx="12" fill="#ffffff" stroke="#2f72d4" stroke-width="2"/>
+  <text x="762" y="162" font-size="19" font-weight="700">Google Cloud（プロジェクト）</text>
+  <text x="1240" y="162" font-size="14" fill="#5a5a5a" text-anchor="end">default ネットワーク</text>
+
+  <rect x="762" y="226" width="476" height="104" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="1.5"/>
+  <text x="782" y="258" font-size="18" font-weight="700">ファイアウォールルール</text>
+  <text x="782" y="286" font-size="15" font-family="Menlo">allow-http-tf</text>
+  <text x="782" y="314" font-size="14" fill="#5a5a5a">tcp:80 を許可、ターゲット：タグ web-tf</text>
+
+  <rect x="762" y="344" width="476" height="108" rx="8" fill="#d5e0ea" stroke="#2f72d4" stroke-width="1.5"/>
+  <text x="782" y="376" font-size="18" font-weight="700">VM</text>
+  <text x="782" y="404" font-size="15" font-family="Menlo">web-tf（e2-micro）</text>
+  <text x="782" y="432" font-size="14" fill="#5a5a5a">起動時にnginxを入れてページを公開</text>
+  <rect x="1130" y="390" width="90" height="30" rx="15" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="1175" y="411" font-size="14" font-family="Menlo" text-anchor="middle" fill="#b8661a">web-tf</text>
+  <path d="M1175,386 C1175,360 1200,350 1200,334" fill="none" stroke="#d98b2b" stroke-width="2" marker-end="url(#o)"/>
+  <text x="1162" y="364" font-size="13" fill="#b8661a" text-anchor="end">タグで適用</text>
+
+  <!-- right: output -->
+  <rect x="740" y="484" width="520" height="84" rx="12" fill="#1f1f1f" stroke="#1f1f1f" stroke-width="2"/>
+  <text x="762" y="516" font-size="14" fill="#c9c9bf">apply の最後に表示</text>
+  <text x="762" y="548" font-size="15" font-family="Menlo" fill="#ffffff">url = "http://203.0.113.10"</text>
+
+  <!-- arrows -->
+  <line x1="624" y1="170" x2="734" y2="170" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="679" y="160" font-size="13" text-anchor="middle" fill="#2f72d4">操作先</text>
+  <line x1="624" y1="278" x2="756" y2="278" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <line x1="624" y1="398" x2="756" y2="398" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <line x1="624" y1="526" x2="734" y2="526" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+</svg>
