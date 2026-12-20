@@ -6,7 +6,7 @@
 
 1. **[全体像をつかむ](overview.md)**：Google Cloudとは何か、どんな部品でできているか（図解）
 2. **3つの土台を押さえる**（[リソース階層](resource-hierarchy.md)・[リージョンとゾーン](regions-zones.md)・[料金と無料枠](pricing.md)）
-3. **[用語集](glossary.md)で辞書を作る**：記事に出てくる主な用語を62個、用語集にまとめています
+3. **[用語集](glossary.md)で辞書を作る**：記事に出てくる主な用語を66個、用語集にまとめています
 4. **[手を動かす](tutorial.md)**：Compute EngineでVMを作り、Webサーバーを公開し、最後に片付ける（仕組みは[Compute Engineの解説](compute-engine.md)）
 5. **[ファイルを置く](cloud-storage.md)**：Cloud Storageの仕組みを知り、[CLIでバケットを操作する](tutorial-storage.md)
 
