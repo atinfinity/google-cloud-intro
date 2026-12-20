@@ -1,6 +1,6 @@
 # Google Cloud入門
 
-クラウド未経験の開発者向けに、Google Cloudの全体像・用語集・Compute EngineとCloud Storageのチュートリアルをまとめたサイトです。[Zensical](https://zensical.org/)で管理し、GitHub Pagesで公開しています。
+クラウド未経験の開発者向けに、Google Cloudの全体像・用語集・主要サービスの解説（Compute Engine、Cloud Run、Cloud Storage、Cloud SQL、VPC、IAM、セキュリティ）と、gcloud CLIを使ったチュートリアルをまとめたサイトです。[Zensical](https://zensical.org/)で管理し、GitHub Pagesで公開しています。
 
 公開URL: https://atinfinity.github.io/google-cloud-intro/
 

@@ -192,7 +192,7 @@ gcloud storage rm --recursive gs://run-sources-PROJECT_ID-us-central1
 
 プロジェクトごと消す場合は、[Compute Engineのチュートリアル](tutorial.md)のステップ7と同じです。最後に「お支払い」→「レポート」で、想定外の請求がないかを確認しておくと安心です。
 
-## よくあるつまずき
+## よくあるつまずき { #troubleshooting }
 
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
@@ -210,3 +210,5 @@ gcloud projects add-iam-policy-binding PROJECT_ID \
   --member=serviceAccount:PROJECT_NUMBER-compute@developer.gserviceaccount.com \
   --role=roles/run.builder
 ```
+
+次は、ファイルの置き場所を扱う[チュートリアル：Cloud Storage](tutorial-storage.md)に進みましょう。
