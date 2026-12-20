@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">ファイルが置かれたら関数が動く：イベントの流れ</text>
+
+  <!-- user -->
+  <rect x="40" y="90" width="250" height="90" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="128" font-size="18" font-weight="700">利用者・アプリ</text>
+  <text x="62" y="158" font-size="14" font-family="Menlo" fill="#5a5a5a">gcloud storage cp …</text>
+  <line x1="165" y1="184" x2="165" y2="236" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="180" y="216" font-size="15" fill="#5a5a5a">① アップロード</text>
+
+  <!-- storage -->
+  <rect x="40" y="242" width="250" height="200" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="282" font-size="20" font-weight="700">Cloud Storage</text>
+  <text x="62" y="310" font-size="15" fill="#5a5a5a">バケットに</text>
+  <text x="62" y="334" font-size="15" fill="#5a5a5a">オブジェクトができる</text>
+  <text x="62" y="378" font-size="13" font-family="Menlo" fill="#b8661a">object.v1.finalized</text>
+  <text x="62" y="400" font-size="13" fill="#b8661a">というイベントが起きる</text>
+
+  <line x1="294" y1="342" x2="356" y2="342" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="325" y="328" font-size="15" text-anchor="middle" fill="#5a5a5a">②</text>
+
+  <!-- eventarc -->
+  <rect x="362" y="242" width="290" height="200" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="384" y="282" font-size="20" font-weight="700">Eventarc トリガー</text>
+  <text x="384" y="310" font-size="15" fill="#5a5a5a">条件に合うイベントを選んで</text>
+  <text x="384" y="334" font-size="15" fill="#5a5a5a">届け先に送る</text>
+  <text x="384" y="374" font-size="13" font-family="Menlo" fill="#b8661a">type=…finalized</text>
+  <text x="384" y="396" font-size="13" font-family="Menlo" fill="#b8661a">bucket=バケット名</text>
+  <text x="384" y="426" font-size="13" fill="#5a5a5a">運ぶのは裏側のPub/Sub</text>
+
+  <line x1="656" y1="342" x2="718" y2="342" stroke="#d98b2b" stroke-width="3" marker-end="url(#o)"/>
+  <text x="687" y="328" font-size="15" text-anchor="middle" fill="#b8661a">③</text>
+
+  <!-- function -->
+  <rect x="724" y="242" width="270" height="200" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="746" y="282" font-size="21" font-weight="700">Cloud Run functions</text>
+  <text x="746" y="312" font-size="15">イベントを受け取って</text>
+  <text x="746" y="336" font-size="15">関数が動く</text>
+  <text x="746" y="374" font-size="14" fill="#5a5a5a">中身はCloud Runの</text>
+  <text x="746" y="396" font-size="14" fill="#5a5a5a">サービス。0台まで縮む</text>
+
+  <line x1="998" y1="342" x2="1060" y2="342" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1029" y="328" font-size="15" text-anchor="middle" fill="#5a5a5a">④</text>
+
+  <!-- logging -->
+  <rect x="1066" y="242" width="204" height="200" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1086" y="282" font-size="20" font-weight="700">Cloud Logging</text>
+  <text x="1086" y="312" font-size="15" fill="#5a5a5a">print() の出力が</text>
+  <text x="1086" y="336" font-size="15" fill="#5a5a5a">ログに残る</text>
+
+  <!-- note -->
+  <rect x="40" y="474" width="1230" height="56" rx="10" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="62" y="509" font-size="16">Pub/Subのトピックを起点にするときも形は同じです。②のイベントが「トピックにメッセージが届いた」に変わります。</text>
+</svg>

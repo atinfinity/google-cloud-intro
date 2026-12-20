@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="620" viewBox="0 0 1300 620" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="620" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">Pub/Sub：トピックに送り、サブスクリプションから受け取る</text>
+
+  <!-- publisher -->
+  <rect x="40" y="220" width="220" height="150" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="262" font-size="20" font-weight="700">パブリッシャー</text>
+  <text x="62" y="292" font-size="15" fill="#5a5a5a">メッセージを送る側</text>
+  <text x="62" y="320" font-size="15" fill="#5a5a5a">（アプリ、gcloudなど）</text>
+
+  <line x1="264" y1="295" x2="326" y2="295" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="295" y="280" font-size="15" text-anchor="middle" fill="#5a5a5a">送信</text>
+
+  <!-- topic -->
+  <rect x="332" y="220" width="250" height="150" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="354" y="262" font-size="21" font-weight="700">トピック</text>
+  <text x="354" y="290" font-size="16" font-family="Menlo" fill="#5a5a5a">hello-topic</text>
+  <text x="354" y="322" font-size="15">メッセージの宛先。</text>
+  <text x="354" y="346" font-size="15">ここに送るだけでよい</text>
+
+  <!-- fan-out arrows -->
+  <path d="M586,270 L630,270 L630,180 L676,180" fill="none" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <path d="M586,320 L630,320 L630,430 L676,430" fill="none" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="640" y="306" font-size="14" fill="#5a5a5a">それぞれに</text>
+  <text x="640" y="326" font-size="14" fill="#5a5a5a">1通ずつ</text>
+
+  <!-- pull subscription -->
+  <rect x="682" y="105" width="290" height="150" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="704" y="145" font-size="20" font-weight="700">サブスクリプション</text>
+  <text x="704" y="172" font-size="16" font-family="Menlo" fill="#5a5a5a">hello-sub</text>
+  <text x="704" y="204" font-size="16" font-weight="700" fill="#b8661a">プル型</text>
+  <text x="704" y="230" font-size="14" fill="#5a5a5a">取りに来るまで保管しておく</text>
+
+  <!-- push subscription -->
+  <rect x="682" y="355" width="290" height="150" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="704" y="395" font-size="20" font-weight="700">サブスクリプション</text>
+  <text x="704" y="422" font-size="14" fill="#5a5a5a">（Eventarcが自動で作る）</text>
+  <text x="704" y="454" font-size="16" font-weight="700" fill="#b8661a">プッシュ型</text>
+  <text x="704" y="480" font-size="14" fill="#5a5a5a">届いたらすぐHTTPSで送り出す</text>
+
+  <!-- pull subscriber -->
+  <rect x="1060" y="105" width="210" height="150" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1080" y="145" font-size="20" font-weight="700">サブスクライバー</text>
+  <text x="1080" y="175" font-size="15" fill="#5a5a5a">受け取る側</text>
+  <text x="1080" y="203" font-size="13" font-family="Menlo" fill="#5a5a5a">gcloud pubsub</text>
+  <text x="1080" y="223" font-size="13" font-family="Menlo" fill="#5a5a5a">subscriptions pull</text>
+  <line x1="1056" y1="160" x2="976" y2="160" stroke="#d98b2b" stroke-width="3" marker-end="url(#o)"/>
+  <text x="1016" y="148" font-size="14" fill="#b8661a" text-anchor="middle">①取りに行く</text>
+  <line x1="976" y1="205" x2="1056" y2="205" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1016" y="228" font-size="14" fill="#5a5a5a" text-anchor="middle">②受け取る</text>
+
+  <!-- push subscriber -->
+  <rect x="1060" y="355" width="210" height="150" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1080" y="395" font-size="20" font-weight="700">Cloud Run</text>
+  <text x="1080" y="421" font-size="20" font-weight="700">functions</text>
+  <text x="1080" y="452" font-size="15" fill="#5a5a5a">届いたメッセージで</text>
+  <text x="1080" y="476" font-size="15" fill="#5a5a5a">関数が動く</text>
+  <line x1="976" y1="430" x2="1056" y2="430" stroke="#d98b2b" stroke-width="3" marker-end="url(#o)"/>
+  <text x="1016" y="418" font-size="14" fill="#b8661a" text-anchor="middle">送る</text>
+
+  <!-- note -->
+  <rect x="40" y="540" width="1230" height="56" rx="10" fill="#fbefe0" stroke="#d98b2b" stroke-width="2"/>
+  <text x="62" y="575" font-size="16">受け取った側が<tspan font-weight="700">確認応答（ack）</tspan>を返すまで、メッセージはサブスクリプションに残り、届け直されます。</text>
+</svg>

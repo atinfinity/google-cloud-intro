@@ -28,6 +28,7 @@ nav = [
     { "Cloud Storage" = "cloud-storage.md" },
     { "Cloud SQL" = "cloud-sql.md" },
     { "BigQuery" = "bigquery.md" },
+    { "Pub/SubとCloud Run functions" = "pubsub-functions.md" },
     { "VPCネットワーク" = "vpc.md" },
     { "IAMとサービスアカウント" = "iam.md" },
     { "セキュリティの基本" = "security.md" },
