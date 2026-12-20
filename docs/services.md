@@ -16,7 +16,7 @@
 | コンテナイメージを保管したい | **Artifact Registry** | イメージやパッケージの置き場 |
 | ビルドとデプロイを自動化したい | **Cloud Build** | CI/CDサービス |
 | ログやメトリクスを見たい | **Cloud Logging / Cloud Monitoring** | ログ検索と監視・アラート |
-| 権限を管理したい | **IAM** | 誰が何をできるかを制御 |
+| 権限を管理したい | **[IAM](iam.md)** | 誰が何をできるかを制御 |
 | ブラウザでコマンドを打ちたい | **Cloud Shell** | gcloud導入済みの無料ターミナル |
 
 迷ったら、WebアプリはCloud Run、自由にいじれるサーバーが必要ならCompute Engineから始めるのが定番です。

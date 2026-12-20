@@ -24,6 +24,7 @@ nav = [
   { "サービス解説" = [
     { "Compute Engine" = "compute-engine.md" },
     { "Cloud Storage" = "cloud-storage.md" },
+    { "IAMとサービスアカウント" = "iam.md" },
   ] },
   { "実践" = [
     { "gcloud CLIの基本" = "gcloud-basics.md" },
