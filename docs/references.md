@@ -1,41 +1,91 @@
 # 参考リンク
 
-- [Free Google Cloud features and trial offer（無料トライアルと常時無料枠）](https://docs.cloud.google.com/free)
-- [Compute Engine の無料枠の条件](https://cloud.google.com/free/docs/compute-getting-started)
-- [Google Cloud Free Trial FAQs](https://cloud.google.com/signup-faqs?hl=en)
-- [Cloud locations（リージョンとゾーン一覧）](https://cloud.google.com/about/locations)
-- [Geography and regions（リージョンとゾーンの考え方）](https://docs.cloud.google.com/docs/geography-and-regions)
-- [Protect your Google Cloud spending with budgets（予算アラート）](https://cloud.google.com/blog/topics/developers-practitioners/protect-your-google-cloud-spending-budgets)
-- [Getting started with Go on Compute Engine（ファイアウォールルール作成例）](https://docs.cloud.google.com/go/getting-started/getting-started-on-compute-engine)
-- [gcloud CLI のインストール](https://cloud.google.com/sdk/docs/install)
-- [マシンファミリーとシリーズ](https://cloud.google.com/compute/docs/machine-resource)
-- [VMインスタンスのライフサイクル（状態と課金）](https://cloud.google.com/compute/docs/instances/instance-lifecycle)
-- [Spot VM](https://cloud.google.com/compute/docs/instances/spot)
-- [継続利用割引](https://cloud.google.com/compute/docs/sustained-use-discounts)
-- [VPCファイアウォールルール](https://cloud.google.com/firewall/docs/firewalls)
-- [Cloud Storage のストレージクラス](https://cloud.google.com/storage/docs/storage-classes)
+このサイトの記事を書くときに参照した公式ドキュメントです。サイトの目次の順に分類しています。
+
+## リソース階層とプロジェクト
+
+- [プロジェクトの削除と復元](https://docs.cloud.google.com/resource-manager/docs/delete-restore-projects)
+
+## リージョンとゾーン
+
+- [Google Cloud のロケーション（リージョンとゾーン一覧）](https://cloud.google.com/about/locations)
+- [地域とリージョン（リージョンとゾーンの考え方）](https://docs.cloud.google.com/docs/geography-and-regions)
+
+## 料金と無料枠
+
+- [無料トライアルと常時無料枠（Compute Engine、Cloud Storage、Secret Manager、Security Command Center などの無料の条件）](https://docs.cloud.google.com/free/docs/free-cloud-features)
+- [無料トライアルのよくある質問](https://cloud.google.com/signup-faqs)
+- [予算で Google Cloud の支出を守る（予算アラート、公式ブログ）](https://cloud.google.com/blog/topics/developers-practitioners/protect-your-google-cloud-spending-budgets)
+
+## Compute Engine
+
+- [マシンファミリーとシリーズ](https://docs.cloud.google.com/compute/docs/machine-resource)
+- [VMインスタンスのライフサイクル（状態と課金）](https://docs.cloud.google.com/compute/docs/instances/instance-lifecycle)
+- [Spot VM](https://docs.cloud.google.com/compute/docs/instances/spot)
+- [継続利用割引](https://docs.cloud.google.com/compute/docs/sustained-use-discounts)
+- [Linux VM で起動スクリプトを使う](https://docs.cloud.google.com/compute/docs/instances/startup-scripts/linux)
+- [VM メタデータへの問い合わせ（メタデータサーバー）](https://docs.cloud.google.com/compute/docs/metadata/querying-metadata)
+- [定義済みのメタデータキー](https://docs.cloud.google.com/compute/docs/metadata/predefined-metadata-keys)
+- [gcloud compute instances get-serial-port-output リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/compute/instances/get-serial-port-output)
+- [gcloud compute ssh リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/compute/ssh)
+
+## Cloud Run
+
+- [Cloud Run の料金](https://cloud.google.com/run/pricing)
+- [Cloud Run のリソースモデル（サービスとリビジョン）](https://docs.cloud.google.com/run/docs/resource-model)
+- [Cloud Run のコンテナランタイムの契約（PORT と 8080）](https://docs.cloud.google.com/run/docs/container-contract)
+- [Cloud Run のインスタンスの自動スケーリング](https://docs.cloud.google.com/run/docs/about-instance-autoscaling)
+- [Cloud Run の最小インスタンス数](https://docs.cloud.google.com/run/docs/configuring/min-instances)
+- [Cloud Run の同時実行数](https://docs.cloud.google.com/run/docs/about-concurrency)
+- [ソースコードから Cloud Run にデプロイする](https://docs.cloud.google.com/run/docs/deploying-source-code)
+- [Cloud Run の URL（run.app）](https://docs.cloud.google.com/run/docs/triggering/https-request)
+- [gcloud run deploy リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/run/deploy)
+
+## Cloud Storage
+
+- [Cloud Storage のストレージクラス](https://docs.cloud.google.com/storage/docs/storage-classes)
 - [Cloud Storage の料金](https://cloud.google.com/storage/pricing)
-- [論理削除（Soft delete）](https://cloud.google.com/storage/docs/soft-delete)
-- [公開アクセスの防止](https://cloud.google.com/storage/docs/public-access-prevention)
-- [gcloud storage コマンドリファレンス](https://cloud.google.com/sdk/gcloud/reference/storage)
-- [Linux VM で起動スクリプトを使う](https://cloud.google.com/compute/docs/instances/startup-scripts/linux)
-- [VM メタデータへの問い合わせ（メタデータサーバー）](https://cloud.google.com/compute/docs/metadata/querying-metadata)
-- [定義済みのメタデータキー](https://cloud.google.com/compute/docs/metadata/predefined-metadata-keys)
-- [gcloud compute instances get-serial-port-output](https://cloud.google.com/sdk/gcloud/reference/compute/instances/get-serial-port-output)
-- [静的ウェブサイトをホストする](https://cloud.google.com/storage/docs/hosting-static-website)
-- [静的ウェブサイトの例とヒント（メインページ・404ページ・キャッシュ）](https://cloud.google.com/storage/docs/static-website)
-- [Cloud Storage のリクエストエンドポイント（CNAME・Aレコード）](https://cloud.google.com/storage/docs/request-endpoints)
-- [公開データへのアクセス](https://cloud.google.com/storage/docs/access-public-data)
-- [Cloud Storage のキャッシュ](https://cloud.google.com/storage/docs/caching)
-- [gcloud CLI の概要（リリースレベル、構成、グローバルフラグ）](https://cloud.google.com/sdk/gcloud)
-- [gcloud CLI チートシート（コマンドの形）](https://cloud.google.com/sdk/docs/cheatsheet)
-- [gcloud CLI の構成（configurations）](https://cloud.google.com/sdk/docs/configurations)
-- [gcloud CLI の初期化（gcloud init）](https://cloud.google.com/sdk/docs/initializing)
-- [gcloud CLI の認証](https://cloud.google.com/sdk/docs/authorizing)
-- [gcloud auth application-default login（ADC）](https://cloud.google.com/sdk/gcloud/reference/auth/application-default/login)
-- [gcloud topic formats（--format）](https://cloud.google.com/sdk/gcloud/reference/topic/formats)
-- [gcloud topic filters（--filter）](https://cloud.google.com/sdk/gcloud/reference/topic/filters)
-- [gcloud CLI のコンポーネント](https://cloud.google.com/sdk/docs/components)
+- [論理削除（Soft delete）](https://docs.cloud.google.com/storage/docs/soft-delete)
+- [公開アクセスの防止](https://docs.cloud.google.com/storage/docs/public-access-prevention)
+- [公開データへのアクセス](https://docs.cloud.google.com/storage/docs/access-public-data)
+- [静的ウェブサイトをホストする](https://docs.cloud.google.com/storage/docs/hosting-static-website)
+- [静的ウェブサイトの例とヒント（メインページ・404ページ・キャッシュ）](https://docs.cloud.google.com/storage/docs/static-website)
+- [Cloud Storage のリクエストエンドポイント（CNAME・Aレコード）](https://docs.cloud.google.com/storage/docs/request-endpoints)
+- [Cloud Storage のキャッシュ](https://docs.cloud.google.com/storage/docs/caching)
+- [gcloud storage リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/storage)
+
+## Cloud SQL
+
+- [Cloud SQL の料金](https://cloud.google.com/sql/pricing)
+- [Cloud SQL のエディション](https://docs.cloud.google.com/sql/docs/mysql/editions-intro)
+- [Cloud SQL の無料トライアルインスタンス](https://docs.cloud.google.com/sql/docs/mysql/free-trial-instance)
+- [Cloud SQL インスタンスの設定項目と既定値](https://docs.cloud.google.com/sql/docs/mysql/instance-settings)
+- [Cloud SQL のストレージ縮小](https://docs.cloud.google.com/sql/docs/mysql/about-storage-shrink)
+- [Cloud SQL インスタンスの起動・停止（アクティベーションポリシー）](https://docs.cloud.google.com/sql/docs/mysql/start-stop-restart-instance)
+- [Cloud SQL への接続方法の選び方](https://docs.cloud.google.com/sql/docs/mysql/connection-options)
+- [Cloud SQL Auth Proxy](https://docs.cloud.google.com/sql/docs/mysql/sql-proxy)
+- [Cloud Run から Cloud SQL に接続する](https://docs.cloud.google.com/sql/docs/mysql/connect-run)
+- [Cloud SQL のバックアップ](https://docs.cloud.google.com/sql/docs/mysql/backup-recovery/backups)
+- [Cloud SQL のポイントインタイムリカバリ](https://docs.cloud.google.com/sql/docs/mysql/backup-recovery/pitr)
+- [Cloud SQL の高可用性](https://docs.cloud.google.com/sql/docs/mysql/high-availability)
+- [Cloud SQL のレプリケーション](https://docs.cloud.google.com/sql/docs/mysql/replication)
+- [Cloud SQL の削除保護](https://docs.cloud.google.com/sql/docs/mysql/deletion-protection)
+- [gcloud sql instances create リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/sql/instances/create)
+
+## VPCネットワーク
+
+- [ネットワークの料金（Cloud NATを含む）](https://cloud.google.com/vpc/network-pricing)
+- [VPCネットワークの概要（グローバルとリージョン、自動モードとカスタムモード）](https://docs.cloud.google.com/vpc/docs/vpc)
+- [VPCネットワークとサブネットの作成](https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks)
+- [VPCファイアウォールルール](https://docs.cloud.google.com/firewall/docs/firewalls)
+- [VPCファイアウォールルールの使い方（gcloudの例）](https://docs.cloud.google.com/firewall/docs/using-firewalls)
+- [ファイアウォールポリシーとルールの評価順](https://docs.cloud.google.com/firewall/docs/firewall-policies-rule-eval-order)
+- [IAPのTCP転送を使う](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)
+- [Cloud NAT の概要](https://docs.cloud.google.com/nat/docs/overview)
+- [限定公開のGoogleアクセス](https://docs.cloud.google.com/vpc/docs/private-google-access)
+
+## IAMとサービスアカウント
+
 - [IAM の概要（許可ポリシーと継承）](https://docs.cloud.google.com/iam/docs/overview)
 - [ロールの種類（基本・事前定義・カスタム）](https://docs.cloud.google.com/iam/docs/roles-overview)
 - [サービスアカウントの種類（既定のサービスアカウント）](https://docs.cloud.google.com/iam/docs/service-account-types)
@@ -44,40 +94,10 @@
 - [Cloud Run のサービス ID](https://docs.cloud.google.com/run/docs/securing/service-identity)
 - [サービスアカウントキーの管理のベストプラクティス](https://docs.cloud.google.com/iam/docs/best-practices-for-managing-service-account-keys)
 - [サービスアカウントの権限借用](https://docs.cloud.google.com/iam/docs/service-account-impersonation)
-- [gcloud projects add-iam-policy-binding](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding)
-- [Cloud Run の料金](https://cloud.google.com/run/pricing)
-- [Cloud Run のリソースモデル（サービスとリビジョン）](https://cloud.google.com/run/docs/resource-model)
-- [Cloud Run のコンテナランタイムの契約（PORT と 8080）](https://cloud.google.com/run/docs/container-contract)
-- [Cloud Run のインスタンスの自動スケーリング](https://cloud.google.com/run/docs/about-instance-autoscaling)
-- [Cloud Run の最小インスタンス数](https://cloud.google.com/run/docs/configuring/min-instances)
-- [Cloud Run の同時実行数](https://cloud.google.com/run/docs/about-concurrency)
-- [ソースコードから Cloud Run にデプロイする](https://cloud.google.com/run/docs/deploying-source-code)
-- [Cloud Run の URL（run.app）](https://cloud.google.com/run/docs/triggering/https-request)
-- [gcloud run deploy コマンドリファレンス](https://cloud.google.com/sdk/gcloud/reference/run/deploy)
-- [VPCネットワークの概要（グローバルとリージョン、自動モードとカスタムモード）](https://docs.cloud.google.com/vpc/docs/vpc)
-- [ファイアウォールポリシーとルールの評価順](https://docs.cloud.google.com/firewall/docs/firewall-policies-rule-eval-order)
-- [VPCファイアウォールルールの使い方（gcloudの例）](https://docs.cloud.google.com/firewall/docs/using-firewalls)
-- [IAPのTCP転送を使う](https://docs.cloud.google.com/iap/docs/using-tcp-forwarding)
-- [Cloud NAT の概要](https://docs.cloud.google.com/nat/docs/overview)
-- [限定公開のGoogleアクセス](https://docs.cloud.google.com/vpc/docs/private-google-access)
-- [VPCネットワークとサブネットの作成](https://docs.cloud.google.com/vpc/docs/create-modify-vpc-networks)
-- [ネットワークの料金（Cloud NATを含む）](https://cloud.google.com/vpc/network-pricing)
-- [gcloud compute ssh リファレンス](https://cloud.google.com/sdk/gcloud/reference/compute/ssh)
-- [Cloud SQL のエディション](https://cloud.google.com/sql/docs/mysql/editions-intro)
-- [Cloud SQL の料金](https://cloud.google.com/sql/pricing)
-- [Cloud SQL の無料トライアルインスタンス](https://cloud.google.com/sql/docs/mysql/free-trial-instance)
-- [Cloud SQL インスタンスの設定項目と既定値](https://cloud.google.com/sql/docs/mysql/instance-settings)
-- [Cloud SQL のストレージ縮小](https://cloud.google.com/sql/docs/mysql/about-storage-shrink)
-- [Cloud SQL インスタンスの起動・停止（アクティベーションポリシー）](https://cloud.google.com/sql/docs/mysql/start-stop-restart-instance)
-- [Cloud SQL への接続方法の選び方](https://cloud.google.com/sql/docs/mysql/connect-overview)
-- [Cloud SQL Auth Proxy](https://cloud.google.com/sql/docs/mysql/sql-proxy)
-- [Cloud Run から Cloud SQL に接続する](https://cloud.google.com/sql/docs/mysql/connect-run)
-- [Cloud SQL のバックアップ](https://cloud.google.com/sql/docs/mysql/backup-recovery/backups)
-- [Cloud SQL のポイントインタイムリカバリ](https://cloud.google.com/sql/docs/mysql/backup-recovery/pitr)
-- [Cloud SQL の高可用性](https://cloud.google.com/sql/docs/mysql/high-availability)
-- [Cloud SQL のレプリケーション](https://cloud.google.com/sql/docs/mysql/replication)
-- [Cloud SQL の削除保護](https://cloud.google.com/sql/docs/mysql/deletion-protection)
-- [gcloud sql instances create](https://cloud.google.com/sdk/gcloud/reference/sql/instances/create)
+- [gcloud projects add-iam-policy-binding リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/projects/add-iam-policy-binding)
+
+## セキュリティの基本
+
 - [Google Cloud の2段階認証の必須化](https://docs.cloud.google.com/docs/authentication/mfa-requirement)
 - [IAM を安全に使う（基本ロールとオーナーの扱い）](https://docs.cloud.google.com/iam/docs/using-iam-securely)
 - [ロールの推奨事項の概要](https://docs.cloud.google.com/policy-intelligence/docs/role-recommendations-overview)
@@ -93,5 +113,17 @@
 - [Cloud Run でシークレットを使う](https://docs.cloud.google.com/run/docs/configuring/services/secrets)
 - [Security Command Center のサービスティア](https://docs.cloud.google.com/security-command-center/docs/service-tiers)
 - [Security Command Center の有効化の概要](https://docs.cloud.google.com/security-command-center/docs/activate-scc-overview)
-- [プロジェクトの削除と復元](https://docs.cloud.google.com/resource-manager/docs/delete-restore-projects)
-- [常時無料枠（Secret Manager、Security Command Center を含む）](https://cloud.google.com/free/docs/free-cloud-features)
+
+## gcloud CLI
+
+- [gcloud CLI のインストール](https://docs.cloud.google.com/sdk/docs/install-sdk)
+- [gcloud CLI の概要（リリースレベル、構成、グローバルフラグ）](https://docs.cloud.google.com/sdk/gcloud)
+- [gcloud CLI リファレンス（全コマンド）](https://docs.cloud.google.com/sdk/gcloud/reference)
+- [gcloud CLI チートシート（コマンドの形）](https://docs.cloud.google.com/sdk/docs/cheatsheet)
+- [gcloud CLI の初期化（gcloud init）](https://docs.cloud.google.com/sdk/docs/initialize)
+- [gcloud CLI の認証](https://docs.cloud.google.com/sdk/docs/authenticate)
+- [gcloud CLI の構成（configurations）](https://docs.cloud.google.com/sdk/docs/configurations)
+- [gcloud auth application-default login（ADC）](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login)
+- [gcloud topic formats（--format）](https://docs.cloud.google.com/sdk/gcloud/reference/topic/formats)
+- [gcloud topic filters（--filter）](https://docs.cloud.google.com/sdk/gcloud/reference/topic/filters)
+- [gcloud CLI のコンポーネント](https://docs.cloud.google.com/sdk/docs/components)
