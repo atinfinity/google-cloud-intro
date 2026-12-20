@@ -109,6 +109,9 @@ gcloud iam service-accounts add-iam-policy-binding "$RUN_SA" \
   --role="roles/iam.serviceAccountUser"
 ```
 
+!!! tip "「does not exist」と出たら"
+    作ったばかりのサービスアカウントは、反映されるまで少し時間がかかります。ロールを付けるコマンドが「存在しない」というエラーになったら、数十秒待ってから実行し直します。
+
 | ロール | 付ける場所 | なぜ必要か |
 | --- | --- | --- |
 | ログ書き込み（`roles/logging.logWriter`） | プロジェクト | ビルドのログを書く。自分で指定したサービスアカウントでは、ログの置き場所を自分で決める必要がある（ステップ3の `options`） |
@@ -222,7 +225,7 @@ options:
 | `--service-account` | Cloud Runのサービスを、実行用のサービスアカウントで動かす |
 | `options: logging: CLOUD_LOGGING_ONLY` | ビルドのログをCloud Loggingだけに書く。自分で指定したサービスアカウントを使うときは、これ（またはログ用バケットの指定）がないとビルドが失敗する |
 
-`gcloud run deploy` に `--allow-unauthenticated` は付けません。付けると許可ポリシーの変更が必要になり、Cloud Run デベロッパーのロールでは失敗します。
+`gcloud run deploy` に `--allow-unauthenticated` は付けません。付けると許可ポリシーの変更が必要になり、Cloud Run デベロッパーのロールではその権限がないため、公開の設定ができずにエラーや警告になります。
 
 !!! danger "パスワードやAPIキーをcloudbuild.yamlに書かない"
 
@@ -417,7 +420,7 @@ gcloud secrets list
 
 ビルドのログは、Cloud Loggingの保持期間が過ぎると自動で消えます。
 
-GitHub側では、Cloud BuildのGitHubアプリがインストールされたまま残ります。GitHubの「Settings」→「Applications」の「Installed GitHub Apps」で「Google Cloud Build」の「Configure」を開き、「Uninstall」でアンインストールできます。「Authorized GitHub Apps」からも、認可を取り消しておきます。練習用のリポジトリ `hello-cicd` も、不要なら削除します。
+GitHub側では、Cloud BuildのGitHubアプリがインストールされたまま残ります。GitHubの「Settings」→「Applications」の「Installed GitHub Apps」で「Google Cloud Build」の「Configure」を開き、「Uninstall」でアンインストールできます（ほかのプロジェクトのCloud Buildで使っていない場合だけにします）。「Authorized GitHub Apps」からも、認可を取り消しておきます。練習用のリポジトリ `hello-cicd` も、不要なら削除します。
 
 プロジェクトごと消す場合は、[Compute Engineのチュートリアル](tutorial.md#cleanup)のステップ7と同じです。
 
@@ -433,7 +436,7 @@ GitHub側では、Cloud BuildのGitHubアプリがインストールされたま
 | ビルドがすぐ失敗し、ログの置き場所（logs bucket や logging）についてのエラーが出る | 自分で指定したサービスアカウントなのに、ログの指定がない | `cloudbuild.yaml` に `options: logging: CLOUD_LOGGING_ONLY` を入れる |
 | pushのステップで `denied` や `Permission "artifactregistry.repositories.uploadArtifacts" denied` | ビルド用サービスアカウントに書き込み権限がない、またはリポジトリ名・リージョンが違う | ステップ2のロールを確認する。イメージ名の `us-central1` と `hello-cicd-repo` を確かめる |
 | デプロイのステップで `iam.serviceaccounts.actAs` の権限エラー | 実行用サービスアカウントに対する `iam.serviceAccountUser` がない | ステップ1の3つ目のコマンドを実行する |
-| デプロイのステップで `setIamPolicy` の権限エラー | `--allow-unauthenticated` を付けている | `cloudbuild.yaml` から外し、公開はステップ8で1回だけ行う |
+| デプロイのステップで `setIamPolicy` の権限エラーや警告 | `--allow-unauthenticated` を付けている | `cloudbuild.yaml` から外し、公開はステップ8で1回だけ行う |
 | URLを開くと `403 Forbidden` | まだ公開していない | ステップ8の `add-iam-policy-binding` を実行する。組織のポリシーで禁止されている場合もある |
 | `Container failed to start` | コンテナが8080番で待ち受けていない | `nginx.conf` の `listen 8080;` を確認する |
 | ロールを付けたのにまだ権限エラーになる | IAMの変更の反映待ち | 数分待ってから、GitHubで空のコミットをするか、`gcloud builds triggers run hello-cicd-push --region=us-central1 --branch=main` で再実行する |
