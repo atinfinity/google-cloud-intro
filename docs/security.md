@@ -195,7 +195,7 @@ gcloud logging read "logName : projects/PROJECT_ID/logs/cloudaudit.googleapis.co
 | **ロールの推奨事項**（IAM推奨事項） | 使われていない権限を見つけ、外すか狭いロールに替えるよう提案する。IAMページの「セキュリティ分析情報」列で見る | 基本ロールに対する推奨事項は無料 |
 | **Security Command Center** のStandardティア | Google Cloudの基本的なセキュリティとコンプライアンスの状態管理。組織単位で有効にする | 追加料金なし |
 
-Security Command Centerの上位ティア（PremiumやEnterprise）は有料で、使える検出や機能が増えます。Standardで使える機能は、有効にした時期や組織によって変わります。個人の練習では、まずIAMページの推奨事項を見る習慣をつければ十分です。
+Security Command Centerの上位ティア（Premiumなど）は有料で、使える検出や機能が増えます。Standardで使える機能は、有効にした時期や組織によって変わります。個人の練習では、まずIAMページの推奨事項を見る習慣をつければ十分です。
 
 ## 片付け { #cleanup }
 
