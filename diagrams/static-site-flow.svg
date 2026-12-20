@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="520" viewBox="0 0 1300 520" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+    <g id="file">
+      <path d="M0,0 h16 l8,8 v24 h-24 z" fill="#ffffff" stroke="#9a9a90" stroke-width="1.8"/>
+    </g>
+  </defs>
+  <rect width="1300" height="520" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">今回の構成：ブラウザからバケットのファイルを直接読む</text>
+
+  <!-- Cloud Shell -->
+  <rect x="24" y="100" width="260" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <rect x="24" y="100" width="260" height="44" rx="12" fill="#3b3b3b"/>
+  <rect x="24" y="126" width="260" height="18" fill="#3b3b3b"/>
+  <circle cx="48" cy="122" r="6" fill="#e06c5c"/><circle cx="68" cy="122" r="6" fill="#e3b341"/><circle cx="88" cy="122" r="6" fill="#5fb15f"/>
+  <text x="110" y="129" font-size="17" fill="#ffffff" font-weight="700">Cloud Shell</text>
+  <text x="48" y="182" font-size="18" font-weight="700">あなた（管理者）</text>
+  <text x="48" y="212" font-size="16" fill="#5a5a5a">サイトのファイルを作り、</text>
+  <text x="48" y="238" font-size="16" fill="#5a5a5a">rsyncでアップロード</text>
+
+  <!-- Browser -->
+  <rect x="24" y="320" width="260" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <rect x="24" y="320" width="260" height="44" rx="12" fill="#ececE6"/>
+  <rect x="24" y="346" width="260" height="18" fill="#ececE6"/>
+  <circle cx="48" cy="342" r="6" fill="#e06c5c"/><circle cx="68" cy="342" r="6" fill="#e3b341"/><circle cx="88" cy="342" r="6" fill="#5fb15f"/>
+  <text x="110" y="349" font-size="17" font-weight="700">ブラウザ</text>
+  <text x="48" y="402" font-size="18" font-weight="700">インターネットの誰でも</text>
+  <text x="48" y="432" font-size="16" fill="#5a5a5a">ログイン不要（allUsers）</text>
+  <text x="48" y="458" font-size="16" fill="#5a5a5a">HTTPSで読み取りだけ</text>
+
+  <!-- arrows -->
+  <line x1="294" y1="185" x2="806" y2="185" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="550" y="172" font-size="18" text-anchor="middle"><tspan font-weight="700">アップロード</tspan>　<tspan font-family="Menlo" font-size="17">gcloud storage rsync</tspan></text>
+
+  <line x1="294" y1="405" x2="806" y2="405" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="550" y="392" font-size="18" text-anchor="middle" font-weight="700" fill="#b8661a">GET（読み取り）</text>
+  <text x="550" y="436" font-size="15" text-anchor="middle" font-family="Menlo" fill="#b8661a">https://storage.googleapis.com/</text>
+  <text x="550" y="458" font-size="15" text-anchor="middle" font-family="Menlo" fill="#b8661a">BUCKET_NAME/index.html</text>
+
+  <!-- Bucket -->
+  <rect x="816" y="90" width="460" height="410" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="840" y="132" font-size="22" font-weight="700">公開バケット</text>
+  <text x="840" y="164" font-size="17" font-family="Menlo" fill="#2f72d4">gs://BUCKET_NAME</text>
+  <use href="#file" x="840" y="188"/><text x="876" y="212" font-size="18" font-family="Menlo">index.html</text>
+  <use href="#file" x="840" y="234"/><text x="876" y="258" font-size="18" font-family="Menlo">404.html</text>
+  <use href="#file" x="840" y="280"/><text x="876" y="304" font-size="18" font-family="Menlo">images/logo.svg</text>
+  <rect x="840" y="336" width="412" height="140" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="858" y="366" font-size="17" font-weight="700">IAM（バケット単位）</text>
+  <text x="858" y="394" font-size="16" font-family="Menlo">allUsers</text>
+  <text x="858" y="418" font-size="16" font-family="Menlo">→ roles/storage.objectViewer</text>
+  <text x="858" y="452" font-size="15" fill="#5a5a5a">公開アクセスの防止：オフ ・ us-central1</text>
+</svg>

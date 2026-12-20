@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="530" viewBox="0 0 1300 530" font-family="Hiragino Sans" fill="#1f1f1f">
+  <rect width="1300" height="530" fill="#ffffff"/>
+  <text x="26" y="48" font-size="27" font-weight="700">リージョンの中に複数のゾーンがある</text>
+
+  <!-- us-central1 -->
+  <rect x="26" y="90" width="396" height="332" rx="14" fill="#edf2f8" stroke="#2f72d4" stroke-width="3"/>
+  <text x="56" y="134" font-size="21" font-weight="700">us-central1（アイオワ）</text>
+  <text x="56" y="166" font-size="17" fill="#5a5a5a">無料枠の対象・チュートリアルで使用</text>
+  <rect x="54" y="196" width="340" height="56" rx="10" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2.5"/>
+  <text x="224" y="231" font-size="19" text-anchor="middle">us-central1-a<tspan font-size="16" fill="#2f72d4" font-weight="700">（チュートリアルのVM）</tspan></text>
+  <rect x="54" y="266" width="340" height="56" rx="10" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="224" y="301" font-size="19" text-anchor="middle">us-central1-b</text>
+  <rect x="54" y="336" width="340" height="56" rx="10" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="224" y="371" font-size="19" text-anchor="middle">us-central1-c など</text>
+
+  <!-- asia-northeast1 -->
+  <rect x="458" y="90" width="396" height="332" rx="14" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="488" y="134" font-size="21" font-weight="700">asia-northeast1（東京）</text>
+  <text x="488" y="166" font-size="17" fill="#5a5a5a">日本の利用者に近い・無料枠の対象外</text>
+  <rect x="486" y="196" width="340" height="56" rx="10" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="656" y="231" font-size="19" text-anchor="middle">asia-northeast1-a</text>
+  <rect x="486" y="266" width="340" height="56" rx="10" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="656" y="301" font-size="19" text-anchor="middle">asia-northeast1-b</text>
+  <rect x="486" y="336" width="340" height="56" rx="10" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="656" y="371" font-size="19" text-anchor="middle">asia-northeast1-c</text>
+
+  <!-- asia-northeast2 -->
+  <rect x="890" y="90" width="394" height="332" rx="14" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="920" y="134" font-size="21" font-weight="700">asia-northeast2（大阪）</text>
+  <text x="920" y="166" font-size="17" fill="#5a5a5a">国内2つ目のリージョン・無料枠の対象外</text>
+  <rect x="918" y="196" width="340" height="56" rx="10" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1088" y="231" font-size="19" text-anchor="middle">asia-northeast2-a</text>
+  <rect x="918" y="266" width="340" height="56" rx="10" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1088" y="301" font-size="19" text-anchor="middle">asia-northeast2-b</text>
+  <rect x="918" y="336" width="340" height="56" rx="10" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1088" y="371" font-size="19" text-anchor="middle">asia-northeast2-c</text>
+
+  <text x="26" y="464" font-size="17" fill="#5a5a5a">大きい枠＝リージョン（地域）　小さい枠＝ゾーン（リージョン内の独立した区画）　VMはゾーンを指定して作る</text>
+  <text x="26" y="500" font-size="17" fill="#5a5a5a">Compute EngineとCloud Storageの常時無料枠は、米国の3リージョン（<tspan font-family="Menlo" font-size="16">us-west1 / us-central1 / us-east1</tspan>）だけが対象</text>
+</svg>

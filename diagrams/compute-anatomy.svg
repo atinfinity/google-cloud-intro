@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="620" viewBox="0 0 1300 620" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="620" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">VMは部品の組み合わせ：Compute Engineの構成要素</text>
+
+  <!-- zone -->
+  <rect x="40" y="86" width="960" height="510" rx="14" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="64" y="128" font-size="21" font-weight="700" fill="#5a5a5a">ゾーン</text>
+  <text x="64" y="154" font-size="15" font-family="Menlo" fill="#5a5a5a">us-central1-a など</text>
+  <text x="64" y="196" font-size="16" fill="#5a5a5a">VMとディスクは</text>
+  <text x="64" y="220" font-size="16" fill="#5a5a5a">同じゾーンに作る</text>
+
+  <!-- VM -->
+  <rect x="300" y="110" width="460" height="262" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="324" y="150" font-size="23" font-weight="700">VMインスタンス</text>
+  <rect x="324" y="168" width="412" height="56" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="342" y="196" font-size="18" font-weight="700">マシンタイプ</text>
+  <text x="342" y="216" font-size="15" fill="#5a5a5a">vCPU数とメモリ量。例：e2-micro</text>
+  <rect x="324" y="234" width="412" height="56" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="342" y="262" font-size="18" font-weight="700">ネットワークインターフェース</text>
+  <text x="342" y="282" font-size="15" fill="#5a5a5a">VPCにつながる。内部IPと、任意で外部IP</text>
+  <rect x="324" y="300" width="412" height="56" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="342" y="328" font-size="18" font-weight="700">サービスアカウント</text>
+  <text x="342" y="348" font-size="15" fill="#5a5a5a">VM上のプログラムが他のサービスを呼ぶときのID</text>
+
+  <!-- disks -->
+  <line x1="410" y1="376" x2="410" y2="446" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <line x1="650" y1="376" x2="650" y2="446" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="530" y="420" font-size="16" text-anchor="middle" fill="#5a5a5a">接続</text>
+  <rect x="300" y="452" width="220" height="112" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="320" y="490" font-size="20" font-weight="700">ブートディスク</text>
+  <text x="320" y="520" font-size="16">OSが入った起動用</text>
+  <text x="320" y="546" font-size="16">ディスク（必須）</text>
+  <rect x="540" y="452" width="220" height="112" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="7 5"/>
+  <text x="560" y="490" font-size="20" font-weight="700">追加ディスク</text>
+  <text x="560" y="520" font-size="16">データ用（任意）</text>
+  <text x="560" y="546" font-size="16">あとから付け外しできる</text>
+
+  <!-- image -->
+  <rect x="64" y="452" width="180" height="112" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="84" y="490" font-size="20" font-weight="700">イメージ</text>
+  <text x="84" y="520" font-size="16">OSのひな形</text>
+  <text x="84" y="546" font-size="15" font-family="Menlo" fill="#2f72d4">debian-12</text>
+  <line x1="248" y1="508" x2="294" y2="508" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- snapshot -->
+  <rect x="806" y="452" width="174" height="112" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="824" y="490" font-size="20" font-weight="700">スナップ</text>
+  <text x="824" y="516" font-size="20" font-weight="700">ショット</text>
+  <text x="824" y="546" font-size="16">ディスクの複製</text>
+  <line x1="764" y1="508" x2="800" y2="508" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- outside -->
+  <rect x="1040" y="110" width="220" height="80" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="1150" y="158" font-size="20" font-weight="700" text-anchor="middle">インターネット</text>
+  <line x1="1150" y1="194" x2="1150" y2="230" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+  <rect x="1040" y="236" width="220" height="100" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="1150" y="276" font-size="19" font-weight="700" text-anchor="middle">ファイアウォール</text>
+  <text x="1150" y="304" font-size="15" text-anchor="middle">許可した通信だけ</text>
+  <text x="1150" y="324" font-size="15" text-anchor="middle">VMに届く</text>
+  <line x1="1036" y1="276" x2="742" y2="263" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+  <text x="890" y="254" font-size="16" text-anchor="middle" fill="#b8661a">外部IP宛て</text>
+</svg>

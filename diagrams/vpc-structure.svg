@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="640" viewBox="0 0 1300 640" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="640" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">VPCはグローバル、サブネットはリージョンごと</text>
+
+  <!-- VPC -->
+  <rect x="40" y="86" width="1220" height="460" rx="14" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="64" y="126" font-size="23" font-weight="700">VPCネットワーク</text>
+  <text x="272" y="126" font-size="16" font-family="Menlo" fill="#5a5a5a">my-vpc</text>
+  <text x="356" y="126" font-size="16" fill="#5a5a5a">グローバル。ファイアウォールルールとルートもVPC単位</text>
+
+  <!-- region 1 -->
+  <rect x="64" y="146" width="560" height="376" rx="12" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="88" y="184" font-size="20" font-weight="700" fill="#5a5a5a">リージョン</text>
+  <text x="200" y="184" font-size="16" font-family="Menlo" fill="#5a5a5a">us-central1</text>
+  <rect x="88" y="202" width="512" height="300" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="108" y="236" font-size="19" font-weight="700">サブネット</text>
+  <text x="208" y="236" font-size="16" font-family="Menlo" fill="#2f72d4">10.0.1.0/24</text>
+  <text x="108" y="262" font-size="15" fill="#5a5a5a">リージョン内のどのゾーンのVMでも使える</text>
+  <!-- zones -->
+  <rect x="108" y="282" width="226" height="200" rx="8" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="124" y="310" font-size="15" font-family="Menlo" fill="#5a5a5a">us-central1-a</text>
+  <rect x="124" y="326" width="194" height="62" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="140" y="352" font-size="17" font-weight="700">VM 1</text>
+  <text x="140" y="376" font-size="15" font-family="Menlo" fill="#2f72d4">10.0.1.2</text>
+  <rect x="124" y="400" width="194" height="62" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="140" y="426" font-size="17" font-weight="700">VM 2</text>
+  <text x="140" y="450" font-size="15" font-family="Menlo" fill="#2f72d4">10.0.1.3</text>
+  <rect x="354" y="282" width="226" height="200" rx="8" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="370" y="310" font-size="15" font-family="Menlo" fill="#5a5a5a">us-central1-b</text>
+  <rect x="370" y="326" width="194" height="62" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="386" y="352" font-size="17" font-weight="700">VM 3</text>
+  <text x="386" y="376" font-size="15" font-family="Menlo" fill="#2f72d4">10.0.1.4</text>
+
+  <!-- region 2 -->
+  <rect x="676" y="146" width="560" height="376" rx="12" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="700" y="184" font-size="20" font-weight="700" fill="#5a5a5a">リージョン</text>
+  <text x="812" y="184" font-size="16" font-family="Menlo" fill="#5a5a5a">asia-northeast1</text>
+  <rect x="700" y="202" width="512" height="300" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="720" y="236" font-size="19" font-weight="700">サブネット</text>
+  <text x="820" y="236" font-size="16" font-family="Menlo" fill="#2f72d4">10.0.2.0/24</text>
+  <text x="720" y="262" font-size="15" fill="#5a5a5a">範囲はVPC内で重ならないように決める</text>
+  <rect x="720" y="282" width="226" height="200" rx="8" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="736" y="310" font-size="15" font-family="Menlo" fill="#5a5a5a">asia-northeast1-a</text>
+  <rect x="736" y="326" width="194" height="62" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="752" y="352" font-size="17" font-weight="700">VM 4</text>
+  <text x="752" y="376" font-size="15" font-family="Menlo" fill="#2f72d4">10.0.2.2</text>
+
+  <!-- internal connection -->
+  <line x1="568" y1="357" x2="732" y2="357" stroke="#d98b2b" stroke-width="2.5" marker-start="url(#o)" marker-end="url(#o)"/>
+  <rect x="582" y="392" width="136" height="54" rx="8" fill="#ffffff" stroke="#d98b2b" stroke-width="1.5"/>
+  <text x="650" y="414" font-size="15" text-anchor="middle" fill="#b8661a" font-weight="700">内部IPで</text>
+  <text x="650" y="436" font-size="15" text-anchor="middle" fill="#b8661a" font-weight="700">直接届く</text>
+
+  <text x="40" y="586" font-size="17" fill="#5a5a5a">リージョンが違っても、同じVPCの中なら内部IPで通信できる（ファイアウォールで許可されていれば）。</text>
+  <text x="40" y="614" font-size="17" fill="#5a5a5a">VMは、自分のゾーンがあるリージョンのサブネットから内部IPを受け取る。</text>
+</svg>

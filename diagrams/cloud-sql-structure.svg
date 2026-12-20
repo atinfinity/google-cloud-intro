@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="560" viewBox="0 0 1300 560" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="560" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">インスタンス・データベース・ユーザーの関係</text>
+
+  <!-- project -->
+  <rect x="40" y="86" width="1220" height="450" rx="14" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="64" y="124" font-size="20" font-weight="700" fill="#5a5a5a">プロジェクト</text>
+
+  <!-- instance -->
+  <rect x="64" y="144" width="860" height="366" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="88" y="184" font-size="23" font-weight="700">インスタンス</text>
+  <text x="240" y="184" font-size="16" font-family="Menlo" fill="#5a5a5a">my-db（MySQL 8.0）</text>
+  <text x="88" y="214" font-size="16" fill="#5a5a5a">DBサーバー1台分。リージョン・マシンの大きさ・ストレージ・IPを持ち、料金の単位になる</text>
+
+  <!-- databases -->
+  <rect x="88" y="236" width="380" height="250" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="108" y="270" font-size="19" font-weight="700">データベース</text>
+  <text x="108" y="294" font-size="15" fill="#5a5a5a">テーブルを入れる入れ物。いくつでも作れる</text>
+  <rect x="108" y="312" width="340" height="48" rx="8" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="128" y="343" font-size="17" font-family="Menlo">app_db</text>
+  <text x="250" y="343" font-size="15" fill="#5a5a5a">users、orders…</text>
+  <rect x="108" y="372" width="340" height="48" rx="8" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="128" y="403" font-size="17" font-family="Menlo">test_db</text>
+  <rect x="108" y="432" width="340" height="40" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="128" y="458" font-size="15" fill="#5a5a5a">（＋システム用のデータベース）</text>
+
+  <!-- users -->
+  <rect x="520" y="236" width="380" height="250" rx="10" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="540" y="270" font-size="19" font-weight="700">ユーザー</text>
+  <text x="540" y="294" font-size="15" fill="#5a5a5a">DBにログインするアカウント</text>
+  <rect x="540" y="312" width="340" height="48" rx="8" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="560" y="343" font-size="17" font-family="Menlo">root</text>
+  <text x="640" y="343" font-size="15" fill="#5a5a5a">管理用（作成時に用意）</text>
+  <rect x="540" y="372" width="340" height="48" rx="8" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="560" y="403" font-size="17" font-family="Menlo">app_user</text>
+  <text x="680" y="403" font-size="15" fill="#5a5a5a">アプリ用</text>
+  <text x="540" y="458" font-size="15" fill="#5a5a5a">どのDBを触れるかはSQLのGRANTで決める</text>
+
+  <line x1="516" y1="388" x2="472" y2="388" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- right note -->
+  <rect x="956" y="144" width="280" height="366" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="980" y="184" font-size="19" font-weight="700">管理する場所</text>
+  <text x="980" y="226" font-size="16" font-weight="700">インスタンス</text>
+  <text x="980" y="250" font-size="15" fill="#5a5a5a">Google Cloud（gcloud、</text>
+  <text x="980" y="272" font-size="15" fill="#5a5a5a">コンソール、IAM）</text>
+  <text x="980" y="318" font-size="16" font-weight="700">データベース・ユーザー</text>
+  <text x="980" y="342" font-size="15" fill="#5a5a5a">gcloudでもSQLでも作れる</text>
+  <text x="980" y="388" font-size="16" font-weight="700">テーブル・データ</text>
+  <text x="980" y="412" font-size="15" fill="#5a5a5a">いつものSQLで操作</text>
+  <text x="980" y="466" font-size="16" fill="#b8661a" font-weight="700">料金はインスタンス単位</text>
+  <text x="980" y="490" font-size="15" fill="#5a5a5a">DBの数では変わらない</text>
+</svg>

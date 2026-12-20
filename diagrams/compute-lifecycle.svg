@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="600" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">VMの状態と、何に料金がかかるか</text>
+
+  <!-- stopped -->
+  <rect x="40" y="100" width="340" height="200" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="64" y="142" font-size="23" font-weight="700">停止</text>
+  <text x="130" y="142" font-size="15" font-family="Menlo" fill="#5a5a5a">TERMINATED</text>
+  <text x="64" y="184" font-size="18">vCPU・メモリ：<tspan font-weight="700">かからない</tspan></text>
+  <text x="64" y="216" font-size="18" fill="#b8661a" font-weight="700">ディスク・静的IP：かかる</text>
+  <text x="64" y="256" font-size="16" fill="#5a5a5a">メモリの中身は消える</text>
+  <text x="64" y="280" font-size="16" fill="#5a5a5a">起動し直すと外部IPが変わることがある</text>
+
+  <!-- running -->
+  <rect x="480" y="100" width="340" height="200" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="504" y="142" font-size="23" font-weight="700">実行中</text>
+  <text x="594" y="142" font-size="15" font-family="Menlo" fill="#5a5a5a">RUNNING</text>
+  <text x="504" y="184" font-size="18" fill="#b8661a" font-weight="700">vCPU・メモリ：かかる</text>
+  <text x="504" y="216" font-size="18" fill="#b8661a" font-weight="700">ディスク・外部IP：かかる</text>
+  <text x="504" y="256" font-size="16" fill="#5a5a5a">1秒単位で課金</text>
+  <text x="504" y="280" font-size="16" fill="#5a5a5a">（起動ごとに最低1分）</text>
+
+  <!-- suspended -->
+  <rect x="920" y="100" width="340" height="200" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="944" y="142" font-size="23" font-weight="700">一時停止</text>
+  <text x="1058" y="142" font-size="15" font-family="Menlo" fill="#5a5a5a">SUSPENDED</text>
+  <text x="944" y="184" font-size="18">vCPU：<tspan font-weight="700">かからない</tspan></text>
+  <text x="944" y="216" font-size="18" fill="#b8661a" font-weight="700">メモリ・ディスク：かかる</text>
+  <text x="944" y="256" font-size="16" fill="#5a5a5a">メモリの中身を保存して再開</text>
+  <text x="944" y="280" font-size="16" fill="#5a5a5a">60日たつと停止に変わる</text>
+
+  <!-- arrows running<->stopped -->
+  <line x1="476" y1="176" x2="386" y2="176" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="166" font-size="15" font-family="Menlo" text-anchor="middle">stop</text>
+  <line x1="386" y1="226" x2="476" y2="226" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="430" y="250" font-size="15" font-family="Menlo" text-anchor="middle">start</text>
+  <!-- running<->suspended -->
+  <line x1="824" y1="176" x2="914" y2="176" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="869" y="166" font-size="15" font-family="Menlo" text-anchor="middle">suspend</text>
+  <line x1="914" y1="226" x2="824" y2="226" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="869" y="250" font-size="15" font-family="Menlo" text-anchor="middle">resume</text>
+
+  <!-- delete -->
+  <line x1="650" y1="304" x2="650" y2="376" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="664" y="346" font-size="15" font-family="Menlo">delete</text>
+  <rect x="440" y="382" width="420" height="120" rx="12" fill="#f4f4f1" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="464" y="422" font-size="23" font-weight="700" fill="#5a5a5a">削除</text>
+  <text x="464" y="458" font-size="17" fill="#5a5a5a">ブートディスクも既定で一緒に消える</text>
+  <text x="464" y="486" font-size="17" fill="#b8661a" font-weight="700">スナップショット・静的IPは残って課金</text>
+
+  <!-- note -->
+  <rect x="40" y="526" width="1220" height="54" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="560" font-size="18"><tspan font-weight="700">使わない間は停止</tspan>　ただしディスクは課金が続くので、もう使わないなら削除する</text>
+</svg>

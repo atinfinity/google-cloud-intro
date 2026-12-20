@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="575" viewBox="0 0 1300 575" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="575" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">公開URLの3つの経路：メインページと404ページが効くのはどれか</text>
+
+  <!-- header -->
+  <text x="40" y="104" font-size="16" fill="#5a5a5a" font-weight="700">アクセスするURL</text>
+  <text x="560" y="104" font-size="16" fill="#5a5a5a" font-weight="700">間に入るもの</text>
+  <text x="1010" y="104" font-size="16" fill="#5a5a5a" font-weight="700">結果</text>
+
+  <!-- row 1 -->
+  <rect x="24" y="120" width="1252" height="120" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="40" y="158" font-size="20" font-weight="700">① 今回の方法</text>
+  <text x="40" y="190" font-size="15" font-family="Menlo">https://storage.googleapis.com/</text>
+  <text x="40" y="212" font-size="15" font-family="Menlo">BUCKET_NAME/index.html</text>
+  <line x1="390" y1="182" x2="540" y2="182" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="560" y="176" font-size="18">なし（直接バケットへ）</text>
+  <text x="560" y="204" font-size="15" fill="#5a5a5a">追加の料金なし</text>
+  <line x1="830" y1="182" x2="990" y2="182" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1010" y="170" font-size="17" font-weight="700">HTTPS ○</text>
+  <text x="1010" y="198" font-size="16">メイン／404 ×</text>
+  <text x="1010" y="224" font-size="15" fill="#5a5a5a">ファイル名まで書く</text>
+
+  <!-- row 2 -->
+  <rect x="24" y="260" width="1252" height="120" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="40" y="298" font-size="20" font-weight="700">② 独自ドメイン（CNAME）</text>
+  <text x="40" y="330" font-size="15" font-family="Menlo">http://www.example.com/</text>
+  <text x="40" y="352" font-size="15" fill="#5a5a5a">バケット名＝www.example.com</text>
+  <line x1="390" y1="322" x2="540" y2="322" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="560" y="316" font-size="18">DNSのCNAME</text>
+  <text x="560" y="344" font-size="15" font-family="Menlo" fill="#5a5a5a">c.storage.googleapis.com.</text>
+  <line x1="830" y1="322" x2="990" y2="322" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="1010" y="310" font-size="17" font-weight="700" fill="#b8661a">HTTPS ×（HTTPのみ）</text>
+  <text x="1010" y="338" font-size="16">メイン／404 ○</text>
+  <text x="1010" y="364" font-size="15" fill="#5a5a5a">サブドメインだけ</text>
+
+  <!-- row 3 -->
+  <rect x="24" y="400" width="1252" height="120" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="40" y="438" font-size="20" font-weight="700">③ 独自ドメイン（ロードバランサ）</text>
+  <text x="40" y="470" font-size="15" font-family="Menlo">https://www.example.com/</text>
+  <text x="40" y="492" font-size="15" fill="#5a5a5a">DNSのAレコード→LBのIP</text>
+  <line x1="390" y1="462" x2="540" y2="462" stroke="#d98b2b" stroke-width="2" marker-end="url(#o)"/>
+  <text x="560" y="456" font-size="18">外部アプリケーションLB</text>
+  <text x="560" y="484" font-size="15" fill="#b8661a">＋SSL証明書。LBの料金がかかる</text>
+  <line x1="830" y1="462" x2="990" y2="462" stroke="#d98b2b" stroke-width="2" marker-end="url(#o)"/>
+  <text x="1010" y="450" font-size="17" font-weight="700">HTTPS ○</text>
+  <text x="1010" y="478" font-size="16">メイン／404 ○</text>
+  <text x="1010" y="504" font-size="15" fill="#5a5a5a">本番向けの構成</text>
+
+  <text x="650" y="556" font-size="15" fill="#5a5a5a" text-anchor="middle">メインページ・404ページの設定は、独自ドメイン（CNAME または A レコード）経由のリクエストにだけ使われる</text>
+</svg>

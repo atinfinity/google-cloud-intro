@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="600" viewBox="0 0 1300 600" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="600" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">ファイアウォールルールの評価順：数字が小さいルールから</text>
+
+  <!-- packet -->
+  <rect x="40" y="96" width="220" height="110" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="150" y="138" font-size="20" font-weight="700" text-anchor="middle">届いた通信</text>
+  <text x="150" y="168" font-size="15" text-anchor="middle" fill="#5a5a5a">例：203.0.113.5 から</text>
+  <text x="150" y="190" font-size="15" text-anchor="middle" font-family="Menlo" fill="#2f72d4">tcp:22</text>
+
+  <line x1="264" y1="151" x2="314" y2="151" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- step 1 -->
+  <rect x="320" y="96" width="300" height="110" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="340" y="134" font-size="19" font-weight="700">1. ルールを絞る</text>
+  <text x="340" y="164" font-size="15" fill="#5a5a5a">適用先がこのVMで、向き</text>
+  <text x="340" y="186" font-size="15" fill="#5a5a5a">（上り／下り）が合うものだけ</text>
+
+  <line x1="624" y1="151" x2="674" y2="151" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+
+  <!-- step 2 table -->
+  <rect x="680" y="96" width="580" height="290" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="700" y="134" font-size="19" font-weight="700">2. 優先度の数字が小さい順に、当てはまるか調べる</text>
+  <text x="704" y="172" font-size="15" fill="#5a5a5a">優先度</text>
+  <text x="790" y="172" font-size="15" fill="#5a5a5a">ルール</text>
+  <text x="1110" y="172" font-size="15" fill="#5a5a5a">結果</text>
+
+  <rect x="700" y="184" width="540" height="54" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="716" y="217" font-size="17" font-family="Menlo">900</text>
+  <text x="790" y="217" font-size="16">自宅IPからの tcp:22 を許可</text>
+  <text x="1110" y="217" font-size="16" fill="#5a5a5a">合わない</text>
+
+  <rect x="700" y="246" width="540" height="54" rx="8" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="716" y="279" font-size="17" font-family="Menlo">1000</text>
+  <text x="790" y="279" font-size="16">すべての送信元の tcp:22 を拒否</text>
+  <text x="1110" y="279" font-size="16" fill="#b8661a" font-weight="700">拒否で終了</text>
+
+  <rect x="700" y="308" width="540" height="54" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5" stroke-dasharray="6 5"/>
+  <text x="716" y="341" font-size="17" font-family="Menlo" fill="#5a5a5a">65534</text>
+  <text x="790" y="341" font-size="16" fill="#5a5a5a">default-allow-ssh（許可）</text>
+  <text x="1110" y="341" font-size="16" fill="#5a5a5a">見ない</text>
+
+  <!-- rule notes -->
+  <rect x="40" y="250" width="580" height="136" rx="12" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="60" y="286" font-size="17" font-weight="700">最初に当てはまったルールで決まる</text>
+  <text x="60" y="316" font-size="15" fill="#5a5a5a">優先度は 0〜65535。作成時の既定は 1000。</text>
+  <text x="60" y="340" font-size="15" fill="#5a5a5a">同じ優先度で許可と拒否がぶつかったら、拒否が勝つ。</text>
+  <text x="60" y="364" font-size="15" fill="#5a5a5a">許可した通信の戻りパケットは、自動で通る。</text>
+
+  <!-- step 3 -->
+  <line x1="970" y1="390" x2="970" y2="436" stroke="#9a9a90" stroke-width="2" marker-end="url(#a)"/>
+  <text x="986" y="420" font-size="15" fill="#5a5a5a">どれにも当てはまらなければ</text>
+  <rect x="680" y="442" width="580" height="124" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="700" y="480" font-size="19" font-weight="700">3. 暗黙の動作（目に見えない最後の決まり）</text>
+  <text x="700" y="514" font-size="17">上り（VMに入る通信）：<tspan fill="#b8661a" font-weight="700">拒否</tspan></text>
+  <text x="700" y="546" font-size="17">下り（VMから出る通信）：<tspan fill="#2f72d4" font-weight="700">許可</tspan></text>
+
+  <text x="40" y="440" font-size="16" fill="#5a5a5a">例では、900の許可は送信元が自宅IPでないので</text>
+  <text x="40" y="466" font-size="16" fill="#5a5a5a">合いません。次の1000の拒否が当てはまり、</text>
+  <text x="40" y="492" font-size="16" fill="#5a5a5a">そこで評価が止まります。65534の許可は</text>
+  <text x="40" y="518" font-size="16" fill="#5a5a5a">調べられません。</text>
+</svg>

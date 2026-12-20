@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="640" viewBox="0 0 1300 640" font-family="Hiragino Sans" fill="#1f1f1f">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#9a9a90"/>
+    </marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#2f72d4"/>
+    </marker>
+    <marker id="o" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#d98b2b"/>
+    </marker>
+  </defs>
+  <rect width="1300" height="640" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">Cloud SQLへの3つのつなぎ方</text>
+
+  <!-- instance -->
+  <rect x="930" y="150" width="330" height="330" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="954" y="192" font-size="23" font-weight="700">Cloud SQL</text>
+  <text x="954" y="220" font-size="17" font-weight="700">インスタンス</text>
+  <rect x="954" y="244" width="282" height="64" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="972" y="272" font-size="17" font-weight="700">パブリックIP</text>
+  <text x="972" y="296" font-size="14" fill="#5a5a5a">インターネットから届くアドレス</text>
+  <rect x="954" y="388" width="282" height="64" rx="8" fill="#ffffff" stroke="#c9c9bf" stroke-width="1.5"/>
+  <text x="972" y="416" font-size="17" font-weight="700">プライベートIP</text>
+  <text x="972" y="440" font-size="14" fill="#5a5a5a">VPCの中だけで届くアドレス</text>
+
+  <!-- 1 direct -->
+  <rect x="40" y="96" width="300" height="104" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="134" font-size="19" font-weight="700">① 直接接続</text>
+  <text x="62" y="162" font-size="15" fill="#5a5a5a">mysqlクライアントなど</text>
+  <text x="62" y="184" font-size="15" fill="#5a5a5a">送信元IPを許可しておく</text>
+  <line x1="344" y1="148" x2="560" y2="148" stroke="#d98b2b" stroke-width="2.5"/>
+  <rect x="566" y="112" width="250" height="72" rx="10" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="691" y="144" font-size="17" font-weight="700" text-anchor="middle">承認済みネットワーク</text>
+  <text x="691" y="168" font-size="14" text-anchor="middle">許可したIPだけ通す</text>
+  <line x1="820" y1="148" x2="946" y2="262" stroke="#d98b2b" stroke-width="2.5" marker-end="url(#o)"/>
+
+  <!-- 2 proxy -->
+  <rect x="40" y="236" width="300" height="104" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="62" y="274" font-size="19" font-weight="700">② コネクタ経由</text>
+  <text x="62" y="302" font-size="15" fill="#5a5a5a">手元PC、Compute Engine</text>
+  <text x="62" y="324" font-size="15" fill="#5a5a5a">Cloud Run（組み込み）</text>
+  <line x1="344" y1="288" x2="560" y2="288" stroke="#2f72d4" stroke-width="2.5"/>
+  <rect x="566" y="252" width="250" height="72" rx="10" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2.5"/>
+  <text x="691" y="284" font-size="17" font-weight="700" text-anchor="middle">Cloud SQL Auth Proxy</text>
+  <text x="691" y="308" font-size="14" text-anchor="middle">IAMで認可・TLSで暗号化</text>
+  <text x="691" y="346" font-size="14" text-anchor="middle" fill="#5a5a5a">プライベートIPにも使える</text>
+  <line x1="820" y1="288" x2="946" y2="282" stroke="#2f72d4" stroke-width="2.5" marker-end="url(#b)"/>
+  <text x="883" y="272" font-size="14" text-anchor="middle" fill="#2f72d4">IP許可不要</text>
+
+  <!-- 3 private -->
+  <rect x="40" y="380" width="840" height="150" rx="14" fill="#f7f7f4" stroke="#c9c9bf" stroke-width="2" stroke-dasharray="8 6"/>
+  <text x="62" y="414" font-size="18" font-weight="700" fill="#5a5a5a">VPCネットワーク</text>
+  <rect x="62" y="430" width="278" height="84" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="84" y="464" font-size="19" font-weight="700">③ プライベートIP</text>
+  <text x="84" y="492" font-size="15" fill="#5a5a5a">同じVPCのVMなど</text>
+  <line x1="344" y1="472" x2="946" y2="424" stroke="#9a9a90" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="600" y="436" font-size="15" text-anchor="middle" fill="#5a5a5a">インターネットを通らない</text>
+
+  <!-- note -->
+  <rect x="40" y="560" width="1220" height="56" rx="12" fill="#ececea" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="66" y="595" font-size="18"><tspan font-weight="700">迷ったら②</tspan>　パブリックIPのままでも、IPを開けずに暗号化して安全につなげる</text>
+</svg>

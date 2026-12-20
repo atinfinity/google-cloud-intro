@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="720" viewBox="0 0 1300 720" font-family="Hiragino Sans" fill="#1f1f1f">
+  <rect width="1300" height="720" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">守る場所は5つ：外側から順に固め、最後に「気づく仕組み」を置く</text>
+
+  <!-- layer 1 -->
+  <rect x="40" y="90" width="1220" height="96" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="64" y="132" font-size="22" font-weight="700">① アカウント</text>
+  <text x="64" y="162" font-size="15" fill="#5a5a5a">コンソールに入る人</text>
+  <text x="330" y="132" font-size="17">2段階認証をオンにする</text>
+  <text x="330" y="162" font-size="17">オーナーを増やさない／練習用と大事な用途でプロジェクトを分ける</text>
+
+  <!-- layer 2 -->
+  <rect x="80" y="202" width="1180" height="96" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="104" y="244" font-size="22" font-weight="700">② 権限</text>
+  <text x="104" y="274" font-size="15" fill="#5a5a5a">人とプログラムのIAM</text>
+  <text x="370" y="244" font-size="17">基本ロールを避け、事前定義ロールで最小権限</text>
+  <text x="370" y="274" font-size="17">アプリ専用のサービスアカウントをアタッチ。キーは作らない</text>
+
+  <!-- layer 3 -->
+  <rect x="120" y="314" width="1140" height="96" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="144" y="356" font-size="22" font-weight="700">③ ネットワーク</text>
+  <text x="144" y="386" font-size="15" fill="#5a5a5a">VMへの入口</text>
+  <text x="410" y="356" font-size="17">SSH・RDPを <tspan font-family="Menlo" fill="#b8661a">0.0.0.0/0</tspan> に開けない</text>
+  <text x="410" y="386" font-size="17">外部IPなし＋IAPでSSHする</text>
+
+  <!-- layer 4 -->
+  <rect x="160" y="426" width="1100" height="96" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="184" y="468" font-size="22" font-weight="700">④ データと秘密情報</text>
+  <text x="184" y="498" font-size="15" fill="#5a5a5a">バケット、パスワード、APIキー</text>
+  <text x="470" y="468" font-size="17">公開アクセスの防止をオン。公開するのは公開してよいものだけ</text>
+  <text x="470" y="498" font-size="17">パスワードやAPIキーはSecret Managerに置く</text>
+
+  <!-- layer 5 -->
+  <rect x="40" y="550" width="1220" height="146" rx="12" fill="#fbefe0" stroke="#d98b2b" stroke-width="2.5"/>
+  <text x="64" y="592" font-size="22" font-weight="700">⑤ 気づく・片付ける</text>
+  <text x="64" y="622" font-size="15" fill="#b8661a">①〜④がすり抜けたときの保険</text>
+  <text x="370" y="592" font-size="17">監査ログで「誰が何をしたか」を見る</text>
+  <text x="370" y="622" font-size="17">予算アラートで、身に覚えのない利用に気づく</text>
+  <text x="370" y="652" font-size="17">IAMの推奨事項、Security Command Centerで設定ミスを見つける</text>
+  <text x="370" y="682" font-size="17">使わないリソースとプロジェクトを消す</text>
+</svg>

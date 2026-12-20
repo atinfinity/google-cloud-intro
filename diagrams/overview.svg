@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="720" viewBox="0 0 1300 720" font-family="Hiragino Sans" fill="#1f1f1f">
+  <rect width="1300" height="720" fill="#ffffff"/>
+  <text x="26" y="48" font-size="27" font-weight="700">Google Cloudは用途別サービスの組み合わせ</text>
+  <text x="26" y="84" font-size="17" fill="#5a5a5a">色付き＝このサイトのチュートリアルで使うカテゴリ　①→②→③＝チュートリアルで使う順</text>
+
+  <rect x="26" y="116" width="1258" height="70" rx="12" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="655" y="160" font-size="21" text-anchor="middle">操作の入口：Cloud コンソール（GUI）・gcloud CLI・API / SDK</text>
+
+  <!-- row 1 -->
+  <rect x="26" y="230" width="396" height="170" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="56" y="276" font-size="22" font-weight="700">コンピューティング</text>
+  <text x="56" y="320" font-size="18" fill="#2f72d4" font-weight="700">① Compute Engine（VM）</text>
+  <text x="56" y="352" font-size="18" fill="#2f72d4" font-weight="700">② Cloud Run（コンテナ）</text>
+  <text x="56" y="384" font-size="18">GKE（Kubernetes）</text>
+
+  <rect x="458" y="230" width="396" height="170" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="488" y="276" font-size="22" font-weight="700">ストレージ</text>
+  <text x="488" y="320" font-size="18" fill="#2f72d4" font-weight="700">③ Cloud Storage（ファイル置き場）</text>
+  <text x="488" y="352" font-size="18">Persistent Disk（VM用ディスク）</text>
+  <text x="488" y="384" font-size="18">Filestore（共有ファイル）</text>
+
+  <rect x="890" y="230" width="394" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="920" y="276" font-size="22" font-weight="700">データベース</text>
+  <text x="920" y="320" font-size="18">Cloud SQL（MySQLなど）</text>
+  <text x="920" y="352" font-size="18">Firestore（NoSQL）</text>
+  <text x="920" y="384" font-size="18">Spanner（分散RDB）</text>
+
+  <!-- row 2 -->
+  <rect x="26" y="428" width="396" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="56" y="474" font-size="22" font-weight="700">データ分析</text>
+  <text x="56" y="518" font-size="18">BigQuery（DWH）</text>
+  <text x="56" y="550" font-size="18">Pub/Sub（メッセージ配信）</text>
+  <text x="56" y="582" font-size="18">Dataflow（データ処理）</text>
+
+  <rect x="458" y="428" width="396" height="170" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="488" y="474" font-size="22" font-weight="700">AI・機械学習</text>
+  <text x="488" y="518" font-size="18">Vertex AI（モデル開発・運用）</text>
+  <text x="488" y="550" font-size="18">Gemini API</text>
+  <text x="488" y="582" font-size="18">Speech / Vision などのAPI</text>
+
+  <rect x="890" y="428" width="394" height="170" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="3"/>
+  <text x="920" y="474" font-size="22" font-weight="700">ネットワーク</text>
+  <text x="920" y="518" font-size="18">VPC（仮想ネットワーク）</text>
+  <text x="920" y="550" font-size="18">ファイアウォールルール</text>
+  <text x="920" y="582" font-size="18">Cloud Load Balancing</text>
+
+  <rect x="26" y="626" width="1258" height="70" rx="12" fill="#efefeb" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="655" y="670" font-size="21" text-anchor="middle">共通基盤：IAM（権限）・Cloud Billing（請求）・Logging / Monitoring（監視）</text>
+</svg>
