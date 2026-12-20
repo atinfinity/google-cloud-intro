@@ -173,7 +173,7 @@ gcloud sql instances patch my-db --activation-policy=ALWAYS
 
 無料トライアルインスタンスは、コンソールのCloud SQLの「Get Started」ページから作ります。30日たつと接続できなくなり、そのあと90日の猶予期間を過ぎると削除されます。猶予期間中は料金はかかりません。
 
-有料で練習する場合の例です（`--region` などの既定値は[gcloud CLIの基本](gcloud-basics.md#config)で設定できます）。パスワードをコマンドに直接書くと、シェルの履歴に残ります（[コマンドの履歴にも注意](security.md#secrets)）。ここでは `read -s` で、画面に表示せずに変数へ入れてから渡します。
+有料で練習する場合の例です（`--region` などの既定値は[gcloud CLIの基本](gcloud-basics.md#config)で設定できます）。パスワードをコマンドに直接書くと、シェルの履歴に残ります（[コマンドの履歴にも注意](security.md#secrets)）。ここでは `read -s` で、画面に表示せずに変数へ入れてから渡します（Cloud Shellなどbashの書き方です。zshでは `read -rs "ROOT_PW?rootのパスワード: "` のように書きます）。
 
 ```bash
 # パスワードを入力して変数に入れる（入力は表示されない）

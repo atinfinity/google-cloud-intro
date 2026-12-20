@@ -157,7 +157,7 @@ gcloud compute firewall-rules create allow-ssh-from-iap \
 # 3. IAP経由でSSHできることを確かめる
 gcloud compute ssh web-server --zone=us-central1-a --tunnel-through-iap
 
-# 3. どこからでもSSHできるルールを削除する
+# 3.（続き）確かめられたら、どこからでもSSHできるルールを削除する
 gcloud compute firewall-rules delete default-allow-ssh
 ```
 
