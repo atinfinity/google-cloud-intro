@@ -2,7 +2,7 @@
 
 [Compute Engineのチュートリアル](tutorial.md)では、VMとHTTPのファイアウォールルールをコンソールやgcloudコマンドで1つずつ作りました。今回は同じ構成を**Terraform**のコードに書き、コマンド1つで作って、コマンド1つで消します。所要時間は30〜40分程度です。設定は前回と同じです。VMは常時無料枠のe2-microですが、外部IPには少額の料金がかかります（[料金と無料枠](pricing.md)）。
 
-このように、インフラの構成をコードで定義して作る方法を**Infrastructure as Code（IaC）**と呼びます。コードはファイルとして残るので、同じ構成を何度でも作り直せます。変更の前に差分を確かめたり、Gitで履歴を残してレビューしたりもできます。
+このように、インフラの構成をコードで定義して作る方法を**Infrastructure as Code（IaC）** と呼びます。コードはファイルとして残るので、同じ構成を何度でも作り直せます。変更の前に差分を確かめたり、Gitで履歴を残してレビューしたりもできます。
 
 <figure markdown="span">
   ![main.tfを書き、init・plan・applyで作成し、curlで確認してからdestroyで削除する流れ。applyとdestroyはtfstateを更新する](images/terraform-flow.png){ .diagram }

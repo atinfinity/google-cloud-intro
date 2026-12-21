@@ -34,6 +34,7 @@
 | [Cloud Run](tutorial-cloud-run.md#troubleshooting) | ビルドの `PERMISSION_DENIED`、ポートで待ち受けていない、URLが `403` |
 | [Cloud Storage](tutorial-storage.md#troubleshooting) | バケット名の重複、公開アクセスの防止、論理削除で容量が減らない |
 | [静的サイト公開](tutorial-static-site.md#troubleshooting) | `allUsers` を追加できない、XMLが出る、更新がすぐ反映されない |
+| [BigQueryサンドボックス](tutorial-bigquery-sandbox.md#troubleshooting) | `Billing has not been enabled` で追加できない、テーブルが60日で消えた、集計が2倍になった |
 | [Terraform](tutorial-terraform.md#troubleshooting) | APIが無効で `Error 403`、`var.project_id` の入力を求められる、名前の重複 |
 | [Cloud BuildでCI/CD](tutorial-cicd.md#troubleshooting) | トリガー作成の `INVALID_ARGUMENT`、GitHubとの接続が完了しない、ログの指定がなくビルドが失敗、デプロイ時の権限エラー |
 
@@ -44,7 +45,7 @@
 | やりたいこと | 内容 | 読むページ |
 | --- | --- | --- |
 | データベースを使う | アプリのデータを置く場所として、マネージドなMySQL・PostgreSQLを試す。常時無料枠がないので、料金の節を先に読む | [Cloud SQL](cloud-sql.md) |
-| データを分析する | 大量のデータをSQLで集計する。毎月1TiBまでクエリが無料なので、一般公開データセットで試せる | [BigQuery](bigquery.md) |
+| データを分析する | 大量のデータをSQLで集計する。毎月1TiBまでクエリが無料なので、一般公開データセットで試せる。クレジットカードなしでも始められる | [チュートリアル：BigQueryサンドボックス](tutorial-bigquery-sandbox.md)・[BigQuery](bigquery.md) |
 | イベントで処理を動かす | ファイルのアップロードやメッセージをきっかけに、関数を動かす。小さく試すぶんは無料枠に収まる | [Pub/SubとCloud Run functions](pubsub-functions.md) |
 | 動いているか見張る | チュートリアルで動かしたサービスのログを探し、落ちたらメールが届くようにする | [Cloud LoggingとMonitoring](logging-monitoring.md) |
 | 権限を理解する | チュートリアルで何気なく使っていたロールやサービスアカウントの仕組みを知る。`PERMISSION_DENIED` の原因がすぐわかるようになる | [IAMとサービスアカウント](iam.md) |

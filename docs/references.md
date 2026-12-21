@@ -90,6 +90,10 @@
 - [BigQuery の費用管理のベストプラクティス（ドライラン、課金されるバイト数の上限）](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)
 - [クエリの費用を見積もる](https://docs.cloud.google.com/bigquery/docs/estimate-costs)
 - [bq コマンドでクエリを実行する（クイックスタート）](https://docs.cloud.google.com/bigquery/docs/quickstarts/query-public-dataset-bq)
+- [bq コマンドでデータを読み込んでクエリする](https://docs.cloud.google.com/bigquery/docs/bq-command-line-tool)
+- [データの読み込み（CSV、追加と上書き）](https://docs.cloud.google.com/bigquery/docs/batch-loading-data)
+- [データセットの更新（テーブルの既定の有効期限）](https://docs.cloud.google.com/bigquery/docs/updating-datasets)
+- [キャッシュに保存されたクエリ結果](https://docs.cloud.google.com/bigquery/docs/cached-results)
 
 ## Pub/SubとCloud Run functions
 

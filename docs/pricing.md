@@ -1,6 +1,6 @@
 # 料金と無料枠
 
-個人のGoogleアカウントでも、このサイトのチュートリアルは、無料トライアルのクレジットの範囲で実施できます（常時無料枠だけで動かすと、VMの外部IPなどに少額の料金がかかります）。ただし登録時には、本人確認用のクレジットカードなどが必要です。無料の仕組みは次の2つで、並行して使えます。
+個人のGoogleアカウントでも、このサイトのチュートリアルは、無料トライアルのクレジットの範囲で実施できます（常時無料枠だけで動かすと、VMの外部IPなどに少額の料金がかかります）。ただし登録時には、本人確認用のクレジットカードなどが必要です。カードを登録せずに始めたい場合は、[BigQueryサンドボックス](tutorial-bigquery-sandbox.md)から試せます。無料の仕組みは次の2つで、並行して使えます。
 
 | 仕組み | 内容 | 期間 | 注意点 |
 | --- | --- | --- | --- |
@@ -20,7 +20,7 @@
 | GKE | クラスタ管理手数料のクレジット74.40ドル（Autopilotかゾーンクラスタ1つ分）。PodやノードのCPU・メモリは対象外 | [GKEの料金](gke.md#pricing) |
 | Cloud Storage | Standardクラス5GB（us-west1 / us-central1 / us-east1） | [Cloud Storageの料金](cloud-storage.md#pricing) |
 | Secret Manager | 有効なシークレットバージョン6個、アクセス操作1万回 | [セキュリティの基本](security.md#secrets) |
-| BigQuery | クエリ1TiB、保存10GiB。クレジットカードなしで試せるサンドボックスもある | [BigQueryの料金](bigquery.md#pricing) |
+| BigQuery | クエリ1TiB、保存10GiB。クレジットカードなしで試せる[サンドボックス](tutorial-bigquery-sandbox.md)もある | [BigQueryの料金](bigquery.md#pricing) |
 | Pub/Sub | 送受信したデータ10GiB（請求先アカウントごと） | [Pub/SubとCloud Run functionsの料金](pubsub-functions.md#pricing) |
 | Cloud Run functions | Cloud Runと共通の無料枠。Cloud StorageやPub/Subからのイベントは、Eventarcの料金がかからない | [Pub/SubとCloud Run functionsの料金](pubsub-functions.md#pricing) |
 | Cloud Logging | ログの取り込み50GiB（プロジェクトごと）。保持30日まで追加料金なし | [Cloud Loggingの料金](logging-monitoring.md#pricing) |

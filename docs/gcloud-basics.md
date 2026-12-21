@@ -235,7 +235,7 @@ gcloudの認証には、似た名前のコマンドが2つあります。**ど�
 | `gcloud auth login` | **gcloud自身** | 自分のアカウントでgcloudコマンドを実行する |
 | `gcloud auth application-default login` | **自分で書いたプログラム**（Googleのクライアントライブラリ） | 手元で開発中のアプリから、自分の権限でGoogle CloudのAPIを呼ぶ |
 
-後者で作られる認証情報を、**ADC（アプリケーションのデフォルト認証情報）**と呼びます。クライアントライブラリは、ADCを決まった場所から自動で探して使います。VMやCloud Runの上では、アタッチした[サービスアカウント](iam.md#service-account)がADCとして使われます。2つは独立していて、`gcloud auth application-default login` を実行しても、gcloudが使うアカウントは変わりません。
+後者で作られる認証情報を、**ADC（アプリケーションのデフォルト認証情報）** と呼びます。クライアントライブラリは、ADCを決まった場所から自動で探して使います。VMやCloud Runの上では、アタッチした[サービスアカウント](iam.md#service-account)がADCとして使われます。2つは独立していて、`gcloud auth application-default login` を実行しても、gcloudが使うアカウントは変わりません。
 
 ```bash
 # gcloudにログイン（ブラウザが開く。ブラウザのない環境では --no-browser）

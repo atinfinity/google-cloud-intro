@@ -102,7 +102,7 @@ gcloud storage buckets update gs://BUCKET_NAME --public-access-prevention
 
 ## 消したデータを守る仕組み
 
-Cloud Storageには、誤って消したデータを取り戻すための仕組みが3つあります。中でも**論理削除（ソフトデリート）**は、何も設定しなくても最初から有効になっています。
+Cloud Storageには、誤って消したデータを取り戻すための仕組みが3つあります。中でも**論理削除（ソフトデリート）** は、何も設定しなくても最初から有効になっています。
 
 <figure markdown="span">
   ![削除したオブジェクトは論理削除の状態で7日間残り、その間は復元できる](images/storage-delete.png){ .diagram }
