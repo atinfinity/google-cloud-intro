@@ -65,6 +65,8 @@ bq load --source_format=CSV --skip_leading_rows=1 \
   item:STRING,name_ja:STRING,cost:INTEGER
 ```
 
+60日の期限で消えるのはテーブルだけで、データセットは残ります。`bq mk` で `already exists` と表示された場合は、そのまま次の `bq load` に進んでください。
+
 `bq ls sandbox_demo` で、`items` と `sales` の2つが表示されれば準備完了です。
 
 ## 解き方 { #how }
@@ -385,7 +387,7 @@ cd ~ && rm -r ~/bq-sandbox
 | `Column name item is ambiguous` のようなエラー | 2つのテーブルにある同じ名前の列を、テーブルを指定せずに書いた | `s.item` のように、別名を付けて書く |
 | `Not found: Table` | `items` を作っていない、または別のプロジェクトを開いている | `bq ls sandbox_demo` でテーブルを、`gcloud config list` でプロジェクトを確かめる |
 | 結果が2倍になった | 同じCSVを2回読み込んだ | `bq load` に `--replace` を付けて読み込み直す |
-| `bq query` で `Syntax error` になる | SQLの中にシングルクォートを使い、`bq query` の囲みと重なった | SQLの中の文字列は、ダブルクォートで書く |
+| `bq query` で `Unrecognized name: apple` や `Syntax error` になる | SQLの中にシングルクォートを使い、`bq query` の囲みと重なった | SQLの中の文字列は、ダブルクォートで書く |
 | `INSERT` や `UPDATE` がエラーになる | サンドボックスではDML文が使えない | このページの問題は `SELECT` だけで解ける。データを変えるときは、CSVを直して `--replace` で読み込み直す |
 
 SQLの書き方は、公式の[クエリ構文](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax)と[ウィンドウ関数](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls)で詳しく調べられます。

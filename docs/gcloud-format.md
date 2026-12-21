@@ -26,7 +26,7 @@ stage:       GA
 title:       Viewer
 ```
 
-`flattened` は、1行に「キー: 値」を1つずつ並べます。入れ子になった項目も `labels.env` のような書き方で表示されるので、そのまま `--format` や `--filter` に書き写せます。構造をつかみたいときは `--format=json` も便利です。
+`flattened` は、1行に「キー: 値」を1つずつ並べます。入れ子になった項目も `labels.env` のような書き方で表示されるので、おおむねそのまま `--format` や `--filter` に書き写せます（リストの要素を表す `[0]` などは除きます）。構造をつかみたいときは `--format=json` も便利です。
 
 ## --format：表示の形を変える { #format }
 
@@ -228,6 +228,8 @@ my-app-dev-234567 は 2026-09-15 に作成
 my-app-prod-345678 は 2026-10-01 に作成
 ```
 
+出力は例です。
+
 ### リストを1要素1行に展開する（--flatten） { #flatten }
 
 1つのリソースの中にリストがある場合、`value` で表示するとリストが `;` でつながった1行になります。`--flatten=項目` を付けると、リストの要素ごとに1行になります。
@@ -310,7 +312,7 @@ storage.objects.list
 
 | 症状 | よくある原因 | 対処 |
 | --- | --- | --- |
-| `syntax error near unexpected token '('` | `--format=value(name)` を引用符で囲まなかったので、シェルが `(` を解釈した | `--format="value(name)"` のように、値全体を引用符で囲む |
+| ``syntax error near unexpected token `('`` （Cloud Shellなどのbash。zshでは `no matches found` など） | `--format=value(name)` を引用符で囲まなかったので、シェルが `(` を解釈した | `--format="value(name)"` のように、値全体を引用符で囲む |
 | `Format must be one of config, csv, default, ...; received [tabel]` | 形式の名前のつづりが違う | 表示された一覧から選ぶ（`table`、`value`、`csv`、`json` など） |
 | `More tokens expected [... *HERE*]` や `Term expected [... *HERE*]` | 括弧の閉じ忘れや、`AND` のあとの条件の書き忘れ | `*HERE*` の位置を見て、式を直す |
 | `Term operand expected [title~ *HERE* (?i)viewer]` | 正規表現に `(?i)` を書いた | 大文字と小文字は区別されるので、`title~Viewer` のように実際の表記で書く |
