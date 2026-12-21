@@ -219,6 +219,10 @@ bq query --use_legacy_sql=false 'SELECT COUNT(*) AS row_count FROM sandbox_demo.
 
 ## ステップ7：片付ける { #cleanup }
 
+!!! tip "続けて練習問題を解くなら"
+
+    [BigQueryの練習問題](bigquery-exercises.md)では、ここで作った `sales` テーブルをそのまま使います。続けて解く場合は、片付けを後回しにしてかまいません。
+
 放っておいても料金はかからず、テーブルは60日で消えます。すぐに消す場合は、データセットを中のテーブルごと削除します。
 
 ```bash

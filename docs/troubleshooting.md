@@ -30,11 +30,13 @@
 
 | チュートリアル | 主なつまずき |
 | --- | --- |
+| [gcloudの出力を整える](gcloud-format.md#troubleshooting) | 引用符がなく `syntax error`、`--filter` の項目名の誤り、`:` の警告 |
 | [起動スクリプト](tutorial-startup-script.md#troubleshooting) | curlがつながらない、スクリプトが動かない、ログに何も出ない |
 | [Cloud Run](tutorial-cloud-run.md#troubleshooting) | ビルドの `PERMISSION_DENIED`、ポートで待ち受けていない、URLが `403` |
 | [Cloud Storage](tutorial-storage.md#troubleshooting) | バケット名の重複、公開アクセスの防止、論理削除で容量が減らない |
 | [静的サイト公開](tutorial-static-site.md#troubleshooting) | `allUsers` を追加できない、XMLが出る、更新がすぐ反映されない |
 | [BigQueryサンドボックス](tutorial-bigquery-sandbox.md#troubleshooting) | `Billing has not been enabled` で追加できない、テーブルが60日で消えた、集計が2倍になった |
+| [BigQueryの練習問題](bigquery-exercises.md#troubleshooting) | `Unrecognized name`、`neither grouped nor aggregated`、`Column name ... is ambiguous` |
 | [Terraform](tutorial-terraform.md#troubleshooting) | APIが無効で `Error 403`、`var.project_id` の入力を求められる、名前の重複 |
 | [Cloud BuildでCI/CD](tutorial-cicd.md#troubleshooting) | トリガー作成の `INVALID_ARGUMENT`、GitHubとの接続が完了しない、ログの指定がなくビルドが失敗、デプロイ時の権限エラー |
 

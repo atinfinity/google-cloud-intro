@@ -87,6 +87,9 @@
 
 - [BigQuery の料金（オンデマンド料金、保存料金、無料枠）](https://cloud.google.com/bigquery/pricing)
 - [BigQuery サンドボックス](https://docs.cloud.google.com/bigquery/docs/sandbox)
+- [GoogleSQL のクエリ構文（SELECT・JOIN・WITH・QUALIFY）](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/query-syntax)
+- [GoogleSQL の集計関数（COUNT・SUM・MIN・MAX）](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/aggregate_functions)
+- [GoogleSQL のウィンドウ関数（OVER・ROW_NUMBER）](https://docs.cloud.google.com/bigquery/docs/reference/standard-sql/window-function-calls)
 - [BigQuery の費用管理のベストプラクティス（ドライラン、課金されるバイト数の上限）](https://docs.cloud.google.com/bigquery/docs/best-practices-costs)
 - [クエリの費用を見積もる](https://docs.cloud.google.com/bigquery/docs/estimate-costs)
 - [bq コマンドでクエリを実行する（クイックスタート）](https://docs.cloud.google.com/bigquery/docs/quickstarts/query-public-dataset-bq)
@@ -174,6 +177,9 @@
 - [gcloud auth application-default login（ADC）](https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login)
 - [gcloud topic formats（--format）](https://docs.cloud.google.com/sdk/gcloud/reference/topic/formats)
 - [gcloud topic filters（--filter）](https://docs.cloud.google.com/sdk/gcloud/reference/topic/filters)
+- [gcloud topic projections（列の選択と変換）](https://docs.cloud.google.com/sdk/gcloud/reference/topic/projections)
+- [gcloud iam roles list リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/iam/roles/list)
+- [gcloud projects describe リファレンス](https://docs.cloud.google.com/sdk/gcloud/reference/projects/describe)
 - [gcloud CLI のコンポーネント](https://docs.cloud.google.com/sdk/docs/components)
 
 ## Terraform

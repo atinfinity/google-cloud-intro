@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="400" viewBox="0 0 1300 400" font-family="Hiragino Sans" fill="#1f1f1f">
+  <rect width="1300" height="400" fill="#ffffff"/>
+  <text x="24" y="50" font-size="27" font-weight="700">一覧のフラグが働く順番</text>
+
+  <rect x="30" y="110" width="180" height="140" rx="12" fill="#ffffff" stroke="#c9c9bf" stroke-width="2"/>
+  <text x="120" y="160" font-size="20" font-weight="700" text-anchor="middle">APIの結果</text>
+  <text x="120" y="194" font-size="15" text-anchor="middle">リソースの一覧</text>
+  <text x="120" y="218" font-size="15" text-anchor="middle">（全項目）</text>
+
+  <g>
+    <rect x="260" y="110" width="180" height="140" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="350" y="146" font-size="15" fill="#2f72d4" font-weight="700" text-anchor="middle">1</text>
+    <text x="350" y="176" font-size="19" font-family="Menlo" font-weight="700" text-anchor="middle">--flatten</text>
+    <text x="350" y="210" font-size="15" text-anchor="middle">リストを1要素</text>
+    <text x="350" y="232" font-size="15" text-anchor="middle">1行に展開</text>
+
+    <rect x="490" y="110" width="180" height="140" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="580" y="146" font-size="15" fill="#2f72d4" font-weight="700" text-anchor="middle">2</text>
+    <text x="580" y="176" font-size="19" font-family="Menlo" font-weight="700" text-anchor="middle">--sort-by</text>
+    <text x="580" y="210" font-size="15" text-anchor="middle">並べ替える</text>
+    <text x="580" y="232" font-size="15" text-anchor="middle">（~ で逆順）</text>
+
+    <rect x="720" y="110" width="180" height="140" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="810" y="146" font-size="15" fill="#2f72d4" font-weight="700" text-anchor="middle">3</text>
+    <text x="810" y="176" font-size="19" font-family="Menlo" font-weight="700" text-anchor="middle">--filter</text>
+    <text x="810" y="210" font-size="15" text-anchor="middle">条件に合う行</text>
+    <text x="810" y="232" font-size="15" text-anchor="middle">だけ残す</text>
+
+    <rect x="950" y="110" width="160" height="140" rx="12" fill="#d5e0ea" stroke="#2f72d4" stroke-width="2"/>
+    <text x="1030" y="146" font-size="15" fill="#2f72d4" font-weight="700" text-anchor="middle">4</text>
+    <text x="1030" y="176" font-size="19" font-family="Menlo" font-weight="700" text-anchor="middle">--limit</text>
+    <text x="1030" y="210" font-size="15" text-anchor="middle">先頭から</text>
+    <text x="1030" y="232" font-size="15" text-anchor="middle">N行だけ</text>
+  </g>
+
+  <rect x="1150" y="110" width="130" height="140" rx="12" fill="#fbefe0" stroke="#b8661a" stroke-width="2"/>
+  <text x="1215" y="176" font-size="19" font-family="Menlo" font-weight="700" text-anchor="middle">--format</text>
+  <text x="1215" y="210" font-size="15" text-anchor="middle">表示の形</text>
+  <text x="1215" y="232" font-size="15" text-anchor="middle">を決める</text>
+
+  <g fill="#9a9a90">
+    <rect x="212" y="177" width="34" height="6"/><polygon points="244,170 258,180 244,190"/>
+    <rect x="442" y="177" width="34" height="6"/><polygon points="474,170 488,180 474,190"/>
+    <rect x="672" y="177" width="34" height="6"/><polygon points="704,170 718,180 704,190"/>
+    <rect x="902" y="177" width="34" height="6"/><polygon points="934,170 948,180 934,190"/>
+    <rect x="1112" y="177" width="24" height="6"/><polygon points="1134,170 1148,180 1134,190"/>
+  </g>
+
+  <text x="30" y="310" font-size="17">・並べ替えてから <tspan font-family="Menlo">--limit</tspan> するので、<tspan font-family="Menlo">--sort-by=~createTime --limit=1</tspan> で「いちばん新しい1件」になる</text>
+  <text x="30" y="346" font-size="17">・絞り込んでから <tspan font-family="Menlo">--limit</tspan> するので、<tspan font-family="Menlo">--limit</tspan> の件数は「条件に合う行」から数える</text>
+</svg>

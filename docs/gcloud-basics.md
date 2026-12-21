@@ -252,7 +252,7 @@ gcloud auth application-default login
 
     Cloud Shellでは、コンソールにログインしたアカウントでgcloudが使えます。`gcloud auth login` は、手元のPCで使うときや、別のアカウントに切り替えたいときに実行します。
 
-## 出力を整える（--format と --filter）
+## 出力を整える（--format と --filter） { #format }
 
 gcloudの一覧は、見やすい表で表示されます。`--format` で表示の形を、`--filter` で表示する行を変えられます。
 
@@ -300,12 +300,12 @@ gcloud auth list --filter=status:ACTIVE --format="value(account)"
 | --- | --- |
 | `=` | 値が等しい |
 | `~` | 正規表現に一致する |
-| `:` | 値に単語が含まれる（あいまいな一致） |
+| `:` | 値に単語が含まれる（あいまいな一致）。扱いが変わる途中なので、`=` か `~` を使うのがおすすめ（[gcloudの出力を整える](gcloud-format.md#filter)） |
 | `AND` / `OR` / `NOT`（または先頭の `-`） | 条件の組み合わせと否定 |
 
 !!! tip "詳しい書き方"
 
-    `gcloud topic formats`、`gcloud topic filters`、`gcloud topic projections` で、それぞれの詳しいヘルプが読めます。
+    `gcloud topic formats`、`gcloud topic filters`、`gcloud topic projections` で、それぞれの詳しいヘルプが読めます。並べ替え、値の加工、シェルでの使い方は、[gcloudの出力を整える](gcloud-format.md)で練習できます。
 
 ## よく使うグローバルフラグ
 
