@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を187個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を193個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -113,6 +113,9 @@
 | BigQuery | クエリのキャッシュ | Cached query results | 前と同じクエリの結果を約24時間使い回す仕組み。キャッシュから返ったクエリには料金がかからない |
 | BigQuery | DML | Data manipulation language | `INSERT`・`UPDATE`・`DELETE` など、テーブルの行を変えるSQL文。サンドボックスでは使えない |
 | BigQuery | テーブルの有効期限 | Table expiration | 過ぎるとテーブルが自動で消える期限。サンドボックスでは60日が自動で付く |
+| BigQuery | 結合（JOIN） | Join | 2つのテーブルを、共通の列でつなげて1つの結果にするSQLの書き方。`LEFT JOIN` は、相手のない行も残す。[練習問題](bigquery-exercises.md#join)で使う |
+| BigQuery | ウィンドウ関数 | Window function | 行をまとめずに、各行に「その行までの合計」や「グループ内の順位」を付ける関数。`SUM(...) OVER (...)`、`ROW_NUMBER()` など |
+| BigQuery | CTE（WITH句） | Common table expression | `WITH 名前 AS (SELECT ...)` で、クエリの途中の結果に名前を付けて、あとから使う書き方 |
 | イベント | Pub/Sub | Pub/Sub | 送る側と受け取る側を切り離すメッセージングサービス。トピックに送ったメッセージを、サブスクリプションごとに配る |
 | イベント | トピック | Topic | Pub/Subでメッセージを送る宛先。送る側は受け取る側を知らなくてよい |
 | イベント | サブスクリプション | Subscription | トピックに届いたメッセージを、受け取る側のために保管する窓口。プル型とプッシュ型がある |
@@ -179,6 +182,9 @@
 | ツール | リリースレベル | Release level | gcloudコマンドの成熟度。GA（一般提供）、beta、alpha など |
 | ツール | ADC（アプリケーションのデフォルト認証情報） | Application Default Credentials | クライアントライブラリが自動で探して使う認証情報。手元では `gcloud auth application-default login` で作る |
 | ツール | bq | bq command-line tool | BigQueryを操作するコマンド。Cloud Shellとgcloud CLIに入っている。例：`bq query`、`bq load` |
+| ツール | --format | --format flag | gcloudの出力の形を変えるフラグ。`table(...)`、`value(...)`、`csv(...)`、`json` など。[gcloudの出力を整える](gcloud-format.md)で練習する |
+| ツール | --filter | --filter flag | gcloudの一覧に表示する行を、条件で絞るフラグ。完全一致は `=`、正規表現の部分一致は `~` |
+| ツール | 変換（gcloud） | Transform | `--format` の中で値を加工する書き方。例：`name.basename()`、`createTime.date("%Y-%m-%d")` |
 | ツール | gcloud storage | gcloud storage | Cloud Storageを操作するgcloudのコマンド群。旧来のgsutilの後継 |
 | ツール | Infrastructure as Code | Infrastructure as Code (IaC) | VMやファイアウォールルールなどの構成をコードで定義し、そのコードから作る方法。例：Terraform |
 | ツール | Terraform | Terraform | HashiCorpが開発するIaCのツール。構成を `.tf` ファイルに書き、`plan` で差分を確かめて `apply` で作る。[チュートリアル](tutorial-terraform.md)で使う |
