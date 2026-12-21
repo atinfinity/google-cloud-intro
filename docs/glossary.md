@@ -1,6 +1,6 @@
 # 用語集
 
-記事とチュートリアルに出てくる用語を178個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
+記事とチュートリアルに出てくる用語を187個、分類ごとにまとめました。コンソールの英語表示やエラーメッセージでも探せるように、英語名も併記しています。
 
 | 分類 | 用語 | 英語 | 意味 |
 | --- | --- | --- | --- |
@@ -104,7 +104,15 @@
 | BigQuery | 課金されるバイト数の上限 | Maximum bytes billed | クエリが読む量の上限。見積もりが上限を超えると、実行されずにエラーになり料金もかからない。`--maximum_bytes_billed` で指定する |
 | BigQuery | パーティション分割テーブル | Partitioned table | 日付などで区切って保存したテーブル。`WHERE` で区切りを絞ると、その範囲だけを読む |
 | BigQuery | 一般公開データセット | Public dataset | Googleが公開し、誰でもクエリできるデータセット。払うのはクエリの料金だけ |
-| BigQuery | BigQueryサンドボックス | BigQuery sandbox | クレジットカードなしでBigQueryを試せる仕組み。無料枠の範囲に限られ、テーブルは60日で消える |
+| BigQuery | BigQueryサンドボックス | BigQuery sandbox | クレジットカードなしでBigQueryを試せる仕組み。無料枠の範囲に限られ、テーブルは60日で消える。[チュートリアル](tutorial-bigquery-sandbox.md)で使う |
+| BigQuery | データウェアハウス | Data warehouse | 分析のために大量のデータを集めておく場所。BigQueryはGoogle Cloudのデータウェアハウス |
+| BigQuery | テーブル（BigQuery） | Table | 行と列でできたデータ本体。`プロジェクトID.データセット.テーブル` の形で指定する |
+| BigQuery | スキーマ | Schema | テーブルの列の名前と型の定義。例：`item:STRING,price:INTEGER` |
+| BigQuery | 読み込みジョブ | Load job | CSVなどのファイルをテーブルに取り込む処理。`bq load` で実行する。既定では今ある行に追加し、`--replace` を付けると置き換える |
+| BigQuery | オンデマンド料金 | On-demand pricing | クエリが読んだデータの量で支払う料金の形。BigQueryを使い始めたときの既定 |
+| BigQuery | クエリのキャッシュ | Cached query results | 前と同じクエリの結果を約24時間使い回す仕組み。キャッシュから返ったクエリには料金がかからない |
+| BigQuery | DML | Data manipulation language | `INSERT`・`UPDATE`・`DELETE` など、テーブルの行を変えるSQL文。サンドボックスでは使えない |
+| BigQuery | テーブルの有効期限 | Table expiration | 過ぎるとテーブルが自動で消える期限。サンドボックスでは60日が自動で付く |
 | イベント | Pub/Sub | Pub/Sub | 送る側と受け取る側を切り離すメッセージングサービス。トピックに送ったメッセージを、サブスクリプションごとに配る |
 | イベント | トピック | Topic | Pub/Subでメッセージを送る宛先。送る側は受け取る側を知らなくてよい |
 | イベント | サブスクリプション | Subscription | トピックに届いたメッセージを、受け取る側のために保管する窓口。プル型とプッシュ型がある |
@@ -170,6 +178,7 @@
 | ツール | プロパティ | Property | gcloudの設定値。`gcloud config set` で設定する。例：project、compute/zone |
 | ツール | リリースレベル | Release level | gcloudコマンドの成熟度。GA（一般提供）、beta、alpha など |
 | ツール | ADC（アプリケーションのデフォルト認証情報） | Application Default Credentials | クライアントライブラリが自動で探して使う認証情報。手元では `gcloud auth application-default login` で作る |
+| ツール | bq | bq command-line tool | BigQueryを操作するコマンド。Cloud Shellとgcloud CLIに入っている。例：`bq query`、`bq load` |
 | ツール | gcloud storage | gcloud storage | Cloud Storageを操作するgcloudのコマンド群。旧来のgsutilの後継 |
 | ツール | Infrastructure as Code | Infrastructure as Code (IaC) | VMやファイアウォールルールなどの構成をコードで定義し、そのコードから作る方法。例：Terraform |
 | ツール | Terraform | Terraform | HashiCorpが開発するIaCのツール。構成を `.tf` ファイルに書き、`plan` で差分を確かめて `apply` で作る。[チュートリアル](tutorial-terraform.md)で使う |
